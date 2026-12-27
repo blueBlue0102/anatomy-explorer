@@ -1,3 +1,5 @@
+import { label, localize, t, tEn, translation } from '../i18n/index.js';
+
 /**
  * Curated descriptions: id → [display name, system, short description].
  * The 3D model has ~2,500 named parts; those whose name slug matches an id here, or that
@@ -245,7 +247,7 @@ const ALIASES = [
   [/^thymus|lobe of thymus/i, 'thymus'],
 ];
 
-/** Display names of model parts, keyed by part id (filled in by the model loader). */
+/** English names of model parts, keyed by part id (filled in by the model loader). */
 const MODEL_NAMES = new Map();
 
 export const slugify = (name) =>
@@ -257,7 +259,7 @@ export function registerModelName(id, name) {
 
 const infoCache = new Map();
 
-/** Curated entry for a part id: direct match, else the first alias that matches its model name. */
+/** Curated entry (in English) for a part id: direct match, else the first alias that matches its model name. */
 export function describe(id) {
   if (infoCache.has(id)) return infoCache.get(id);
   let s = STRUCTURES[id] ?? null;
@@ -270,8 +272,27 @@ export function describe(id) {
   return s;
 }
 
-export function displayName(id, side) {
-  const name = MODEL_NAMES.get(id) ?? STRUCTURES[id]?.name ?? id;
-  if (!side) return name;
-  return `${side > 0 ? 'Left' : 'Right'} ${name.charAt(0).toLowerCase()}${name.slice(1)}`;
+/** The entry of `describe()` in the current language. */
+export function describeText(id) {
+  const s = describe(id);
+  return s && localize({ ...s, system: label('system', s.system) }, 'structures', s.id);
 }
+
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** English name of a part, whatever the current language. */
+export function englishName(id, side = 0) {
+  const name = MODEL_NAMES.get(id) ?? STRUCTURES[id]?.name ?? id;
+  return side ? tEn(side > 0 ? 'name.left' : 'name.right', { name: lowerFirst(name) }) : name;
+}
+
+/** Name of a part in the current language. Untranslated parts are English throughout, "Left" included. */
+export function displayName(id, side = 0) {
+  const name = translation('parts', id);
+  if (!name) return englishName(id, side);
+  return side ? t(side > 0 ? 'name.left' : 'name.right', { name }) : name;
+}
+
+/** `displayName()` for use inside a sentence: English names start in lower case there. */
+export const inlineName = (id, side) =>
+  (translation('parts', id) ? displayName(id, side) : lowerFirst(englishName(id, side)));

@@ -36,6 +36,8 @@ Forked from [ArianArsenal/anatomy-explorer](https://github.com/ArianArsenal/anat
   this exercise mainly work?", with hints, skips, score and streaks.
 - **Shareable links.** The address bar always describes the current view (camera, layers, selection, slice,
   explode, exercise or workout), so copying the link reopens exactly what you see.
+- **Language menu.** 繁體中文 (Traditional Chinese, the default) or English, under the globe button at the top of
+  the sidebar. Only a small sample is in Chinese so far; the rest still shows English.
 - **Studio rendering.** Physically based tissue materials (wet muscle, glossy cartilage, matte bone), lighting
   from a photographic HDR environment, and soft contact shadows.
 
@@ -178,6 +180,7 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 ├── public/
 │   ├── models/              One compressed GLB per layer (~15 MB total)
 │   ├── data/exercises.json  876 exercises (free-exercise-db)
+│   ├── data/exercise-steps.zh-TW.json  Translated exercise instructions
 │   └── env/                 Studio HDR environment map
 ├── src/
 │   ├── main.js              Entry point: wires UI modules and loads the model
@@ -186,16 +189,47 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 │   ├── body/
 │   │   ├── loadBody.js      Loads the layer GLBs and packs ~2,500 parts into ~40 BatchedMeshes
 │   │   └── materials.js     Tissue materials (bone, muscle, skin, liver, …) and the slice plane
+│   ├── i18n/
+│   │   ├── index.js         Current language, text lookup and page translation
+│   │   ├── en.js            English interface text
+│   │   └── zh-TW/           Traditional Chinese tables
 │   ├── data/
 │   │   ├── structures.js    Curated descriptions and name aliases
 │   │   ├── muscleInfo.js    Origin, insertion, action and nerve of ~80 main muscles
 │   │   ├── exercises.js     Loads the exercise library (shared by the panel, quiz and links)
 │   │   └── exerciseMuscles.js  Exercise muscle groups ↔ body regions and model parts
 │   └── ui/                  Layers, picking, search, info panel, quiz, exercise panel,
-│                            view tools (slice / explode) and share links
+│                            view tools (slice / explode), share links and language menu
 ├── tools/                   Model conversion pipeline (Blender + gltf-transform)
 └── docs/screenshots/        Images used in this README
 ```
+
+## Translations
+
+English is the source language: interface text is in `src/i18n/en.js`, and anatomy and exercise text stays in
+`src/data/`, the model files and `public/data/exercises.json`. A translation only changes what is displayed.
+Ids, filters, saved data and links are the same in every language, and search matches both languages.
+Anything without a translation is shown in English, so tables can be filled in bit by bit.
+
+| Text | File | Key |
+| --- | --- | --- |
+| Interface | `src/i18n/zh-TW/ui.js` | Key in `en.js` |
+| Layers, presets, systems, muscle groups, equipment, … | `src/i18n/zh-TW/labels.js` | Kind, then the value the code uses |
+| Names of the 3D parts | `src/i18n/zh-TW/parts.js` | Part id, such as `femur` |
+| Curated descriptions | `src/i18n/zh-TW/structures.js` | Id in `src/data/structures.js` |
+| Origin, insertion, action, nerve | `src/i18n/zh-TW/muscles.js` | Key in `src/data/muscleInfo.js` |
+| Exercise names | `src/i18n/zh-TW/exercises.js` | Exercise id |
+| Exercise instructions | `public/data/exercise-steps.zh-TW.json` | Exercise id → list of steps, one per English step |
+
+- In code, use `t('key', { name })` for interface text and `label(kind, value)` for fixed values. Write whole
+  sentences with `{placeholders}` rather than joining pieces, so a language can change the word order.
+- In `index.html`, leave the element empty and put the key in `data-i18n` (or `data-i18n-title`, `-label`,
+  `-placeholder`, `-rich`). The text goes in `en.js` and is filled in at startup.
+- To add a language, add it to `LANGUAGES` and `LOADERS` in `src/i18n/index.js` and copy the `zh-TW` folder and
+  the steps file.
+
+The choice is saved in the browser. Switching reloads the page and keeps the current view, but a running quiz
+and the search text are lost.
 
 ## How the 3D model is built
 

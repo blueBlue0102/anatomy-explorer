@@ -1,4 +1,5 @@
-import { describe, displayName } from '../data/structures.js';
+import { describe, describeText, displayName, englishName } from '../data/structures.js';
+import { compareNames, t, translation } from '../i18n/index.js';
 
 export function initSearch(app) {
   const input = document.getElementById('search');
@@ -20,20 +21,24 @@ export function initSearch(app) {
     if (!q || !app.body) return;
     const tokens = q.split(/\s+/);
     for (const part of app.body.parts.values()) {
-      const s = describe(part.id);
+      const s = describe(part.id); // English and translated text both match
+      const local = describeText(part.id);
       const name = displayName(part.id, part.side);
-      const hay = `${name} ${s?.name ?? ''} ${s?.system ?? ''}`.toLowerCase();
-      if (tokens.every((t) => hay.includes(t))) {
+      const english = englishName(part.id, part.side);
+      const names = [name, english].map((n) => n.toLowerCase());
+      const hay = [...names, s?.name, s?.system, local?.name, local?.system].filter(Boolean).join(' ').toLowerCase();
+      if (tokens.every((w) => hay.includes(w))) {
         // Rank names that start with the query first.
-        const base = name.replace(/^(Left|Right) /, '').toLowerCase();
-        const score = base.startsWith(q) ? 0 : name.toLowerCase().includes(q) ? 1 : 2;
-        results.push({ key: part.key, name, system: s?.system ?? '', score });
+        const bases = [english.replace(/^(Left|Right) /, ''), translation('parts', part.id) ?? ''].map((n) => n.toLowerCase());
+        const score = bases.some((b) => b.startsWith(q)) ? 0 : names.some((n) => n.includes(q)) ? 1 : 2;
+        results.push({ key: part.key, name, system: local?.system ?? '', score });
       }
     }
-    results.sort((a, b) => a.score - b.score || a.name.localeCompare(b.name));
+    results.sort((a, b) => a.score - b.score || compareNames(a.name, b.name));
     results = results.slice(0, 40);
     if (!results.length) {
-      list.innerHTML = '<li class="empty">No matches</li>';
+      list.innerHTML = '<li class="empty"></li>';
+      list.firstChild.textContent = t('search.empty');
       return;
     }
     for (const r of results) {

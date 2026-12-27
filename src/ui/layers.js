@@ -1,7 +1,9 @@
 import { LAYERS } from '../body/loadBody.js';
+import { label, t } from '../i18n/index.js';
 
 const ON = (opacity = 1) => ({ visible: true, opacity });
 
+/** Keyed by preset id; the buttons show label('preset', id). */
 export const PRESETS = {
   'All layers': { skin: ON(0.22), muscles: ON(0.4), arteries: ON(), veins: ON(), nerves: ON(), organs: ON(), skeleton: ON() },
   Skin: { skin: ON(), organs: ON() }, // organs supply the eyes
@@ -17,12 +19,12 @@ export function initLayers(app) {
   const list = document.getElementById('layer-list');
   const presets = document.getElementById('presets');
 
-  for (const name of Object.keys(PRESETS)) {
+  for (const id of Object.keys(PRESETS)) {
     const b = document.createElement('button');
-    b.textContent = name;
+    b.textContent = label('preset', id);
     b.addEventListener('click', () => {
       app.isolate(null);
-      app.setAllLayers(PRESETS[name]);
+      app.setAllLayers(PRESETS[id]);
     });
     presets.append(b);
   }
@@ -30,13 +32,19 @@ export function initLayers(app) {
   const rows = {};
   for (const l of LAYERS) {
     const li = document.createElement('li');
+    const layer = label('layer', l.id, l.name);
     li.className = 'layer';
     li.innerHTML = `
-      <button class="swatch" style="background:${l.swatch}" aria-label="Toggle ${l.name}" title="Show / hide"></button>
-      <span class="name" title="Double-click to show only this layer">${l.name}</span>
-      <input type="range" min="0" max="100" step="1" aria-label="${l.name} opacity" />
+      <button class="swatch" style="background:${l.swatch}"></button>
+      <span class="name"></span>
+      <input type="range" min="0" max="100" step="1" />
       <span class="pct"></span>`;
     const [swatch, name, range, pct] = li.children;
+    swatch.setAttribute('aria-label', t('layers.toggle', { layer }));
+    swatch.title = t('layers.toggleHint');
+    name.textContent = layer;
+    name.title = t('layers.onlyHint');
+    range.setAttribute('aria-label', t('layers.opacity', { layer }));
     swatch.addEventListener('click', () => app.setLayer(l.id, { visible: !app.layers[l.id].visible }));
     name.addEventListener('click', () => app.setLayer(l.id, { visible: !app.layers[l.id].visible }));
     name.addEventListener('dblclick', () => app.setAllLayers({ [l.id]: ON() }));

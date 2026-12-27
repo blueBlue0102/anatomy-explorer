@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { LAYERS } from '../body/loadBody.js';
+import { t } from '../i18n/index.js';
 
 const AXES = ['coronal', 'sagittal', 'axial'];
 const r3 = (n) => +n.toFixed(3);
@@ -131,11 +132,11 @@ export function initShare(app) {
       const ok = document.execCommand('copy');
       ta.remove();
       if (!ok) {
-        showToast('Copy the link from the address bar');
+        showToast(t('share.copyFailed'));
         return;
       }
     }
-    showToast('Link copied');
+    showToast(t('share.copied'));
   }
   document.getElementById('share-copy').addEventListener('click', copyLink);
 
@@ -146,5 +147,8 @@ export function initShare(app) {
       ready = true;
       write();
     },
+    /** Update the address bar now. Until the opening link has been applied, it is left as it is. */
+    flush: write,
+    toast: showToast,
   };
 }
