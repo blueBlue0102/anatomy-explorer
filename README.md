@@ -118,8 +118,9 @@ Add exercises with **+** (in the list or the detail view), then open the **Worko
 - Below the list, every trained group is ranked by sets. Click **Not trained** groups to find exercises for
   them.
 
-Exercise data and photos come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public
-domain). The exercise list ships with the app, and the photos load from GitHub when you view them.
+Exercise data comes from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain) and ships
+with the app. The photos are not included, because their copyright is unclear. The app uses a local copy in
+`public/exercises/` (ignored by git) if there is one, and otherwise loads them from that repository.
 
 | Browse by body part | Search by tags |
 | :---: | :---: |
@@ -227,7 +228,9 @@ Step-by-step instructions are in [`tools/README.md`](tools/README.md).
   [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). The converted model files in this
   repository are shared under the same CC BY-SA 4.0 license.
 - **Exercises:** [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas, released into the
-  public domain ([Unlicense](https://unlicense.org/)). This covers the exercise data and photos.
+  public domain ([Unlicense](https://unlicense.org/)). This covers the exercise data only. The photos come from
+  an earlier project and their copyright is unclear
+  ([discussion](https://github.com/yuhonas/free-exercise-db/issues/13)), so they are not included here.
 - **Studio lighting:** [studio_small_09](https://polyhaven.com/a/studio_small_09) from Poly Haven, CC0.
 
 See [`CREDITS.md`](CREDITS.md) for details.

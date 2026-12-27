@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { PRESETS } from './layers.js';
 import { MUSCLE_GROUPS, REGIONS, partsForMuscle, coverForMuscle } from '../data/exerciseMuscles.js';
-import { loadExercises, getExercise, IMG_URL } from '../data/exercises.js';
+import { loadExercises, getExercise, loadPhoto } from '../data/exercises.js';
 
 const PAGE = 60;
 const RECENT_MAX = 12;
@@ -73,8 +73,7 @@ function thumb(e, cls = 'ex-thumb') {
   const img = el('img', cls);
   img.loading = 'lazy';
   img.alt = '';
-  img.src = IMG_URL + e.images[0];
-  img.onerror = () => img.classList.add('broken');
+  loadPhoto(img, e.images[0], () => img.classList.add('broken'));
   return img;
 }
 
@@ -609,9 +608,8 @@ export function initExercises(app) {
     const photos = el('div', 'ex-photos ex-sec-photos');
     for (const [i, src] of e.images.slice(0, 2).entries()) {
       const img = el('img', i === 0 ? 'show' : '');
-      img.src = IMG_URL + src;
       img.alt = `${e.name}: ${i === 0 ? 'start' : 'end'} position`;
-      img.onerror = () => img.classList.add('broken');
+      loadPhoto(img, src, () => img.classList.add('broken'));
       photos.append(img);
     }
     detail.append(photos);

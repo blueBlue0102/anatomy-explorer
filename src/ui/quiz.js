@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { LAYERS } from '../body/loadBody.js';
 import { describe, displayName } from '../data/structures.js';
 import { partsForMuscle, groupsForPart } from '../data/exerciseMuscles.js';
-import { loadExercises, IMG_URL } from '../data/exercises.js';
+import { loadExercises, loadPhoto } from '../data/exercises.js';
 import { PRESETS } from './layers.js';
 
 const GOOD = 0x34c77b;
@@ -51,7 +51,7 @@ export function initQuiz(app) {
     targetEl.textContent = target;
     postEl.textContent = post;
     imgEl.hidden = !img;
-    if (img) imgEl.src = img;
+    if (img) loadPhoto(imgEl, img, () => { imgEl.hidden = true; });
   };
 
   // ---------- "Find the ___" ----------
@@ -102,7 +102,7 @@ export function initQuiz(app) {
     const e = pool[Math.floor(Math.random() * pool.length)];
     quiz.target = e;
     quiz.history = [...quiz.history.slice(-30), e.id];
-    ask('Which muscle does', e.name, ' mainly work?', IMG_URL + e.images[0]);
+    ask('Which muscle does', e.name, ' mainly work?', e.images[0]);
   };
 
   const targetKeys = (e) => e.primaryMuscles.flatMap((g) => partsForMuscle(g, app.body));

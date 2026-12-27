@@ -1,7 +1,19 @@
 import { regionOf } from './exerciseMuscles.js';
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/exercises.json`;
-export const IMG_URL = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+// Photos are not in the repository (their copyright is unclear, see CREDITS.md). A local copy in
+// public/exercises/ is used when there is one; otherwise they load from free-exercise-db.
+const LOCAL_IMG_URL = `${import.meta.env.BASE_URL}exercises/`;
+const REMOTE_IMG_URL = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+
+/** Shows an exercise photo in `img`: the local copy, then the remote one, then `onMissing()`. */
+export function loadPhoto(img, path, onMissing) {
+  img.onerror = () => {
+    img.onerror = onMissing;
+    img.src = REMOTE_IMG_URL + path;
+  };
+  img.src = LOCAL_IMG_URL + path;
+}
 
 let pending = null;
 let byId = new Map();
