@@ -37,7 +37,8 @@ Forked from [ArianArsenal/anatomy-explorer](https://github.com/ArianArsenal/anat
 - **Shareable links.** The address bar always describes the current view (camera, layers, selection, slice,
   explode, exercise or workout), so copying the link reopens exactly what you see.
 - **Language menu.** 繁體中文 (Traditional Chinese, the default) or English, under the globe button at the top of
-  the sidebar. Only a small sample is in Chinese so far; the rest still shows English.
+  the sidebar. The interface and labels are in Chinese; most part names, descriptions and exercises still show
+  English.
 - **Studio rendering.** Physically based tissue materials (wet muscle, glossy cartilage, matte bone), lighting
   from a photographic HDR environment, and soft contact shadows.
 

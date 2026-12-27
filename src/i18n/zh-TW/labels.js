@@ -24,7 +24,18 @@ export default {
   // Body systems in src/data/structures.js
   system: {
     Skeletal: '骨骼系統',
+    Muscular: '肌肉系統',
     Circulatory: '循環系統',
+    Nervous: '神經系統',
+    Sensory: '感覺系統',
+    Respiratory: '呼吸系統',
+    Digestive: '消化系統',
+    'Digestive / Endocrine': '消化／內分泌系統',
+    Endocrine: '內分泌系統',
+    Lymphatic: '淋巴系統',
+    Urinary: '泌尿系統',
+    Reproductive: '生殖系統',
+    Integumentary: '皮膚系統',
   },
   // MUSCLE_GROUPS in src/data/exerciseMuscles.js
   muscle: {
@@ -63,13 +74,36 @@ export default {
     dumbbell: '啞鈴',
     cable: '滑輪',
     machine: '器械',
+    kettlebells: '壺鈴',
+    bands: '彈力帶',
+    'medicine ball': '藥球',
+    'exercise ball': '抗力球',
+    'foam roll': '滾筒',
+    'e-z curl bar': 'EZ槓',
+    'body only': '徒手',
+    other: '其他',
   },
   level: {
     beginner: '初階',
     intermediate: '中階',
     expert: '高階',
   },
-  force: {},
-  category: {},
-  mechanic: {},
+  force: {
+    push: '推',
+    pull: '拉',
+    static: '靜態',
+  },
+  category: {
+    strength: '肌力',
+    stretching: '伸展',
+    plyometrics: '增強式訓練',
+    powerlifting: '健力',
+    'olympic weightlifting': '奧林匹克舉重',
+    strongman: '大力士',
+    cardio: '有氧',
+  },
+  mechanic: {
+    compound: '複合動作',
+    isolation: '孤立動作',
+  },
 };
