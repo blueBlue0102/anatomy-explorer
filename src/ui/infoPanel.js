@@ -4,7 +4,7 @@ import { groupsForPart } from '../data/exerciseMuscles.js';
 import { muscleInfo } from '../data/muscleInfo.js';
 import { label, t } from '../i18n/index.js';
 
-const LAYER_NAMES = Object.fromEntries(LAYERS.map((l) => [l.id, label('layer', l.id, l.name)]));
+const LAYER_NAMES = Object.fromEntries(LAYERS.map((l) => [l.id, label('layer', l.id)]));
 
 export function initInfoPanel(app) {
   const el = document.getElementById('info');

@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "models": "node tools/optimize.mjs",
     "fix-model": "node tools/fix_model.mjs",
+    "part-names": "node tools/part-names.mjs",
     "exercises": "node tools/fetch-exercises.mjs"
   },
   "dependencies": {

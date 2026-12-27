@@ -1,4 +1,4 @@
-/** Muscle facts, keyed by the keys in src/data/muscleInfo.js: { masseter: { origin, insertion, action, nerve } }. */
+/** Muscle facts: same keys and fields as ../en/muscles.js. */
 export default {
   biceps_brachii: {
     origin: '長頭：肩胛骨盂上結節。短頭：喙突。',

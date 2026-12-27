@@ -172,7 +172,8 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 | `npm run preview` | Serves the production build locally |
 | `npm run models -- <rawDir>` | Re-optimizes the 3D model from a raw Blender export (see below) |
 | `npm run fix-model` | Removes body hair and fixes inside-out parts in the optimized model |
-| `npm run exercises` | Re-downloads the exercise list from free-exercise-db into `public/data/` |
+| `npm run exercises` | Re-downloads the exercise list from free-exercise-db into `public/data/` and `src/i18n/en/` |
+| `npm run part-names` | Rewrites the English part names in `src/i18n/en/` after the model files change |
 
 ## Project structure
 
@@ -181,7 +182,6 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 ├── public/
 │   ├── models/              One compressed GLB per layer (~15 MB total)
 │   ├── data/exercises.json  876 exercises (free-exercise-db)
-│   ├── data/exercise-steps.zh-TW.json  Translated exercise instructions
 │   └── env/                 Studio HDR environment map
 ├── src/
 │   ├── main.js              Entry point: wires UI modules and loads the model
@@ -192,11 +192,12 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 │   │   └── materials.js     Tissue materials (bone, muscle, skin, liver, …) and the slice plane
 │   ├── i18n/
 │   │   ├── index.js         Current language, text lookup and page translation
-│   │   ├── en.js            English interface text
-│   │   └── zh-TW/           Traditional Chinese tables
+│   │   ├── en/              English text (source)
+│   │   └── zh-TW/           Traditional Chinese text: the same files
 │   ├── data/
-│   │   ├── structures.js    Curated descriptions and name aliases
-│   │   ├── muscleInfo.js    Origin, insertion, action and nerve of ~80 main muscles
+│   │   ├── partId.js        Model part name → id and side
+│   │   ├── structures.js    Curated structures, their body systems and name aliases
+│   │   ├── muscleInfo.js    Which model parts are the ~80 main muscles
 │   │   ├── exercises.js     Loads the exercise library (shared by the panel, quiz and links)
 │   │   └── exerciseMuscles.js  Exercise muscle groups ↔ body regions and model parts
 │   └── ui/                  Layers, picking, search, info panel, quiz, exercise panel,
@@ -207,27 +208,27 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 
 ## Translations
 
-English is the source language: interface text is in `src/i18n/en.js`, and anatomy and exercise text stays in
-`src/data/`, the model files and `public/data/exercises.json`. A translation only changes what is displayed.
+Each language has a folder in `src/i18n/`. English (`en/`) is the source, and the files in `zh-TW/` have the same
+names and keys. A translation only changes what is displayed.
 Ids, filters, saved data and links are the same in every language, and search matches both languages.
 Anything without a translation is shown in English, so tables can be filled in bit by bit.
 
-| Text | File | Key |
-| --- | --- | --- |
-| Interface | `src/i18n/zh-TW/ui.js` | Key in `en.js` |
-| Layers, presets, systems, muscle groups, equipment, … | `src/i18n/zh-TW/labels.js` | Kind, then the value the code uses |
-| Names of the 3D parts | `src/i18n/zh-TW/parts.js` | Part id, such as `femur` |
-| Curated descriptions | `src/i18n/zh-TW/structures.js` | Id in `src/data/structures.js` |
-| Origin, insertion, action, nerve | `src/i18n/zh-TW/muscles.js` | Key in `src/data/muscleInfo.js` |
-| Exercise names | `src/i18n/zh-TW/exercises.js` | Exercise id |
-| Exercise instructions | `public/data/exercise-steps.zh-TW.json` | Exercise id → list of steps, one per English step |
+| Text | English | Chinese | Key |
+| --- | --- | --- | --- |
+| Interface | `en/ui.js` | `zh-TW/ui.js` | Text key, such as `quiz.start` |
+| Layers, presets, systems, muscle groups, equipment, … | `en/labels.js` | `zh-TW/labels.js` | Kind, then the value the code uses |
+| Curated names and descriptions | `en/structures.js` | `zh-TW/structures.js` | Id in `src/data/structures.js` |
+| Origin, insertion, action, nerve | `en/muscles.js` | `zh-TW/muscles.js` | Key in `src/data/muscleInfo.js` |
+| Names of the 3D parts | `en/parts.js` (generated) | `zh-TW/parts.js` | Part id, such as `femur` |
+| Exercise names | `en/exercises.js` (generated) | `zh-TW/exercises.js` | Exercise id |
+| Exercise instructions | `en/steps.json` (generated) | `zh-TW/steps.json` | Exercise id → list of steps, one per English step |
 
 - In code, use `t('key', { name })` for interface text and `label(kind, value)` for fixed values. Write whole
   sentences with `{placeholders}` rather than joining pieces, so a language can change the word order.
 - In `index.html`, leave the element empty and put the key in `data-i18n` (or `data-i18n-title`, `-label`,
-  `-placeholder`, `-rich`). The text goes in `en.js` and is filled in at startup.
-- To add a language, add it to `LANGUAGES` and `LOADERS` in `src/i18n/index.js` and copy the `zh-TW` folder and
-  the steps file.
+  `-placeholder`, `-rich`). The text goes in `en/ui.js` and is filled in at startup.
+- To add a language, add it to `LANGUAGES`, `LOADERS` and `STEP_LOADERS` in `src/i18n/index.js` and copy the
+  `zh-TW` folder.
 
 The choice is saved in the browser. Switching reloads the page and keeps the current view, but a running quiz
 and the search text are lost.

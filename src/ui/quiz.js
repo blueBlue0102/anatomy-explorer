@@ -31,7 +31,7 @@ export function initQuiz(app) {
 
   scope.append(
     new Option(t('quiz.scopeVisible'), 'visible'),
-    ...LAYERS.map((l) => new Option(label('layer', l.id, l.name), l.id)),
+    ...LAYERS.map((l) => new Option(label('layer', l.id), l.id)),
     new Option(t('quiz.scopeExercise'), 'exercise'),
   );
 
@@ -160,7 +160,7 @@ export function initQuiz(app) {
         say(t('ex.loadFailed'), 'bad');
         return;
       }
-      app.setAllLayers(PRESETS.Muscles);
+      app.setAllLayers(PRESETS.muscles);
       app.view.setView('front');
     }
     next();

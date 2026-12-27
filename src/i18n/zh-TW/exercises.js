@@ -1,4 +1,4 @@
-/** Exercise names, keyed by the exercise ids in public/data/exercises.json: { Barbell_Squat: '…' }. */
+/** Exercise names, keyed by exercise id. */
 export default {
   Barbell_Curl: '槓鈴彎舉',
   Barbell_Squat: '槓鈴深蹲',

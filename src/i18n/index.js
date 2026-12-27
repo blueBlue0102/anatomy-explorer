@@ -1,9 +1,8 @@
-import en from './en.js';
+import en from './en/index.js';
 
 /**
- * Interface language. English is the source: its interface text is in en.js and its anatomy and exercise
- * text stays in src/data/ and the model files. Another language is a set of tables (see zh-TW/) that are
- * only used for display, and anything missing from them is shown in English.
+ * Interface language. Each language is a folder of tables that are only used for display. English (en/) is
+ * the source: it is always loaded, and anything missing from another language is shown in English.
  *
  * The language is read once at startup, so changing it reloads the page.
  */
@@ -13,6 +12,8 @@ export const LANGUAGES = [
 ];
 const DEFAULT = 'zh-TW';
 const LOADERS = { 'zh-TW': () => import('./zh-TW/index.js') };
+// Exercise steps are large, so they are loaded with the exercise library instead of at startup.
+const STEP_LOADERS = { en: () => import('./en/steps.json'), 'zh-TW': () => import('./zh-TW/steps.json') };
 const STORE = 'anatomy.language';
 
 function savedLanguage() {
@@ -53,7 +54,7 @@ function format(entry, params, language) {
 }
 
 /** Interface text in English, whatever the current language. */
-export const tEn = (key, params = {}) => format(en[key] ?? key, params, 'en');
+export const tEn = (key, params = {}) => format(en.ui[key] ?? key, params, 'en');
 
 /** Interface text in the current language, with {placeholders} filled in from `params`. */
 export const t = (key, params = {}) => (tables.ui?.[key] ? format(tables.ui[key], params, lang) : tEn(key, params));
@@ -74,17 +75,31 @@ const collator = new Intl.Collator(lang === 'en' ? undefined : lang);
 export const compareNames = collator.compare;
 
 // ---------- Data text ----------
-/** Translation of a data entry by its stable id, or undefined when there is none. */
-export const translation = (table, id) => tables[table]?.[id] || undefined;
+/** Text at a path in the tables of the current language, else in the English ones. */
+const lookup = (table, id, field) => tables[table]?.[id]?.[field] || en[table]?.[id]?.[field];
 
-/** A data entry with the text fields that are translated replaced; the others stay English. */
-export const localize = (entry, table, id) => ({
-  ...entry,
-  ...Object.fromEntries(Object.entries(translation(table, id) ?? {}).filter(([, text]) => text)),
-});
+/** English entry of a table, whatever the current language: a name, or the fields of e.g. a curated structure. */
+export const englishText = (table, id) => en[table]?.[id];
+
+/** Fields of a data entry in the current language; a field that is not translated is English. */
+export const entryText = (table, id) =>
+  Object.fromEntries(Object.keys(englishText(table, id) ?? {}).map((field) => [field, lookup(table, id, field)]));
 
 /** Display label of a fixed value such as an equipment type or a muscle group; `value` itself stays the id. */
-export const label = (kind, value, english = value) => tables.labels?.[kind]?.[value] || english;
+export const label = (kind, value) => lookup('labels', kind, value) || value;
+
+/** Name of a part or an exercise in the current language, or undefined when it is English or not translated. */
+export const translation = (table, id) => tables[table]?.[id] || undefined;
+
+/** Loads the exercise steps and resolves to a function: exercise id → steps, each in English if not translated. */
+export async function loadSteps() {
+  const load = async (id) => (await STEP_LOADERS[id]()).default;
+  const [english, local] = await Promise.all([
+    load('en'),
+    lang === 'en' ? {} : load(lang).catch(() => ({})), // keep going in English
+  ]);
+  return (id) => english[id]?.map((step, i) => local[id]?.[i] || step);
+}
 
 // ---------- Static page text ----------
 const ATTRIBUTES = { 'data-i18n-title': 'title', 'data-i18n-label': 'aria-label', 'data-i18n-placeholder': 'placeholder' };

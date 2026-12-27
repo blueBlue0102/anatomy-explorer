@@ -98,7 +98,7 @@ export function initExercises(app) {
   const state = {
     data: null,
     tab: 'library',
-    region: 'All',
+    region: 'all',
     muscle: null, // muscle group the library is filtered to
     results: [],
     shown: 0,
@@ -192,8 +192,8 @@ export function initExercises(app) {
     state.region = r;
     for (const x of regionsEl.children) x.classList.toggle('active', x.dataset.region === r);
   };
-  for (const r of ['All', ...REGIONS]) {
-    const b = el('button', r === 'All' ? 'active' : '', r === 'All' ? t('ex.allRegions') : label('region', r));
+  for (const r of ['all', ...REGIONS]) {
+    const b = el('button', r === 'all' ? 'active' : '', r === 'all' ? t('ex.allRegions') : label('region', r));
     b.dataset.region = r;
     b.addEventListener('click', () => {
       setRegion(r);
@@ -229,7 +229,7 @@ export function initExercises(app) {
     const results = [];
     for (const e of state.data) {
       if (favs && !favourites.has(e.id)) continue;
-      if (state.region !== 'All' && e.region !== state.region) continue;
+      if (state.region !== 'all' && e.region !== state.region) continue;
       if (equipment && e.equipment !== equipment) continue;
       if (!tokens.every((w) => e.hay.includes(w))) continue;
       let role = null;
@@ -686,7 +686,7 @@ export function initExercises(app) {
     // Deep targets (e.g. the erector spinae under the lats) would be invisible: hide what covers them.
     const hidden = e.primaryMuscles.flatMap((g) => coverForMuscle(g, app.body)).filter((k) => map.get(k) !== 'primary');
     app.isolate(null);
-    app.setAllLayers(PRESETS.Muscles);
+    app.setAllLayers(PRESETS.muscles);
     app.setMuscleTint(map, hidden);
     app.view.setView(MUSCLE_GROUPS[e.primaryMuscles[0]]?.back ? 'back' : 'front');
     state.active = { type: 'exercise', e };
@@ -713,7 +713,7 @@ export function initExercises(app) {
       .flatMap(([g]) => coverForMuscle(g, app.body))
       .filter((k) => !keyLoad.get(k));
     app.isolate(null);
-    if (state.active?.type !== 'workout') app.setAllLayers(PRESETS.Muscles);
+    if (state.active?.type !== 'workout') app.setAllLayers(PRESETS.muscles);
     app.setMuscleTint(tint, hidden);
     state.active = { type: 'workout' };
     renderActive();
@@ -787,7 +787,7 @@ export function initExercises(app) {
     state.muscle = group;
     search.value = '';
     equipmentEl.value = '';
-    setRegion('All');
+    setRegion('all');
     setTab('library');
   }
 

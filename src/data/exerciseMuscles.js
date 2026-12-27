@@ -4,40 +4,40 @@
  * `cover` names superficial muscles that hide a deep group; they are hidden when it is the primary target.
  */
 export const MUSCLE_GROUPS = {
-  chest: { region: 'Chest', back: false, match: /pectoralis (major|minor)/ },
-  lats: { region: 'Back', back: true, match: /latissimus dorsi|teres major/ },
+  chest: { region: 'chest', back: false, match: /pectoralis (major|minor)/ },
+  lats: { region: 'back', back: true, match: /latissimus dorsi|teres major/ },
   'middle back': {
-    region: 'Back', back: true,
+    region: 'back', back: true,
     match: /rhomboid|transverse part of trapezius|ascending part of trapezius|infraspinatus|teres minor/,
     cover: /descending part of trapezius/,
   },
   'lower back': {
-    region: 'Back', back: true,
+    region: 'back', back: true,
     match: /iliocostalis|longissimus|spinalis|multifidus|quadratus lumborum/,
     cover: /latissimus dorsi|trapezius|serratus posterior|rhomboid|splenius/,
   },
-  traps: { region: 'Back', back: true, match: /descending part of trapezius|levator scapulae/ },
-  shoulders: { region: 'Shoulders', back: false, match: /deltoid|supraspinatus/ },
-  biceps: { region: 'Arms', back: false, match: /biceps brachii|brachialis|coracobrachialis/ },
-  triceps: { region: 'Arms', back: true, match: /triceps brachii|anconeus/ },
+  traps: { region: 'back', back: true, match: /descending part of trapezius|levator scapulae/ },
+  shoulders: { region: 'shoulders', back: false, match: /deltoid|supraspinatus/ },
+  biceps: { region: 'arms', back: false, match: /biceps brachii|brachialis|coracobrachialis/ },
+  triceps: { region: 'arms', back: true, match: /triceps brachii|anconeus/ },
   forearms: {
-    region: 'Arms',
+    region: 'arms',
     back: false,
     match: /brachioradialis|flexor carpi|extensor carpi|flexor digitorum (superficialis|profundus)|^extensor digitorum$|extensor digiti minimi|extensor indicis|palmaris longus|pronator|supinator|flexor pollicis longus|extensor pollicis|abductor pollicis longus/,
   },
-  abdominals: { region: 'Core', back: false, match: /rectus abdominis|abdominal oblique|transversus abdominis|pyramidalis/ },
-  glutes: { region: 'Legs', back: true, match: /gluteus/ },
-  quadriceps: { region: 'Legs', back: false, match: /rectus femoris|vastus/ },
-  hamstrings: { region: 'Legs', back: true, match: /biceps femoris|semitendinosus|semimembranosus/ },
-  calves: { region: 'Legs', back: true, match: /gastrocnemius|soleus|plantaris|calcaneal tendon/ },
-  adductors: { region: 'Legs', back: false, match: /adductor (longus|brevis|magnus|minimus)|gracilis|pectineus/ },
-  abductors: { region: 'Legs', back: false, match: /gluteus (medius|minimus)|tensor fasciae latae/, cover: /gluteus maximus/ },
-  neck: { region: 'Neck', back: false, match: /sternocleidomastoid|scalenus|splenius/ },
+  abdominals: { region: 'core', back: false, match: /rectus abdominis|abdominal oblique|transversus abdominis|pyramidalis/ },
+  glutes: { region: 'legs', back: true, match: /gluteus/ },
+  quadriceps: { region: 'legs', back: false, match: /rectus femoris|vastus/ },
+  hamstrings: { region: 'legs', back: true, match: /biceps femoris|semitendinosus|semimembranosus/ },
+  calves: { region: 'legs', back: true, match: /gastrocnemius|soleus|plantaris|calcaneal tendon/ },
+  adductors: { region: 'legs', back: false, match: /adductor (longus|brevis|magnus|minimus)|gracilis|pectineus/ },
+  abductors: { region: 'legs', back: false, match: /gluteus (medius|minimus)|tensor fasciae latae/, cover: /gluteus maximus/ },
+  neck: { region: 'neck', back: false, match: /sternocleidomastoid|scalenus|splenius/ },
 };
 
-export const REGIONS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Core', 'Legs', 'Neck'];
+export const REGIONS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'neck'];
 
-export const regionOf = (exercise) => MUSCLE_GROUPS[exercise.primaryMuscles[0]]?.region ?? 'Other';
+export const regionOf = (exercise) => MUSCLE_GROUPS[exercise.primaryMuscles[0]]?.region ?? 'other';
 
 const cache = new WeakMap();
 

@@ -7,7 +7,8 @@
   The files in `public/models/` are converted, simplified versions (see `tools/`). They are shared under the same
   CC BY-SA 4.0 license.
 - **Exercise library**: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas, released into
-  the public domain under the [Unlicense](https://unlicense.org/). `public/data/exercises.json` is a trimmed copy;
+  the public domain under the [Unlicense](https://unlicense.org/). `public/data/exercises.json`,
+  `src/i18n/en/exercises.js` and `src/i18n/en/steps.json` are a trimmed copy;
   the photos are **not** covered: they come from an earlier project and their copyright is unclear
   ([discussion](https://github.com/yuhonas/free-exercise-db/issues/13)). They are not included in this repository.
   The app loads them from free-exercise-db, or from a local copy in `public/exercises/` that git ignores.

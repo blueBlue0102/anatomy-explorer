@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { acceleratedRaycast, computeBatchedBoundsTree, disposeBatchedBoundsTree } from 'three-mesh-bvh';
 import { makeMaterial, kindColor, kindAlpha, depthPrepassMaterial } from './materials.js';
-import { registerModelName, slugify } from '../data/structures.js';
+import { parsePartName } from '../data/partId.js';
 
 THREE.BatchedMesh.prototype.computeBoundsTree = computeBatchedBoundsTree;
 THREE.BatchedMesh.prototype.disposeBoundsTree = disposeBatchedBoundsTree;
@@ -12,23 +12,16 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast; // the batched raycast tests 
 
 /** Outermost layer first; `order` drives render order so translucent outer layers draw after inner ones. */
 export const LAYERS = [
-  { id: 'skin', name: 'Skin', swatch: '#c79377', order: 7 },
-  { id: 'muscles', name: 'Muscles', swatch: '#962a29', order: 6 },
-  { id: 'arteries', name: 'Arteries', swatch: '#b3262b', order: 5 },
-  { id: 'veins', name: 'Veins', swatch: '#34478f', order: 4 },
-  { id: 'nerves', name: 'Nervous system', swatch: '#ead8a0', order: 3 },
-  { id: 'organs', name: 'Organs', swatch: '#c98377', order: 2 },
-  { id: 'skeleton', name: 'Skeleton', swatch: '#e2d4b6', order: 1 },
+  { id: 'skin', swatch: '#c79377', order: 7 },
+  { id: 'muscles', swatch: '#962a29', order: 6 },
+  { id: 'arteries', swatch: '#b3262b', order: 5 },
+  { id: 'veins', swatch: '#34478f', order: 4 },
+  { id: 'nerves', swatch: '#ead8a0', order: 3 },
+  { id: 'organs', swatch: '#c98377', order: 2 },
+  { id: 'skeleton', swatch: '#e2d4b6', order: 1 },
 ];
 
 export const partKey = (id, side) => (side > 0 ? `${id}:L` : side < 0 ? `${id}:R` : id);
-
-/** "Femur.l" → { id: 'femur', side: 1, name: 'Femur' } (Z-Anatomy marks the body's left/right with .l/.r). */
-function parseName(raw) {
-  const m = raw.match(/^(.*)\.([lr])$/);
-  const name = (m ? m[1] : raw).trim();
-  return { id: slugify(name), side: m ? (m[2] === 'l' ? 1 : -1) : 0, name };
-}
 
 /**
  * Copy of a loaded primitive in plain float32 world space. The GLBs store quantized vertices
@@ -95,8 +88,7 @@ export async function loadBody(onProgress = () => {}) {
       // GLTFLoader sanitises node names (drops the ".l"/".r"), so read the original from the JSON.
       const ref = gltf.parser.associations.get(node);
       const raw = ref?.nodes !== undefined ? json.nodes[ref.nodes].name : node.name;
-      const info = parseName(raw);
-      registerModelName(info.id, info.name);
+      const info = parsePartName(raw);
       node.traverse((o) => {
         if (!o.isMesh) return;
         entries.push({ layer, kind: (o.material?.name ?? '').replace(/^k:/, ''), info, geo: bakeGeometry(o) });

@@ -1,4 +1,4 @@
-/** Interface text: same keys and {placeholders} as ../en.js. */
+/** Interface text: same keys and {placeholders} as ../en/ui.js. */
 export default {
   // ---------- Page and sidebar ----------
   'app.title': '人體解剖探索',

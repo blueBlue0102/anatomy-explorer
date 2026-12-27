@@ -5,14 +5,14 @@ const ON = (opacity = 1) => ({ visible: true, opacity });
 
 /** Keyed by preset id; the buttons show label('preset', id). */
 export const PRESETS = {
-  'All layers': { skin: ON(0.22), muscles: ON(0.4), arteries: ON(), veins: ON(), nerves: ON(), organs: ON(), skeleton: ON() },
-  Skin: { skin: ON(), organs: ON() }, // organs supply the eyes
-  Muscles: { muscles: ON(), skeleton: ON() },
-  Skeleton: { skeleton: ON() },
-  Circulation: { arteries: ON(), veins: ON(), organs: ON(0.35), skeleton: ON(0.25) },
-  Nervous: { nerves: ON(), skeleton: ON(0.25) },
-  Organs: { organs: ON(), skeleton: ON(0.35) },
-  'X-ray': { skin: ON(0.15), muscles: ON(0.12), organs: ON(0.5), skeleton: ON() },
+  all: { skin: ON(0.22), muscles: ON(0.4), arteries: ON(), veins: ON(), nerves: ON(), organs: ON(), skeleton: ON() },
+  skin: { skin: ON(), organs: ON() }, // organs supply the eyes
+  muscles: { muscles: ON(), skeleton: ON() },
+  skeleton: { skeleton: ON() },
+  circulation: { arteries: ON(), veins: ON(), organs: ON(0.35), skeleton: ON(0.25) },
+  nervous: { nerves: ON(), skeleton: ON(0.25) },
+  organs: { organs: ON(), skeleton: ON(0.35) },
+  xray: { skin: ON(0.15), muscles: ON(0.12), organs: ON(0.5), skeleton: ON() },
 };
 
 export function initLayers(app) {
@@ -32,7 +32,7 @@ export function initLayers(app) {
   const rows = {};
   for (const l of LAYERS) {
     const li = document.createElement('li');
-    const layer = label('layer', l.id, l.name);
+    const layer = label('layer', l.id);
     li.className = 'layer';
     li.innerHTML = `
       <button class="swatch" style="background:${l.swatch}"></button>

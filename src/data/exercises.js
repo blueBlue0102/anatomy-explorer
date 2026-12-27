@@ -1,9 +1,7 @@
-import { lang, label, translation } from '../i18n/index.js';
+import { englishText, label, loadSteps, translation } from '../i18n/index.js';
 import { regionOf } from './exerciseMuscles.js';
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/exercises.json`;
-// Translated instructions: exercise id → steps, in the same order as the English ones.
-const STEPS_URL = `${import.meta.env.BASE_URL}data/exercise-steps.${lang}.json`;
 // Photos are not in the repository (their copyright is unclear, see CREDITS.md). A local copy in
 // public/exercises/ is used when there is one; otherwise they load from free-exercise-db.
 const LOCAL_IMG_URL = `${import.meta.env.BASE_URL}exercises/`;
@@ -18,15 +16,10 @@ export function loadPhoto(img, path, onMissing) {
   img.src = LOCAL_IMG_URL + path;
 }
 
-/** Translated instructions, or none when the language has no usable file (the steps then stay English). */
-async function loadSteps() {
-  if (lang === 'en') return {};
-  try {
-    const res = await fetch(STEPS_URL);
-    return (res.ok && await res.json()) || {};
-  } catch {
-    return {};
-  }
+async function loadData() {
+  const res = await fetch(DATA_URL);
+  if (!res.ok) throw new Error(`${DATA_URL}: HTTP ${res.status}`);
+  return res.json();
 }
 
 let pending = null;
@@ -39,16 +32,13 @@ let byId = new Map();
  * muscles) and `hay` (everything, including secondary muscles).
  */
 export function loadExercises() {
-  const list = () => fetch(DATA_URL).then((res) => {
-    if (!res.ok) throw new Error(`${DATA_URL}: HTTP ${res.status}`);
-    return res.json();
-  });
-  pending ??= Promise.all([list(), loadSteps()])
-    .then(([all, steps]) => {
+  pending ??= Promise.all([loadData(), loadSteps()])
+    .then(([all, stepsOf]) => {
       const data = all.map((e) => {
         const region = regionOf(e);
-        const name = translation('exercises', e.id) ?? e.name;
-        const lnames = [...new Set([e.name, name])].map((s) => s.toLowerCase());
+        const english = englishText('exercises', e.id) ?? e.id;
+        const name = translation('exercises', e.id) ?? english;
+        const lnames = [...new Set([english, name])].map((s) => s.toLowerCase());
         const words = (tags) => tags.filter(([, v]) => v)
           .flatMap(([kind, v]) => [...new Set([v, label(kind, v)])]).join(' ').toLowerCase();
         const muscles = (groups) => groups.map((g) => ['muscle', g]);
@@ -60,7 +50,7 @@ export function loadExercises() {
           ...e,
           region,
           label: name,
-          steps: e.instructions?.map((s, i) => steps[e.id]?.[i] || s),
+          steps: stepsOf(e.id),
           lnames,
           main,
           hay: `${lnames.join(' ')} ${main} ${words(muscles(e.secondaryMuscles))}`,

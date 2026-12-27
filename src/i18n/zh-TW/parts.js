@@ -1,6 +1,6 @@
 /**
  * Names of the 3D model parts, keyed by part id: the English name in lower case with underscores and
- * without left/right (slugify() in src/data/structures.js), for example short_head_of_biceps_brachii.
+ * without left/right (src/data/partId.js), for example short_head_of_biceps_brachii.
  */
 export default {
   femur: '股骨',

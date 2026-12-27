@@ -35,7 +35,7 @@ document.getElementById('sidebar-toggle').addEventListener('click', () => root.c
 if (window.innerWidth < 760) root.classList.add('collapsed');
 
 const loading = document.getElementById('loading');
-app.setAllLayers(PRESETS['All layers']);
+app.setAllLayers(PRESETS.all);
 app.loadBody((f) => { loading.textContent = t('loading.progress', { percent: Math.round(f * 100) }); })
   .then(async () => {
     // Compile every material in its opaque and translucent variants, with and without the
