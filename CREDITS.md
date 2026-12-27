@@ -16,3 +16,7 @@
 - **Muscle facts** (`src/data/muscleInfo.js`): origin, insertion, action and nerve summaries written for this
   project from standard anatomy references, in plain language. They are meant for learning; check a
   textbook before relying on them clinically.
+- **Chinese terms**: glossaries of the [National Academy for Educational Research](https://terms.naer.edu.tw)
+  (國家教育研究院樂詞網): 醫學名詞, 人體解剖學, 兩岸對照名詞－醫學, 體育名詞 and 體育運動詞庫. The site allows free use,
+  including changes, [if the source is credited](https://terms.naer.edu.tw/mysite/about/2/). Comments in
+  `src/i18n/zh-TW/` cite the entries. The other Chinese text is our own and is not endorsed by the academy.

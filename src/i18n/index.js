@@ -13,7 +13,7 @@ export const LANGUAGES = [
 const DEFAULT = 'zh-TW';
 const LOADERS = { 'zh-TW': () => import('./zh-TW/index.js') };
 // Exercise steps are large, so they are loaded with the exercise library instead of at startup.
-const STEP_LOADERS = { en: () => import('./en/steps.json'), 'zh-TW': () => import('./zh-TW/steps.json') };
+const STEP_LOADERS = { en: () => import('./en/steps.json'), 'zh-TW': () => import('./zh-TW/steps.js') };
 const STORE = 'anatomy.language';
 
 function savedLanguage() {

@@ -10,7 +10,9 @@
     "models": "node tools/optimize.mjs",
     "fix-model": "node tools/fix_model.mjs",
     "part-names": "node tools/part-names.mjs",
-    "exercises": "node tools/fetch-exercises.mjs"
+    "exercises": "node tools/fetch-exercises.mjs",
+    "terms": "node tools/fetch-terms.mjs",
+    "check-i18n": "node tools/check-i18n.mjs"
   },
   "dependencies": {
     "three": "^0.187.0",

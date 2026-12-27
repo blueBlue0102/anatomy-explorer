@@ -174,6 +174,8 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 | `npm run fix-model` | Removes body hair and fixes inside-out parts in the optimized model |
 | `npm run exercises` | Re-downloads the exercise list from free-exercise-db into `public/data/` and `src/i18n/en/` |
 | `npm run part-names` | Rewrites the English part names in `src/i18n/en/` after the model files change |
+| `npm run terms` | Downloads the official glossaries that the Chinese translations cite into `.terms/` (git-ignored) |
+| `npm run check-i18n` | Checks the source comment of every Chinese text; add `-- --pending` to list texts to review |
 
 ## Project structure
 
@@ -209,7 +211,7 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 ## Translations
 
 Each language has a folder in `src/i18n/`. English (`en/`) is the source, and the files in `zh-TW/` have the same
-names and keys. A translation only changes what is displayed.
+names and keys (`steps` is `.js` there, because JSON cannot hold comments). A translation only changes what is displayed.
 Ids, filters, saved data and links are the same in every language, and search matches both languages.
 Anything without a translation is shown in English, so tables can be filled in bit by bit.
 
@@ -221,7 +223,7 @@ Anything without a translation is shown in English, so tables can be filled in b
 | Origin, insertion, action, nerve | `en/muscles.js` | `zh-TW/muscles.js` | Key in `src/data/muscleInfo.js` |
 | Names of the 3D parts | `en/parts.js` (generated) | `zh-TW/parts.js` | Part id, such as `femur` |
 | Exercise names | `en/exercises.js` (generated) | `zh-TW/exercises.js` | Exercise id |
-| Exercise instructions | `en/steps.json` (generated) | `zh-TW/steps.json` | Exercise id → list of steps, one per English step |
+| Exercise instructions | `en/steps.json` (generated) | `zh-TW/steps.js` | Exercise id → list of steps, one per English step |
 
 - In code, use `t('key', { name })` for interface text and `label(kind, value)` for fixed values. Write whole
   sentences with `{placeholders}` rather than joining pieces, so a language can change the word order.
@@ -229,6 +231,35 @@ Anything without a translation is shown in English, so tables can be filled in b
   `-placeholder`, `-rich`). The text goes in `en/ui.js` and is filled in at startup.
 - To add a language, add it to `LANGUAGES`, `LOADERS` and `STEP_LOADERS` in `src/i18n/index.js` and copy the
   `zh-TW` folder.
+
+### Sources of the Chinese text
+
+Every Chinese text has a comment that says where it comes from, on the same line or on the line above it. Run
+`npm run terms` once, then `npm run check-i18n` after each change.
+
+```js
+femur: '股骨', // [A] 醫學名詞 20754948 "femur"
+patella: '髕骨', // [A] 醫學名詞 20764572 "patella"（原文：髕骨；膝蓋骨）
+```
+
+A citation is the glossary, the id of the entry and its English name. `（原文：…）` gives the official Chinese when
+it differs from the text.
+
+| Grade | Meaning | Comment |
+| --- | --- | --- |
+| `[A]` | The official term | One citation |
+| `[B]` | Built from official terms only | Citations joined by ` + ` |
+| `[C]` | No official source | `待審：<reason>`, or `已審：<reason>` once a person has approved it |
+| `[T]` | Our own translation of a sentence | `術語：<citations or 無>`, then `；待審：<terms without a source>` if any |
+| `[UI]` | Interface wording, only in `ui.js` and `labels.js` | Nothing |
+
+Do not add new `[C]` texts before they are approved: leave them out, and the app shows English.
+
+The glossaries are published by the National Academy for Educational Research (國家教育研究院). In order of preference:
+醫學名詞, 人體解剖學, 兩岸醫學名詞 (the Taiwanese terms), 體育名詞 and 體育運動詞庫. They contain some mistakes
+(醫學名詞 20754535 calls the external oblique 腹內斜肌, the internal one), so compare entries before citing one.
+
+### Language choice
 
 The choice is saved in the browser. Switching reloads the page and keeps the current view, but a running quiz
 and the search text are lost.
