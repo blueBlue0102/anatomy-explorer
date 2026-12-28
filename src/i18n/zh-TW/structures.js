@@ -408,7 +408,7 @@ export default {
   renal_artery: {
     name: '腎動脈', // [A] 醫學名詞 20767812 "renal artery"
     // [T]
-    description: '把血液送到腎臟過濾。兩顆腎臟合計接收心臟輸出血量的大約 20%。',
+    description: '把心臟輸出血量的大約 20% 送到每一顆腎臟過濾。',
   },
   celiac_trunk: {
     name: '腹腔幹', // [A] 醫學名詞 20750069 "coeliac trunk"

@@ -38,7 +38,7 @@ export default {
   'Band_Assisted_Pull-Up': '彈力帶輔助引體向上', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Band_Good_Morning: '彈力帶早安運動', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Band_Good_Morning_Pull_Through: '彈力帶早安運動（固定在柱子）', // [AI] 彈力帶一端繞柱子、一端套頸後；一般版是踩在腳下，用固定方式區分
-  Band_Hip_Adductions: '彈力帶髖內收', // [AI] 照原名翻譯；但步驟寫的是把腿往外抬，比較像髖外展
+  Band_Hip_Adductions: '彈力帶髖內收', // [AI] 照原名翻譯
   Band_Pull_Apart: '彈力帶拉開', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Band_Skull_Crusher: '彈力帶碎顱式三頭伸展', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Barbell_Ab_Rollout: '槓鈴滾動健腹（撐體起始）', // [AI] 從伏地挺身的姿勢開始滾，和跪姿版區分
@@ -115,7 +115,7 @@ export default {
   Cable_Deadlifts: '滑輪硬舉', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   'Cable_Hammer_Curls_-_Rope_Attachment': '滑輪錘式彎舉（繩索把手）', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Cable_Hip_Adduction: '滑輪髖內收', // [AI] 官方沒有這個動作名稱；採健身房常見說法
-  Cable_Incline_Pushdown: '上斜仰臥滑輪直臂下拉', // [AI] 原文叫下壓，但步驟是手臂打直、用背闊肌往下拉，不是三頭下壓
+  Cable_Incline_Pushdown: '上斜滑輪下壓', // [AI] 照原名翻譯
   Cable_Incline_Triceps_Extension: '上斜滑輪三頭伸展', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Cable_Internal_Rotation: '滑輪肩內旋', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Cable_Iron_Cross: '滑輪十字下拉', // [AI] 雙手往兩側平伸、再直臂往下拉，姿勢像體操的十字
@@ -335,7 +335,7 @@ export default {
   'Iliotibial_Tract-SMR': '髂脛束滾筒放鬆', // [AI] SMR 是自我筋膜放鬆，健身房說「滾筒放鬆」
   Inchworm: '毛毛蟲爬行', // [AI] 英文是尺蠖；台灣教練多叫「毛毛蟲」
   Incline_Barbell_Triceps_Extension: '上斜槓鈴三頭伸展', // [AI] 官方沒有這個動作名稱；採健身房常見說法
-  Incline_Bench_Pull: '上斜俯臥正握划船', // [AI] 資料標的器材是槓鈴，步驟卻用啞鈴，所以譯名不寫器材
+  Incline_Bench_Pull: '上斜俯臥正握划船', // [AI] 原名沒有寫器材，譯名也不寫
   Incline_Cable_Chest_Press: '上斜滑輪胸推', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Incline_Cable_Flye: '上斜滑輪飛鳥', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Incline_Dumbbell_Bench_With_Palms_Facing_In: '上斜啞鈴對握臥推（掌心相對）', // [AI] 和另一筆上斜啞鈴對握臥推步驟相同，照原文括號註明掌心相對來區別
@@ -361,7 +361,7 @@ export default {
   Isometric_Chest_Squeezes: '雙手合掌推胸（等長）', // [AI] 官方沒有這個動作名稱；依步驟的實際動作翻譯
   'Isometric_Neck_Exercise_-_Front_And_Back': '頸部等長抗阻（前後）', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   'Isometric_Neck_Exercise_-_Sides': '頸部等長抗阻（左右）', // [AI] 官方沒有這個動作名稱；採健身房常見說法
-  Isometric_Wipers: '雨刷式伏地挺身', // [AI] 身體左右來回移動像雨刷；步驟其實有動作，所以不寫等長
+  Isometric_Wipers: '等長雨刷式伏地挺身', // [AI] 照原名翻譯；身體左右來回移動像雨刷，姿勢是伏地挺身
   IT_Band_and_Glute_Stretch: '仰臥繞帶髂脛束與臀部伸展', // [AI] 官方沒有這個動作名稱；依步驟的實際動作翻譯
   'Jackknife_Sit-Up': 'V字仰臥起坐', // [AI] 原文直譯是「折刀」；手腳同時抬起成 V 字，台灣多叫「V字起坐」
   'Janda_Sit-Up': 'Janda 仰臥起坐', // [AI] 以捷克復健醫師 Janda 命名，沒有通行譯名；特點是同時夾緊臀肌和腿後肌
@@ -393,7 +393,7 @@ export default {
   Knee_Across_The_Body: '仰臥屈膝轉體臀部伸展', // [AI] 官方沒有這個動作名稱；依步驟的實際動作翻譯
   Knee_Circles: '膝蓋繞圈', // [AI] 官方沒有這個動作名稱；依步驟的實際動作翻譯
   Knee_Tuck_Jump: '抱膝跳', // [AI] 官方作「團身跳」（體育運動詞庫 125d1186 "tuck jump"），健身房較常說「抱膝跳」
-  Knee_Hip_Raise_On_Parallel_Bars: '撐體架抬腿', // [AI] 手肘靠墊撐住身體做；原文寫抬膝，步驟是腿打直往上抬
+  Knee_Hip_Raise_On_Parallel_Bars: '雙槓抬膝／抬髖', // [AI] 照原名翻譯
   Kneeling_Arm_Drill: '跪姿擺臂練習', // [AI] 官方沒有這個動作名稱；依步驟的實際動作翻譯
   Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists: '跪姿滑輪捲腹交替轉體', // [AI] 官方沒有這個動作名稱；採健身房常見說法
   Kneeling_Cable_Triceps_Extension: '跪姿滑輪三頭伸展', // [AI] 官方沒有這個動作名稱；採健身房常見說法
@@ -552,7 +552,7 @@ export default {
   Power_Clean: '瞬發上膊', // [AI] 只微蹲接槓的上膊；官方作「高上搏」（體育運動詞庫 2ae02b1e "power clean"），健身房較常說「瞬發上膊」或「爆發上膊」
   Power_Clean_from_Blocks: '箱上瞬發上膊', // [AI] 槓鈴放在箱子或墊塊上開始拉；用字比照官方的「箱上抓舉」（體育運動詞庫 2c0cc8c2 "snatch from the boxes"）
   Power_Jerk: '瞬發上挺', // [AI] 官方沒有這個動作名稱；採健身房常見說法
-  Power_Partials: '啞鈴側平舉（半程）', // [AI] partial 指只做部分行程；步驟寫到肩膀高度，其實和一般側平舉相同
+  Power_Partials: '啞鈴側平舉（半程）', // [AI] partial 指只做部分行程
   Power_Snatch: '瞬發抓舉', // [AI] 只微蹲接槓的抓舉，用字和「瞬發上膊」一致
   Power_Snatch_from_Blocks: '箱上瞬發抓舉', // [AI] 槓鈴放在箱子或墊塊上開始拉；用字比照官方的「箱上抓舉」（體育運動詞庫 2c0cc8c2 "snatch from the boxes"）
   Power_Stairs: '大力士搬重物上階梯', // [AI] 大力士比賽項目，把重物一階一階提上去

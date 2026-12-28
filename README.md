@@ -262,6 +262,8 @@ The glossaries are published by the National Academy for Educational Research (�
 (醫學名詞 20754535 calls the external oblique 腹內斜肌, the internal one), so compare entries before
 citing one, and use `[AI]` with an explanation where the official entry is wrong.
 
+Descriptions and exercise instructions follow the English text, even where it looks wrong or contradicts itself.
+
 ### Language choice
 
 The choice is saved in the browser. Switching reloads the page and keeps the current view, but a running quiz

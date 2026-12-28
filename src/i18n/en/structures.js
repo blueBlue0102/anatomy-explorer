@@ -85,7 +85,7 @@ export default {
   popliteal_artery: { name: 'Popliteal artery', description: 'Runs behind the knee and divides into the tibial arteries.' },
   posterior_tibial_artery: { name: 'Posterior tibial artery', description: 'Supplies the back of the leg and the sole. Its pulse can be felt behind the inner ankle.' },
   anterior_tibial_artery: { name: 'Anterior tibial artery', description: 'Supplies the front of the leg and continues as the dorsalis pedis artery on top of the foot.' },
-  renal_artery: { name: 'Renal artery', description: 'Carries blood to a kidney for filtering. The two kidneys together receive about 20% of the heart’s output.' },
+  renal_artery: { name: 'Renal artery', description: 'Carries about 20% of the heart’s output to each kidney for filtering.' },
   celiac_trunk: { name: 'Celiac trunk', description: 'A short aortic branch that supplies the liver, stomach and spleen.' },
   superior_mesenteric_artery: { name: 'Superior mesenteric artery', description: 'Supplies the small intestine and the first half of the large intestine.' },
 
