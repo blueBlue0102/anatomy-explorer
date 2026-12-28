@@ -21,7 +21,7 @@ const slim = used.map((e) => Object.fromEntries(KEEP.map((k) => [k, e[k] ?? null
 
 fs.mkdirSync('public/data', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(slim));
-fs.writeFileSync(STEPS, `${JSON.stringify(Object.fromEntries(used.map((e) => [e.id, e.instructions ?? []])), null, 2)}\n`);
+fs.writeFileSync(STEPS, `${JSON.stringify(Object.fromEntries(used.map((e) => [e.id, (e.instructions ?? []).filter((step) => step.trim())])), null, 2)}\n`);
 writeTable(NAMES, [
   'Exercise names, keyed by exercise id.',
   'Generated from free-exercise-db by `npm run exercises`: do not edit by hand.',

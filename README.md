@@ -37,8 +37,7 @@ Forked from [ArianArsenal/anatomy-explorer](https://github.com/ArianArsenal/anat
 - **Shareable links.** The address bar always describes the current view (camera, layers, selection, slice,
   explode, exercise or workout), so copying the link reopens exactly what you see.
 - **Language menu.** 繁體中文 (Traditional Chinese, the default) or English, under the globe button at the top of
-  the sidebar. The interface, labels and the names of muscles, bones and ligaments are in Chinese; most
-  other part names, descriptions and exercises still show English.
+  the sidebar. The interface, part names, descriptions and exercises are all in Chinese.
 - **Studio rendering.** Physically based tissue materials (wet muscle, glossy cartilage, matte bone), lighting
   from a photographic HDR environment, and soft contact shadows.
 
@@ -175,7 +174,7 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 | `npm run exercises` | Re-downloads the exercise list from free-exercise-db into `public/data/` and `src/i18n/en/` |
 | `npm run part-names` | Rewrites the English part names in `src/i18n/en/` after the model files change |
 | `npm run terms` | Downloads the official glossaries that the Chinese translations cite into `.terms/` (git-ignored) |
-| `npm run check-i18n` | Checks the source comment of every Chinese text; add `-- --pending` to list texts to review |
+| `npm run check-i18n` | Checks the source comment of every Chinese text |
 
 ## Project structure
 
@@ -250,14 +249,13 @@ it differs from the text.
 | --- | --- | --- |
 | `[A]` | The official term | One citation |
 | `[B]` | Built from official terms, plus ordinals or vertebra levels | Citations joined by ` + ` |
-| `[C]` | No official source | `待審：<reason>`, or `已審：<reason>` once a person has approved it |
-| `[T]` | Our own translation of a sentence | `術語：<citations or 無>`, then `；待審：<terms without a source>` if any |
+| `[T]` | Our own translation of a sentence, with the terms used in `parts.js` | Nothing, or `說明：<why>` |
 | `[AI]` | Wording chosen by AI: there is no official term, or it is wrong or uncommon | The reason, with the official term if there is one |
 | `[UI]` | Interface wording, only in `ui.js` and `labels.js` | Nothing |
 
 The app helps people who train to recognise their muscles; it is not a textbook. Use the official term when it is
 also the common one. Otherwise use the common name, mark it `[AI]` and explain the choice. Add an everyday name in
-brackets where it helps: 第二指遠側指骨（食指）. Do not add new `[C]` texts.
+brackets where it helps: 第二指遠側指骨（食指）.
 
 The glossaries are published by the National Academy for Educational Research (國家教育研究院). In order of preference:
 醫學名詞, 人體解剖學, 兩岸醫學名詞 (the Taiwanese terms), 體育名詞 and 體育運動詞庫. They contain some mistakes

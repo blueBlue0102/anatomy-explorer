@@ -3,6 +3,9 @@
  * without left/right (src/data/partId.js), for example short_head_of_biceps_brachii.
  */
 export default {
+  // ---------- skin ----------
+  skin: '皮膚', // [A] 醫學名詞 20769388 "skin"
+
   // ---------- muscles ----------
   abdominal_part_of_pectoralis_major_muscle: '胸大肌腹部（下胸）', // [AI] 官方詞組成「胸大肌腹部」（醫學名詞 20762006 "musculus pectoralis major" + 人體解剖學 3172399 "Pars abdominalis"）；加註健身俗稱，也避免誤會成肚子
   abductor_digiti_minimi_of_foot: '外展小趾肌', // [A] 醫學名詞 20761886 "musculus abductor digiti minimi pedis"
@@ -22,7 +25,7 @@ export default {
   brachialis_muscle: '肱肌', // [A] 醫學名詞 20761903 "musculus brachialis"
   brachioradialis_muscle: '肱橈肌', // [A] 醫學名詞 20747718 "brachioradialis"
   bucinator: '頰肌', // [A] 醫學名詞 20761905 "musculus buccinator"
-  calcaneal_tendon: '跟腱', // [A] 醫學名詞 20748222 "calcaneal tendon"
+  calcaneal_tendon: '跟腱（阿基里斯腱）', // [AI] 官方作「跟腱」（醫學名詞 20748222 "calcaneal tendon"）；加註俗稱
   clavicular_head_of_pectoralis_major_muscle: '胸大肌鎖骨部（上胸）', // [AI] 官方詞組成「胸大肌鎖骨部」（醫學名詞 20762006 "musculus pectoralis major" + 人體解剖學 3172423 "Pars clavicularis"）；加註健身俗稱
   clavicular_part_of_deltoid_muscle: '前三角肌', // [AI] 官方詞組成「三角肌鎖骨部」（醫學名詞 20751715 "deltoid muscle" + 人體解剖學 3172423 "Pars clavicularis"）；鎖骨部在前側，健身常說「前三角肌」
   coccygeus_muscle: '尾骨肌', // [A] 醫學名詞 20750028 "coccygeus"
@@ -262,6 +265,816 @@ export default {
   ventral_parts_of_lateral_intertransversarii_lumborum_muscles: '腰外側橫突間肌腹側部', // [AI] 官方只有「橫突間肌」（醫學名詞 20761857 "musculi intertransversarii"）；加上位置
   zygomaticus_major_muscle: '大顴肌', // [A] 醫學名詞 20774017 "zygomaticus major muscle"
   zygomaticus_minor_muscle: '小顴肌', // [A] 醫學名詞 20774018 "zygomaticus minor muscle"
+
+  // ---------- arteries ----------
+  abdominal_aorta: '腹主動脈', // [A] 人體解剖學 3169462 "Aorta abdominalis"
+  accessory_branch_of_middle_meningeal_artery: '腦膜副動脈', // [A] 醫學名詞 20743460 "accessory meningeal artery"
+  angular_artery: '內眥動脈', // [A] 醫學名詞 20745251 "angular artery"
+  anterior_branch_of_renal_artery: '腎動脈前支', // [AI] 官方沒有這個分支；由「腎動脈」（醫學名詞 20767812 "renal artery"）加「前支」
+  anterior_cerebral_artery: '大腦前動脈', // [A] 人體解剖學 3169204 "A. cerebralis anterior"
+  anterior_circumflex_humeral_artery: '旋肱前動脈', // [A] 醫學名詞 20745439 "anterior humeral circumflex artery"
+  anterior_communicating_artery: '前交通動脈', // [A] 人體解剖學 3169223 "A. communicans anterior"
+  anterior_deep_temporal_artery: '顳深前動脈', // [A] 醫學名詞 20745434 "anterior deep temporal artery"
+  anterior_division_of_internal_iliac_artery: '髂內動脈前幹', // [AI] 官方沒有這一段；髂內動脈（人體解剖學 3167950 "**A. ilica interna"）分成前、後兩大幹，常稱前幹、後幹
+  anterior_ethmoidal_artery: '篩前動脈', // [A] 醫學名詞 20745436 "anterior ethmoidal artery"
+  anterior_inferior_cerebellar_artery: '小腦下前動脈', // [A] 醫學名詞 20745442 "anterior inferior cerbellar artery"
+  anterior_inferior_pancreaticoduodenal_artery: '胰十二指腸下前動脈', // [AI] 官方只有不分前後的「胰十二指腸下動脈」（醫學名詞 20758382 "inferior pancreaticoduodenal artery"）；這是它的前支，語序比照「小腦下前動脈」
+  anterior_interventricular_artery: '前室間動脈（左前降支）', // [AI] 官方作「前室間動脈」（醫學名詞 20745453 "anterior interventricular artery"）；加註心臟科與新聞常用的「左前降支」（LAD）
+  anterior_septal_branches_of_anterior_ethmoidal_artery: '篩前動脈鼻中隔前支', // [AI] 官方沒有這個分支；由「篩前動脈」（醫學名詞 20745436 "anterior ethmoidal artery"）加分布位置
+  anterior_spinal_artery: '脊髓前動脈', // [A] 醫學名詞 20745493 "anterior spinal artery"
+  anterior_temporal_branch: '大腦中動脈顳葉前支', // [AI] 官方沒有這個分支；英文只寫「前顳支」，補上所屬的大腦中動脈（人體解剖學 3169205 "A. cerebralis media"）才看得懂
+  anterior_tibial_artery: '脛前動脈', // [A] 醫學名詞 20745502 "anterior tibial artery"
+  anterior_vein_of_left_lung: '左肺前段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集肺的前段，用字與「左肺前段動脈」一致
+  anterior_vein_of_right_lung: '右肺前段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集肺的前段，用字與「右肺前段動脈」一致
+  aortic_arch: '主動脈弓', // [A] 醫學名詞 20745699 "aortic arch"
+  apical_vein_of_right_lung: '右肺尖段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集肺的尖段（最頂端），用字與「右肺尖段動脈」一致
+  apicoposterior_vein_of_left_lung: '左肺尖後段靜脈', // [AI] 官方沒有肺段血管的譯名；左肺的尖段與後段常合稱尖後段
+  appendicular_artery: '闌尾動脈', // [A] 醫學名詞 20745819 "appendicular artery"
+  arcuate_artery: '弓形動脈', // [A] 人體解剖學 3169189 "A. arcuata"
+  artery_of_central_sulcus: '中央溝動脈', // [B] 醫學名詞 20749010 "central sulcus" + 醫學名詞 20746046 "artery"
+  artery_of_precentral_sulcus: '中央前溝動脈', // [B] 人體解剖學 3173798 "Sulcus præcentralis" + 醫學名詞 20746046 "artery"
+  artery_of_pterygoid_canal: '翼管動脈', // [A] 人體解剖學 3169197 "A. canalis pterygoidei"
+  ascending_aorta: '升主動脈', // [A] 人體解剖學 3169463 "Aorta ascendens"
+  ascending_branch_of_left_colic_artery: '左結腸動脈升支', // [AI] 官方沒有這個分支；由「左結腸動脈」（人體解剖學 3169219 "A. colica sinistra"）加「升支」，指往上走的分支
+  ascending_pharyngeal_artery: '咽升動脈', // [A] 醫學名詞 20746179 "ascending pharyngeal artery"
+  axillary_artery: '腋動脈', // [A] 醫學名詞 20746706 "axillary artery"
+  basilar_artery: '基底動脈', // [A] 醫學名詞 20747005 "basilar artery"
+  brachial_artery: '肱動脈', // [A] 醫學名詞 20747696 "brachial artery"
+  brachiocephalic_trunk: '頭臂幹', // [A] 醫學名詞 20747712 "brachiocephalic trunk"
+  branch_to_angular_gyrus: '大腦中動脈角迴支', // [AI] 官方沒有這個分支；「角迴」見 醫學名詞 20745256 "angular gyrus syndrome"，並補上所屬的大腦中動脈
+  buccal_artery: '頰動脈', // [A] 醫學名詞 20747990 "buccal artery"
+  calcaneal_branches_of_fibular_artery: '腓動脈跟骨支', // [AI] 官方沒有這個分支；由「腓動脈」（醫學名詞 20755081 "fibular artery"）加分布位置
+  calcaneal_branches_of_posterior_tibial_artery: '脛後動脈跟骨支', // [AI] 官方沒有這個分支；由「脛後動脈」（醫學名詞 20766288 "posterior tibial artery"）加分布位置
+  callosomarginal_artery: '胼胝體緣動脈', // [AI] 官方沒有這條動脈；沿胼胝體（醫學名詞 20750805 "corpus callosum"）上方的扣帶溝走，採常見譯名
+  central_retinal_artery: '視網膜中央動脈', // [A] 人體解剖學 3169200 "A. centralis retinæ"
+  circumflex_artery_of_heart: '左冠狀動脈迴旋支', // [AI] 官方只有泛稱「迴旋動脈」（醫學名詞 20749777 "circumflex artery"）；心臟的這條是左冠狀動脈的分支，常稱「迴旋支」
+  circumflex_scapular_artery: '旋肩胛動脈', // [A] 人體解剖學 3169214 "A. circumflexa scapulæ"
+  coeliac_trunk: '腹腔幹', // [A] 醫學名詞 20750069 "coeliac trunk"
+  colic_branch_of_ileocolic_artery: '迴結腸動脈結腸支', // [AI] 官方沒有這個分支；由「迴結腸動脈」（醫學名詞 20758015 "ileocolic artery"）加分布位置
+  common_hepatic_artery: '肝總動脈', // [A] 醫學名詞 20750284 "common hepatic artery"
+  common_iliac_artery: '髂總動脈', // [A] 醫學名詞 20750286 "common iliac artery"
+  common_interosseous_artery: '骨間總動脈', // [A] 醫學名詞 20750288 "common interosseous artery"
+  common_palmar_digital_arteries: '指掌側總動脈', // [A] 醫學名詞 20750299 "common volar digital arterys"
+  common_plantar_digital_arteries: '趾底總動脈', // [A] 醫學名詞 20750294 "common plantar digital arterys"
+  costocervical_trunk: '肋頸幹', // [A] 人體解剖學 3174073 "Truncus costocervicalis"
+  deep_artery_of_penis: '陰莖深動脈', // [A] 人體解剖學 3169284 "A. profunda penis"
+  deep_brachial_artery: '肱深動脈', // [A] 醫學名詞 20751574 "deep brachial artery"
+  deep_branch_of_transverse_cervical_artery: '頸橫動脈深支', // [B] 人體解剖學 3169311 "A. transversa colli" + 醫學名詞 20751568 "deep"（原文：深的） + 醫學名詞 20767539 "ramus"（原文：支；枝）
+  deep_cervical_artery: '頸深動脈', // [A] 醫學名詞 20751576 "deep cervical artery"
+  deep_external_pudendal_artery: '陰部外深動脈', // [AI] 官方只有不分深淺的「陰部外動脈」（醫學名詞 20754545 "external pudendal arterys"）；深淺的位置比照「旋髂深動脈」
+  deep_femoral_artery: '股深動脈', // [A] 醫學名詞 20751584 "deep femoral artery"
+  deep_palmar_arch: '掌深動脈弓', // [AI] 官方有「深掌動脈弓」（醫學名詞 20751595 "deep palmar arterial arch"）與「掌深弓」（人體解剖學 3169532 "Arcus volaris profundus"）；合用兩者，和「掌深靜脈弓」對稱
+  deep_plantar_artery: '足底深動脈', // [AI] 官方沒有對應的譯名；足背動脈穿到足底的深支，照字面翻譯
+  descending_branch_of_lateral_circumflex_femoral_artery: '旋股外側動脈降支', // [AI] 官方沒有這個分支；由「旋股外側動脈」（醫學名詞 20759497 "lateral femoral circumflex artery"）加「降支」，指往下走的分支
+  descending_branch_of_left_colic_artery: '左結腸動脈降支', // [AI] 官方沒有這個分支；由「左結腸動脈」（人體解剖學 3169219 "A. colica sinistra"）加「降支」，指往下走的分支
+  descending_palatine_artery: '腭降動脈', // [A] 醫學名詞 20752038 "descending palatine artery"
+  distal_lateral_striate_branches: '紋狀體外側動脈遠側支', // [AI] 官方只有不分遠近的「紋狀體外側動脈」（醫學名詞 20759512 "lateral striate artery"）；加「遠側支」和近側支區分
+  dorsal_artery_of_penis: '陰莖背動脈', // [A] 人體解剖學 3169231 "A. dorsalis penis"
+  dorsal_carpal_anastomosis: '腕背動脈網', // [AI] 官方作「腕背網」（人體解剖學 3173335 "Rete carpi dorsale"）；補上「動脈」才知道是血管
+  dorsal_carpal_branch_of_ulnar_artery: '尺動脈腕背支', // [AI] 官方沒有這個分支；由「尺動脈」（醫學名詞 20772494 "ulnar artery"）加分布位置
+  dorsal_digital_arteries_of_foot: '趾背動脈', // [A] 醫學名詞 20752568 "dorsal digital arterys of foot"
+  dorsal_digital_arteries_of_hand: '指背動脈', // [A] 醫學名詞 20752569 "dorsal digital arterys of hand"
+  dorsal_metacarpal_arteries: '掌背動脈', // [A] 醫學名詞 20752593 "dorsal metacarpal artery"
+  dorsal_metatarsal_arteries: '蹠背動脈', // [AI] 官方作「蹠骨背動脈」（醫學名詞 20752595 "dorsal metatarsal arterys"）；縮成「蹠背動脈」，和官方的「蹠背靜脈」（醫學名詞 20773164 "venae metatarsales dorsales"）對稱
+  dorsalis_pedis_artery: '足背動脈', // [A] 人體解剖學 3169230 "A. dorsalis pedis"
+  external_carotid_artery: '頸外動脈', // [A] 醫學名詞 20754506 "external carotid artery"
+  external_iliac_artery: '髂外動脈', // [A] 醫學名詞 20754519 "external iliac artery"
+  facial_artery: '面動脈', // [A] 人體解剖學 3167948 "**A. facialis"
+  femoral_artery: '股動脈', // [A] 醫學名詞 20754934 "femoral artery"
+  fibular_artery: '腓動脈', // [A] 醫學名詞 20755081 "fibular artery"
+  first_posterior_intercostal_artery: '第一肋間後動脈', // [B] 醫學名詞 20766246 "posterior intercostal artery"
+  frontal_branch_of_superficial_temporal_artery: '顳淺動脈額支', // [AI] 官方沒有這個分支；由「顳淺動脈」（人體解剖學 3169303 "A. temporalis superficialis"）加分布位置（額頭）
+  frontal_branches_of_callosomarginal_artery: '胼胝體緣動脈額葉支', // [AI] 官方沒有這個分支；供應大腦額葉，所以寫「額葉支」，不和額頭的「額支」混淆
+  gastroduodenal_artery: '胃十二指腸動脈', // [A] 醫學名詞 20755886 "gastroduodenal artery"
+  greater_palatine_artery: '腭大動脈', // [A] 醫學名詞 20756460 "greater palatine artery"
+  ileal_branch_of_ileocolic_artery: '迴結腸動脈迴腸支', // [AI] 官方沒有這個分支；由「迴結腸動脈」（醫學名詞 20758015 "ileocolic artery"）加分布位置
+  ileocolic_artery: '迴結腸動脈', // [A] 醫學名詞 20758015 "ileocolic artery"
+  iliacus_branch_of_iliolumbar_artery: '髂腰動脈髂肌支', // [AI] 官方沒有這個分支；由「髂腰動脈」（醫學名詞 20758040 "iliolumbar artery"）加它供應的髂肌
+  iliolumbar_artery: '髂腰動脈', // [A] 醫學名詞 20758040 "iliolumbar artery"
+  inferior_alveolar_artery: '下齒槽動脈', // [A] 醫學名詞 20758339 "inferior alveolar artery"
+  inferior_basal_vein_of_left_lung: '左肺基底段下靜脈', // [AI] 官方沒有肺段血管的譯名；收集肺底段的靜脈分上、下兩條，這是下面那條；和支氣管的肺段用字一致
+  inferior_basal_vein_of_right_lung: '右肺基底段下靜脈', // [AI] 官方沒有肺段血管的譯名；收集肺底段的靜脈分上、下兩條，這是下面那條；和支氣管的肺段用字一致
+  inferior_epigastric_artery: '腹壁下動脈', // [A] 醫學名詞 20758358 "inferior epigastric artery"
+  inferior_gluteal_artery: '臀下動脈', // [A] 醫學名詞 20758362 "inferior gluteal arterys"
+  inferior_labial_artery: '下唇動脈', // [AI] 官方作「下頷脣動脈」（人體解剖學 3168115 "*A. labialis mandibularis"），舊式說法；採常見說法，和官方的「下唇靜脈」（醫學名詞 20758365 "inferior labial veins"）對稱
+  inferior_lateral_genicular_artery: '膝下外側動脈', // [AI] 官方作「膝腓遠側動脈」（人體解剖學 3169241 "A. genus distalis fibularis"），舊式說法；改用常見的上下、內外側說法
+  inferior_lingular_vein_of_left_lung: '左肺下舌段靜脈', // [AI] 官方沒有這條靜脈；「舌葉」比照官方「肺舌葉下支氣管」（醫學名詞 20758369 "inferior lingular bronchus"）；和支氣管的肺段用字一致
+  inferior_medial_genicular_artery: '膝下內側動脈', // [AI] 官方作「膝下內動脈」（醫學名詞 20760775 "medial inferior genicular artery"）；補「側」字，和膝下外側動脈一致
+  inferior_mesenteric_artery: '腸繫膜下動脈', // [A] 醫學名詞 20758372 "inferior mesenteric artery"
+  inferior_pancreaticoduodenal_artery: '胰十二指腸下動脈', // [A] 醫學名詞 20758382 "inferior pancreaticoduodenal artery"
+  inferior_phrenic_artery: '膈下動脈', // [A] 醫學名詞 20758384 "inferior phrenic artery"
+  inferior_suprarenal_artery: '腎上腺下動脈', // [A] 醫學名詞 20758345 "inferior capsular artery"
+  inferior_thyroid_artery: '甲狀腺下動脈', // [A] 醫學名詞 20758391 "inferior thyroid artery"
+  inferior_ulnar_collateral_artery: '尺側下副動脈', // [AI] 官方作「尺側下側支動脈」（醫學名詞 20758396 "inferior ulnar collateral artery"），易被誤會成分支；用「副動脈」和官方的「橈側副動脈」（人體解剖學 3169221 "A. collateralis radialis"）一致
+  infra_orbital_artery: '眶下動脈', // [A] 人體解剖學 3169248 "A. infraorbitalis"
+  insular_branches_of_middle_cerebral_artery_m2: '大腦中動脈腦島支（M2 段）', // [AI] 官方沒有這個分支；「腦島」見 人體解剖學 3171197 "Insula"，M2 是臨床的分段代號
+  insular_branches_of_middle_cerebral_artery_m2_segment: '大腦中動脈腦島支（M2 段）', // [AI] 官方沒有這個分支；「腦島」見 人體解剖學 3171197 "Insula"；和上一筆是同一構造的左右兩側（模型左右命名不同），所以同名
+  internal_carotid_artery: '頸內動脈', // [A] 醫學名詞 20758622 "internal carotid artery"
+  internal_iliac_artery: '髂內動脈', // [A] 人體解剖學 3167950 "**A. ilica interna"
+  internal_pudendal_artery: '陰部內動脈', // [A] 醫學名詞 20758648 "internal pudendal artery"
+  internal_thoracic_artery: '胸內動脈', // [A] 醫學名詞 20758658 "internal thoracic artery"
+  intrarenal_arteries_of_left_kidney: '左腎內動脈', // [AI] 官方沒有這個統稱；指左腎裡面的動脈
+  intrarenal_arteries_of_right_kidney: '右腎內動脈', // [AI] 官方沒有這個統稱；指右腎裡面的動脈
+  lacrimal_artery: '淚腺動脈', // [A] 醫學名詞 20759339 "lacrimal artery"
+  lateral_circumflex_femoral_artery: '旋股外側動脈', // [A] 醫學名詞 20759497 "lateral femoral circumflex artery"
+  lateral_frontobasal_artery: '額底外側動脈', // [AI] 官方沒有這條動脈；供應大腦額葉底面的外側
+  lateral_occipital_artery: '枕葉外側動脈', // [AI] 官方沒有這條動脈；供應大腦枕葉，寫「枕葉」以免和頭皮的枕動脈混淆
+  lateral_plantar_artery: '足底外側動脈', // [AI] 官方作「足底外動脈」（醫學名詞 20754541 "external plantar artery"），另有舊式說法「足底腓側動脈」（人體解剖學 3168136 "*A. plantaris fibularis"）；採常見說法
+  lateral_pontine_branches_of_basilar_artery: '基底動脈橋腦外側支', // [AI] 官方沒有這個分支；由「基底動脈」（醫學名詞 20747005 "basilar artery"）加「橋腦」（醫學名詞 20766112 "pons"）
+  lateral_tarsal_artery: '跗外側動脈', // [AI] 官方作「跗腓側動脈」（人體解剖學 3168145 "*A. tarsea fibularis"），腓側是舊式說法；改用外側，和官方的「跗內側動脈」（醫學名詞 20760796 "medial tarsal artery"）一致
+  lateral_thoracic_artery: '胸外側動脈', // [A] 人體解剖學 3169305 "A. thoracica lateralis"
+  lateral_vein_of_right_lung: '右肺外側段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集肺的外側段，用字與「右肺外側段動脈」一致
+  left_colic_artery: '左結腸動脈', // [A] 人體解剖學 3169219 "A. colica sinistra"
+  left_common_carotid_artery: '左頸總動脈', // [B] 醫學名詞 20769316 "sinister"（原文：左的；不吉的） + 人體解剖學 3169198 "A. carotis communis"
+  left_coronary_artery: '左冠狀動脈', // [A] 人體解剖學 3169226 "A. coronaria (cordis) sinistra"（原文：左(心)冠狀動脈）
+  left_gastric_artery: '胃左動脈', // [A] 醫學名詞 20759539 "left gastric artery"
+  left_inferior_pulmonary_vein: '左下肺靜脈', // [A] 醫學名詞 20759546 "left inferior pulmonary vein"
+  left_renal_artery: '左腎動脈', // [A] 醫學名詞 20759556 "left renal artery"
+  left_subclavian_artery: '左鎖骨下動脈', // [A] 醫學名詞 20759557 "left subclavian artery"
+  left_superior_pulmonary_vein: '左上肺靜脈', // [AI] 官方漏了這條，只有對側的「右上肺靜脈」（醫學名詞 20768209 "right superior pulmonary vein"）；左側比照
+  left_testicular_artery: '左睪丸動脈', // [B] 醫學名詞 20769316 "sinister"（原文：左的；不吉的） + 人體解剖學 3169304 "A. testicularis"
+  lingular_vein_of_left_lung: '左肺舌段靜脈', // [AI] 官方沒有這條靜脈；「舌葉」比照官方「肺舌葉下支氣管」（醫學名詞 20758369 "inferior lingular bronchus"）；和支氣管的肺段用字一致
+  long_posterior_ciliary_arteries: '睫狀後長動脈', // [A] 醫學名詞 20759936 "long posterior ciliary artery"
+  lumbar_arteries: '腰動脈', // [A] 醫學名詞 20760029 "lumbar arterys"
+  lumbar_branch_of_iliolumbar_artery: '髂腰動脈腰支', // [AI] 官方沒有這個分支；由「髂腰動脈」（醫學名詞 20758040 "iliolumbar artery"）加分布位置
+  marginal_artery: '結腸邊緣動脈', // [AI] 官方沒有這條動脈；英文只寫「邊緣動脈」，模型裡它沿著大腸走，補上「結腸」才清楚
+  maxillary_artery: '上顎動脈', // [AI] 官方作「上頜動脈」（醫學名詞 20760672 "maxillary artery"）；「頜」依台灣習慣改「顎」，和上顎骨一致
+  medial_circumflex_femoral_artery: '旋股內側動脈', // [AI] 官方作「股動脈內側迴旋支」（醫學名詞 20760773 "medial femoral circumflex artery"）；改成和「旋股外側動脈」相同的說法
+  medial_occipital_artery: '枕葉內側動脈', // [AI] 官方沒有這條動脈；供應大腦枕葉，寫「枕葉」以免和頭皮的枕動脈混淆
+  medial_plantar_artery: '足底內側動脈', // [AI] 官方譯名相同（醫學名詞 20760787 "medial plantar artery"），但用了異體字「内」；改用台灣標準字「內」
+  medial_pontine_branches_of_basilar_artery: '基底動脈橋腦內側支', // [AI] 官方沒有這個分支；由「基底動脈」（醫學名詞 20747005 "basilar artery"）加「橋腦」（醫學名詞 20766112 "pons"）
+  medial_vein_of_right_lung: '右肺內側段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集肺的內側段，用字與「右肺內側段動脈」一致
+  median_sacral_artery: '薦正中動脈', // [A] 醫學名詞 20760814 "median sacral artery"
+  mental_branch_of_inferior_alveolar_artery: '下齒槽動脈頦支', // [AI] 官方把這條血管叫「頦動脈」（人體解剖學 3169261 "A. mentalis"）；照英文寫成下齒槽動脈的分支，頦就是下巴
+  middle_cerebral_artery_m1_segment: '大腦中動脈（M1 段）', // [AI] 「大腦中動脈」是官方譯名（人體解剖學 3169205 "A. cerebralis media"）；M1 是臨床的分段代號，指最前面一段
+  middle_cerebral_artery_m3_segment: '大腦中動脈（M3 段）', // [AI] 「大腦中動脈」是官方譯名（人體解剖學 3169205 "A. cerebralis media"）；M3 是臨床的分段代號
+  middle_colic_artery: '中結腸動脈', // [A] 醫學名詞 20761285 "middle colic artery"
+  middle_collateral_artery: '中側副動脈', // [A] 人體解剖學 3169220 "A. collateralis media"
+  middle_genicular_artery: '膝中動脈', // [A] 醫學名詞 20761294 "middle genicular artery"
+  middle_meningeal_artery: '腦膜中動脈', // [A] 人體解剖學 3169260 "A. meningica media"
+  musculophrenic_artery: '肌膈動脈', // [A] 醫學名詞 20761880 "musculophrenic artery"
+  mylohyoid_branch_of_inferior_alveolar_artery: '下齒槽動脈下顎舌骨肌支', // [AI] 官方沒有這個分支；由「下齒槽動脈」（醫學名詞 20758339 "inferior alveolar artery"）加它供應的下顎舌骨肌
+  obturator_artery: '閉孔動脈', // [A] 醫學名詞 20763163 "obturator artery"
+  occipital_artery: '枕動脈', // [A] 人體解剖學 3169265 "A. occipitalis"
+  ophthalmic_artery: '眼動脈', // [A] 醫學名詞 20763456 "ophthalmic artery"
+  orbitofrontal_branches_of_anterior_cerebral_artery: '大腦前動脈眶額支', // [AI] 官方沒有這個分支；供應額葉靠眼眶的那一面，常稱眶額
+  palmar_carpal_branch_of_radial_artery: '橈動脈腕掌支', // [AI] 官方沒有這個分支；由「橈動脈」（醫學名詞 20767450 "radial artery"）加分布位置（手腕掌側）
+  palmar_metacarpal_arteries: '掌心動脈', // [A] 人體解剖學 3169341 "Aa. metacarpicæ volares"
+  parietal_branches_of_middle_cerebral_artery: '大腦中動脈頂葉支', // [AI] 官方沒有這個分支；由「大腦中動脈」（人體解剖學 3169205 "A. cerebralis media"）加它供應的頂葉
+  parieto_occipital_artery: '頂枕動脈', // [AI] 官方沒有這條動脈；沿大腦頂葉與枕葉之間的頂枕溝走
+  patellar_anastomosis: '髕骨動脈網', // [AI] 官方作「髕網」（人體解剖學 3173340 "Rete patellæ"）；補上「骨」和「動脈」才知道是髕骨周圍的血管
+  pectoral_branches_of_thoraco_acromial_artery: '胸肩峰動脈胸肌支', // [AI] 官方沒有這個分支；由「胸肩峰動脈」（人體解剖學 3169307 "A. thoracoacromialis"）加它供應的胸肌
+  perforating_branches_of_plantar_metatarsal_arteries: '蹠底動脈穿通支', // [AI] 官方對應的舊稱是「穿蹠深枝」（人體解剖學 3168130 "*A. metatarsea perforans"）；改成看得懂的說法，「穿通」見 醫學名詞 20764768 "perforating"
+  perforating_femoral_arteries: '股穿通動脈', // [AI] 官方只有泛稱「穿通動脈」（醫學名詞 20764769 "perforating artery"）；這幾條穿過大腿後側肌肉，所以加「股」
+  pericallosal_artery: '胼胝體周動脈', // [AI] 官方沒有這條動脈；貼著胼胝體（醫學名詞 20750805 "corpus callosum"）走，和「胼胝體緣動脈」用字一致
+  plantar_arch: '足底動脈弓', // [AI] 官方作「足底弓；蹠弓」（人體解剖學 3169519 "Arcus plantaris"）；補上「動脈」，以免誤會成腳底的足弓
+  plantar_metatarsal_arteries: '蹠底動脈', // [AI] 官方作「蹠骨底動脈」（醫學名詞 20765693 "planter metatarsal arterys"）；縮成「蹠底動脈」，和官方的「蹠底靜脈」（人體解剖學 3174519 "Vv. metatarseæ plantares"）對稱
+  popliteal_artery: '膕動脈', // [A] 醫學名詞 20766125 "popliteal artery"
+  postcentral_arterial_branch: '中央後溝動脈', // [B] 人體解剖學 3173796 "Sulcus postcentralis" + 醫學名詞 20746046 "artery"
+  posterior_branch_of_renal_artery: '腎動脈後支', // [AI] 官方沒有這個分支；由「腎動脈」（醫學名詞 20767812 "renal artery"）加「後支」
+  posterior_cerebral_artery: '大腦後動脈', // [A] 醫學名詞 20766221 "posterior cerebral artery"
+  posterior_circumflex_humeral_artery: '旋肱後動脈', // [A] 醫學名詞 20766243 "posterior humeral circumflex artery"
+  posterior_communicating_artery: '後交通動脈', // [A] 醫學名詞 20766225 "posterior communicating artery"
+  posterior_deep_temporal_artery: '顳深後動脈', // [A] 醫學名詞 20766236 "posterior deep temporal artery"
+  posterior_division_of_internal_iliac_artery: '髂內動脈後幹', // [AI] 官方沒有這一段；髂內動脈（人體解剖學 3167950 "**A. ilica interna"）分成前、後兩大幹，常稱前幹、後幹
+  posterior_ethmoidal_artery: '篩後動脈', // [A] 醫學名詞 20766239 "posterior ethmoidal artery"
+  posterior_inferior_cerebellar_artery: '小腦下後動脈', // [A] 醫學名詞 20766244 "posterior inferior cerebellar artery"
+  posterior_intercostal_arteries: '肋間後動脈', // [A] 醫學名詞 20766246 "posterior intercostal artery"
+  posterior_interosseous_artery: '骨間後動脈', // [A] 醫學名詞 20766248 "posterior interosseous artery"
+  posterior_lateral_nasal_branches_of_sphenopalatine_artery: '蝶腭動脈鼻後外側支', // [AI] 官方作「鼻後外側及中隔動脈」（人體解剖學 3169344 "Aa. nasales posteriores laterales et septi"），把兩組分支合成一條；這裡分開，只取外側
+  posterior_parietal_artery: '頂葉後動脈', // [AI] 官方沒有這條動脈；供應大腦頂葉的後部，寫「頂葉」才知道是腦部血管
+  posterior_septal_branches_of_sphenopalatine_artery: '蝶腭動脈鼻中隔後支', // [AI] 官方作「鼻後外側及中隔動脈」（人體解剖學 3169344 "Aa. nasales posteriores laterales et septi"），把兩組分支合成一條；這裡分開，只取鼻中隔
+  posterior_superior_alveolar_artery: '上齒槽後動脈', // [A] 醫學名詞 20766282 "posterior superior dental artery"
+  posterior_temporal_branch: '大腦中動脈顳葉後支', // [AI] 官方沒有這個分支；英文只寫「後顳支」，補上所屬的大腦中動脈（人體解剖學 3169205 "A. cerebralis media"）才看得懂
+  posterior_tibial_artery: '脛後動脈', // [A] 醫學名詞 20766288 "posterior tibial artery"
+  posterior_vein_of_right_lung: '右肺後段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集肺的後段，用字與「右肺後段動脈」一致
+  prefrontal_artery: '前額葉動脈', // [AI] 官方沒有這條動脈；供應大腦的前額葉
+  proper_hepatic_artery: '肝固有動脈', // [A] 人體解剖學 3169243 "A. hepatica propria"
+  proper_palmar_digital_arteries: '指掌側固有動脈', // [A] 人體解剖學 3169331 "Aa. digitales volares propriæ"
+  proper_plantar_digital_arteries: '趾底固有動脈', // [AI] 官方只有不分段的「趾底動脈」（人體解剖學 3169329 "Aa. digitales plantares"）；「固有」比照「指掌側固有動脈」，和「趾底總動脈」區分
+  proximal_lateral_striate_branches: '紋狀體外側動脈近側支', // [AI] 官方只有不分遠近的「紋狀體外側動脈」（醫學名詞 20759512 "lateral striate artery"）；加「近側支」和遠側支區分
+  radial_artery: '橈動脈', // [A] 醫學名詞 20767450 "radial artery"
+  radial_collateral_artery: '橈側副動脈', // [A] 人體解剖學 3169221 "A. collateralis radialis"
+  recurrent_interosseous_artery: '骨間返動脈', // [A] 人體解剖學 3169252 "A. interossea recurrens"
+  right_colic_artery: '右結腸動脈', // [A] 人體解剖學 3169217 "A. colica dextra"
+  right_common_carotid_artery: '右頸總動脈', // [A] 醫學名詞 20768186 "right common carotid artery"
+  right_coronary_artery: '右冠狀動脈', // [A] 醫學名詞 20768189 "right coronary artery"
+  right_inferior_pulmonary_vein: '右下肺靜脈', // [A] 醫學名詞 20768198 "right inferior pulmonary vein"
+  right_inferolateral_branch_of_right_coronary_artery: '右冠狀動脈下外側支', // [AI] 官方沒有這個分支；由「右冠狀動脈」（醫學名詞 20768189 "right coronary artery"）加位置
+  right_renal_artery: '右腎動脈', // [A] 醫學名詞 20768204 "right renal artery"
+  right_subclavian_artery: '右鎖骨下動脈', // [A] 醫學名詞 20768206 "right subclavian artery"
+  right_superior_pulmonary_vein: '右上肺靜脈', // [A] 醫學名詞 20768209 "right superior pulmonary vein"
+  right_testicular_artery: '右睪丸動脈', // [B] 醫學名詞 20768179 "right"（原文：右側的；右的） + 人體解剖學 3169304 "A. testicularis"
+  second_posterior_intercostal_artery: '第二肋間後動脈', // [B] 醫學名詞 20766246 "posterior intercostal artery"
+  septal_branches_of_anterior_interventricular_artery: '前室間動脈中隔支', // [AI] 官方沒有這個分支；由「前室間動脈」（醫學名詞 20745453 "anterior interventricular artery"）加它供應的心室中隔
+  septal_branches_of_posterior_ethmoidal_artery: '篩後動脈鼻中隔支', // [AI] 官方沒有這個分支；由「篩後動脈」（醫學名詞 20766239 "posterior ethmoidal artery"）加分布位置
+  short_posterior_ciliary_arteries: '睫狀後短動脈', // [AI] 官方只有「睫狀後長動脈」（醫學名詞 20759936 "long posterior ciliary artery"）；短的那組比照
+  sigmoid_arteries: '乙狀結腸動脈', // [A] 人體解剖學 3169354 "Aa. sigmoideæ"
+  spinal_branch_of_iliolumbar_artery: '髂腰動脈脊髓支', // [AI] 官方沒有這個分支；由「髂腰動脈」（醫學名詞 20758040 "iliolumbar artery"）加分布位置，這條分支進入椎管供應脊髓一帶
+  splenic_artery: '脾動脈', // [A] 醫學名詞 20769849 "splenic artery"
+  subcostal_artery: '肋下動脈', // [A] 人體解剖學 3169296 "A. subcostalis"
+  submental_artery: '頦下動脈', // [A] 人體解剖學 3169298 "A. submentalis"
+  subscapular_artery: '肩胛下動脈', // [A] 人體解剖學 3169299 "A. subscapularis"
+  superficial_branch_of_medial_plantar_artery: '足底內側動脈淺支', // [AI] 官方沒有這個分支；由「足底內側動脈」（醫學名詞 20760787 "medial plantar artery"）加「淺支」
+  superficial_branch_of_transverse_cervical_artery: '頸橫動脈淺支', // [B] 人體解剖學 3169311 "A. transversa colli" + 醫學名詞 20770716 "superficial"（原文：淺的；淺層的） + 醫學名詞 20767539 "ramus"（原文：支；枝）
+  superficial_epigastric_artery: '腹壁淺動脈', // [A] 人體解剖學 3169232 "A. epigastrica superficialis"
+  superficial_external_pudendal_artery: '陰部外淺動脈', // [AI] 官方只有不分深淺的「陰部外動脈」（醫學名詞 20754545 "external pudendal arterys"）；深淺的位置比照「旋髂淺動脈」
+  superficial_palmar_arch: '掌淺動脈弓', // [AI] 官方有「淺掌動脈弓」（醫學名詞 20770730 "superficial palmar arterial arch"）與「掌淺弓」（人體解剖學 3169533 "Arcus volaris superficialis"）；合用兩者，和「掌淺靜脈弓」對稱
+  superficial_temporal_artery: '顳淺動脈', // [A] 人體解剖學 3169303 "A. temporalis superficialis"
+  superior_anorectal_artery: '直腸上動脈', // [AI] 官方作「直腸顱側(上)動脈」（人體解剖學 3167953 "**A. rectalis cranialis"），顱側是舊式說法；採常見說法，和官方的「直腸上靜脈」（醫學名詞 20770789 "superior rectal vein"）對稱
+  superior_basal_vein_of_left_lung: '左肺基底段上靜脈', // [AI] 官方沒有肺段血管的譯名；收集肺底段的靜脈分上、下兩條，這是上面那條；和支氣管的肺段用字一致
+  superior_basal_vein_of_right_lung: '右肺基底段上靜脈', // [AI] 官方沒有肺段血管的譯名；收集肺底段的靜脈分上、下兩條，這是上面那條；和支氣管的肺段用字一致
+  superior_cerebellar_artery: '小腦上動脈', // [A] 人體解剖學 3169203 "A. cerebellaris superior"
+  superior_epigastric_artery: '腹壁上動脈', // [AI] 官方作「腹壁顱側動脈」（人體解剖學 3168105 "*A. epigastrica cranialis"），顱側是舊式說法；採常見說法，和官方的「腹壁上靜脈」（醫學名詞 20770760 "superior epigastric veins"）對稱
+  superior_gluteal_artery: '臀上動脈', // [AI] 官方作「臀顱側動脈」（人體解剖學 3168113 "*A. glutæa cranialis"），顱側是舊式說法；採常見說法，和「臀下動脈」對應
+  superior_labial_artery: '上唇動脈', // [AI] 官方作「上頜脣動脈」（人體解剖學 3168116 "*A. labialis maxillaris"），舊式說法；採常見說法，和官方的「上唇靜脈」（醫學名詞 20770766 "superior labial vein"）對稱
+  superior_lateral_genicular_artery: '膝上外側動脈', // [AI] 官方作「膝腓近側動脈」（人體解剖學 3168110 "A. genus proximalis fibularis"），舊式說法；改用常見的上下、內外側說法
+  superior_lingular_vein_of_left_lung: '左肺上舌段靜脈', // [AI] 官方沒有這條靜脈；「舌葉」比照官方「肺舌葉上支氣管」（醫學名詞 20770770 "superior lingular bronchus"）；和支氣管的肺段用字一致
+  superior_medial_genicular_artery: '膝上內側動脈', // [AI] 官方作「膝上內動脈」（醫學名詞 20760793 "medial superior genicular artery"）；補「側」字，和膝上外側動脈一致
+  superior_mesenteric_artery: '腸繫膜上動脈', // [A] 醫學名詞 20770776 "superior mesenteric artery"
+  superior_phrenic_arteries: '膈上動脈', // [AI] 官方作「膈胸面動脈」（人體解剖學 3168154 "*Aa. phrenicæ thoracicæ"），舊式說法；採常見說法，和官方的「膈下動脈」（醫學名詞 20758384 "inferior phrenic artery"）對應
+  superior_ulnar_collateral_artery: '尺側上副動脈', // [AI] 官方作「尺近側副動脈」（人體解剖學 3168102 "*A. collateralis ulnaris proximalis"），舊式說法；用字和「尺側下副動脈」「橈側副動脈」一致
+  superior_vein_of_left_lung: '左肺下葉上段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集下葉的上段，不是整個上葉，用字與「左肺上段動脈」一致；加「下葉」，因為這一段在下葉的頂端
+  superior_vein_of_right_lung: '右肺下葉上段靜脈', // [AI] 官方沒有肺段血管的譯名；這條靜脈收集下葉的上段，不是整個上葉，用字與「右肺上段動脈」一致；加「下葉」，因為這一段在下葉的頂端
+  supra_orbital_artery: '眶上動脈', // [AI] 官方漏了這條，只有「眶上靜脈」（醫學名詞 20773089 "vena supraorbitalis"）與「眶下動脈」（人體解剖學 3169248 "A. infraorbitalis"）；比照命名
+  suprascapular_artery: '肩胛上動脈', // [A] 人體解剖學 3167954 "**A. suprascapularis"
+  supratrochlear_artery: '滑車上動脈', // [AI] 官方漏了這條，只有同名的「滑車上靜脈」（醫學名詞 20770883 "supratrochlear veins"）；比照命名
+  supreme_intercostal_artery: '最上肋間動脈', // [A] 醫學名詞 20757267 "highest intercostal artery"
+  temporal_branches_of_middle_cerebral_artery: '大腦中動脈顳葉支', // [AI] 官方沒有這個分支；由「大腦中動脈」（人體解剖學 3169205 "A. cerebralis media"）加它供應的顳葉
+  temporo_occipital_branch: '大腦中動脈顳枕支', // [AI] 官方沒有這個分支；供應顳葉與枕葉交界，補上所屬的大腦中動脈（人體解剖學 3169205 "A. cerebralis media"）才看得懂
+  thoracic_aorta: '胸主動脈', // [A] 醫學名詞 20771555 "thoracic aorta"
+  thoraco_acromial_artery: '胸肩峰動脈', // [A] 人體解剖學 3169307 "A. thoracoacromialis"
+  thoracodorsal_artery: '胸背動脈', // [A] 人體解剖學 3169308 "A. thoracodorsalis"
+  thyrocervical_trunk: '甲狀頸幹', // [A] 人體解剖學 3174082 "Truncus thyreocervicalis"
+  transverse_cervical_artery: '頸橫動脈', // [A] 人體解剖學 3169311 "A. transversa colli"
+  transverse_facial_artery: '面橫動脈', // [A] 人體解剖學 3169312 "A. transversa faciei"
+  ulnar_artery: '尺動脈', // [A] 醫學名詞 20772494 "ulnar artery"
+  ulnar_recurrent_artery: '尺返動脈', // [A] 人體解剖學 3168139 "*A. recurrens ulnaris"
+  vertebral_artery: '椎動脈', // [A] 人體解剖學 3169320 "A. vertebralis"
+
+  // ---------- veins ----------
+  accessory_hemi_azygos_vein: '副半奇靜脈', // [A] 醫學名詞 20743456 "accessory hemiazygos vein"
+  angular_vein: '內眥靜脈', // [A] 人體解剖學 3174242 "V. angularis"
+  anterior_basal_segmental_artery_of_left_lung: '左肺前基底段動脈', // [AI] 官方沒有肺段血管的譯名，支氣管則把 segmental 譯成「小葉」（醫學名詞 20747917 "bronchus segmentalis basalis anterior"），容易和更小的肺小葉混淆；用臨床常說的「段」；和支氣管的肺段用字一致
+  anterior_basal_segmental_artery_of_right_lung: '右肺前基底段動脈', // [AI] 官方沒有肺段血管的譯名，支氣管則把 segmental 譯成「小葉」（醫學名詞 20747917 "bronchus segmentalis basalis anterior"），容易和更小的肺小葉混淆；用臨床常說的「段」；和支氣管的肺段用字一致
+  anterior_circumflex_humeral_vein: '旋肱前靜脈', // [AI] 官方只有同名的「旋肱前動脈」（醫學名詞 20745439 "anterior humeral circumflex artery"）；靜脈比照
+  anterior_division_of_retromandibular_vein: '下顎後靜脈前支', // [AI] 官方沒有這個分支；由「下顎後靜脈」加「前支」
+  anterior_intercavernous_sinus: '前海綿間竇', // [AI] 官方作「海綿體間竇」（人體解剖學 3173529 "Sinus intercavernosi"），不分前後；這裡連接兩側海綿竇，和海綿體無關，去掉「體」
+  anterior_jugular_vein: '頸前靜脈', // [A] 醫學名詞 20745457 "anterior jugular vein"
+  anterior_segmental_artery_of_left_lung: '左肺前段動脈', // [AI] 官方沒有肺段血管的譯名，支氣管則把 segmental 譯成「小葉」（醫學名詞 20747913 "bronchus segmentalis anterior"），容易和更小的肺小葉混淆；用臨床常說的「段」
+  anterior_segmental_artery_of_right_lung: '右肺前段動脈', // [AI] 官方沒有肺段血管的譯名，支氣管則把 segmental 譯成「小葉」（醫學名詞 20747913 "bronchus segmentalis anterior"），容易和更小的肺小葉混淆；用臨床常說的「段」
+  anterior_tibial_veins: '脛前靜脈', // [A] 醫學名詞 20745508 "anterior tibial vein"
+  apical_segmental_artery_of_left_lung: '左肺尖段動脈', // [AI] 官方沒有肺段血管的譯名；尖段是肺最頂端的一段，「段」的理由同左肺前段動脈
+  apical_segmental_artery_of_right_lung: '右肺尖段動脈', // [AI] 官方沒有肺段血管的譯名；尖段是肺最頂端的一段，「段」的理由同右肺前段動脈
+  axillary_vein: '腋靜脈', // [A] 醫學名詞 20746709 "axillary vein"
+  azygos_vein: '奇靜脈', // [A] 醫學名詞 20746738 "azygos vein"
+  basilar_venous_plexus: '基底靜脈叢', // [AI] 官方作「腦底靜脈叢」（醫學名詞 20747011 "basilar plexus"）；改用「基底」，和旁邊的基底動脈一致
+  basilic_vein: '貴要靜脈', // [A] 醫學名詞 20772975 "vena basilica"
+  bifurcation_of_pulmonary_trunk: '肺動脈幹分叉處', // [AI] 官方詞是「肺動脈幹」（醫學名詞 20767158 "pulmonary trunk"）和「二分叉」（醫學名詞 20747287 "bifurcation"）；改成較自然的說法，指分成左、右肺動脈的地方
+  brachial_veins: '肱靜脈', // [A] 醫學名詞 20747707 "brachial vein"
+  cavernous_sinus: '海綿竇', // [A] 人體解剖學 3173521 "Sinus cavernosus"
+  cephalic_vein: '頭靜脈', // [A] 醫學名詞 20749069 "cephalic vein"
+  circumflex_scapular_vein: '旋肩胛靜脈', // [AI] 官方只有同名的「旋肩胛動脈」（人體解剖學 3169214 "A. circumflexa scapulæ"）；靜脈比照
+  common_facial_vein: '面總靜脈', // [A] 人體解剖學 3174264 "V. facialis communis"
+  common_iliac_vein: '髂總靜脈', // [A] 醫學名詞 20750287 "common iliac vein"
+  coronary_sinus: '冠狀竇', // [A] 醫學名詞 20750794 "coronary sinus"
+  deep_dorsal_vein_of_penis: '陰莖背深靜脈', // [AI] 官方作「陰莖背筋膜下靜脈」（人體解剖學 3169119 "*V. dorsalis penis subfascialis"），舊式說法；採常見說法，和官方的「陰莖背淺靜脈」（醫學名詞 20773131 "venae dorsales superficiales penis"）對應
+  deep_femoral_vein: '股深靜脈', // [A] 醫學名詞 20751585 "deep femoral vein"
+  deep_venous_palmar_arch: '掌深靜脈弓', // [A] 人體解剖學 3169534 "Arcus volaris venosus profundus"
+  dorsal_digital_veins_of_foot: '趾背靜脈', // [A] 人體解剖學 3174493 "Vv. digitales pedis dorsales"
+  dorsal_digital_veins_of_hand: '指背靜脈', // [AI] 官方只有同名的「指背動脈」（醫學名詞 20752569 "dorsal digital arterys of hand"）；靜脈比照
+  dorsal_metatarsal_veins: '蹠背靜脈', // [A] 醫學名詞 20773164 "venae metatarsales dorsales"
+  dorsal_venous_arch_of_foot: '足背靜脈弓', // [A] 人體解剖學 3169528 "Arcus venosus dorsalis pedis"
+  dorsal_venous_network_of_hand: '手背靜脈網', // [A] 醫學名詞 20767944 "rete venosum dorsale manus"
+  external_iliac_vein: '髂外靜脈', // [A] 醫學名詞 20754520 "external iliac vein"
+  external_jugular_vein: '頸外靜脈', // [A] 醫學名詞 20754526 "external jugular vein"
+  external_pudendal_veins: '陰部外靜脈', // [A] 醫學名詞 20754546 "external pudendal veins"
+  facial_vein: '面靜脈', // [A] 醫學名詞 20754689 "facial vein"
+  femoral_vein: '股靜脈', // [A] 醫學名詞 20754945 "femoral vein"
+  fibular_veins: '腓靜脈', // [A] 醫學名詞 20755085 "fibular vein"
+  genicular_veins: '膝靜脈', // [A] 醫學名詞 20755998 "genicular veins"
+  great_cardiac_vein: '心大靜脈', // [A] 醫學名詞 20756453 "great cardiac vein"
+  great_saphenous_vein: '大隱靜脈', // [A] 醫學名詞 20756456 "great saphenous vein"
+  hemi_azygos_vein: '半奇靜脈', // [A] 醫學名詞 20756937 "hemiazygos vein"
+  hepatic_portal_vein: '肝門靜脈', // [A] 醫學名詞 20773063 "vena portae hepatis"
+  hepatic_veins: '肝靜脈', // [A] 醫學名詞 20757055 "hepatic vein"
+  iliolumbar_vein: '髂腰靜脈', // [A] 醫學名詞 20758042 "iliolumbar vein"
+  inferior_epigastric_vein: '腹壁下靜脈', // [A] 醫學名詞 20758359 "inferior epigastric vein"
+  inferior_gluteal_veins: '臀下靜脈', // [A] 醫學名詞 20758363 "inferior gluteal veins"
+  inferior_labial_veins: '下唇靜脈', // [A] 醫學名詞 20758365 "inferior labial veins"
+  inferior_lingular_artery_of_left_lung: '左肺下舌段動脈', // [AI] 官方沒有這條動脈；「舌葉」比照官方「肺舌葉下支氣管」（醫學名詞 20758369 "inferior lingular bronchus"）；和支氣管的肺段用字一致
+  inferior_lobar_artery_of_right_lung: '右肺下葉動脈', // [AI] 官方沒有這條動脈；比照「右肺下葉支氣管」（醫學名詞 20747906 "bronchus lobaris inferior dexter"）
+  inferior_mesenteric_vein: '腸繫膜下靜脈', // [A] 醫學名詞 20758374 "inferior mesenteric vein"
+  inferior_ophthalmic_vein: '眼下靜脈', // [A] 醫學名詞 20758378 "inferior ophthalmic vein"
+  inferior_petrosal_sinus: '岩下竇', // [AI] 官方作「巖下竇」（人體解剖學 3173534 "Sinus petrosus inferior"）；改用現在通行的「岩」字
+  inferior_sagittal_sinus: '下矢狀竇', // [A] 人體解剖學 3173543 "Sinus sagittalis inferior"
+  inferior_vein_of_left_ventricle: '左心室下靜脈', // [AI] 官方只有舊名「左心室後靜脈」（醫學名詞 20773100 "vena ventriculi sinistri posterior"）；照英文的新名稱翻，也和模型裡另一條區分
+  inferior_vein_of_left_ventricle_posterior: '左心室後靜脈', // [A] 醫學名詞 20773100 "vena ventriculi sinistri posterior"
+  inferior_vena_cava_abdominal_part: '下腔靜脈腹段', // [AI] 「下腔靜脈」是官方譯名（兩岸醫學名詞 3185228 "inferior vena cava"）；腹腔裡的這一段，用「段」以免誤會成肚子的部位
+  inferior_vena_cava_thoracic_part: '下腔靜脈胸段', // [AI] 「下腔靜脈」是官方譯名（兩岸醫學名詞 3185228 "inferior vena cava"）；穿過橫膈膜後在胸腔裡的這一段
+  intercapitular_veins_of_foot: '足部蹠骨頭間靜脈', // [AI] 官方作「足小頭間靜脈」（醫學名詞 20773145 "venae intercapitulares pedis"），看不出是什麼的「小頭」；寫明是蹠骨頭之間
+  internal_iliac_vein: '髂內靜脈', // [A] 醫學名詞 20758633 "internal iliac vein"
+  internal_jugular_vein: '頸內靜脈', // [A] 醫學名詞 20758635 "internal jugular vein"
+  internal_pudendal_vein: '陰部內靜脈', // [A] 醫學名詞 20758649 "internal pudendal vein"
+  internal_thoracic_veins: '胸內靜脈', // [A] 醫學名詞 20773205 "venae thoracicae internae"（原文：胸內靜脈；胸廓內靜脈）
+  intrarenal_veins_of_left_kidney: '左腎內靜脈', // [AI] 官方沒有這個統稱；指左腎裡面的靜脈
+  intrarenal_veins_of_right_kidney: '右腎內靜脈', // [AI] 官方沒有這個統稱；指右腎裡面的靜脈
+  lateral_basal_segmental_artery_of_left_lung: '左肺外側基底段動脈', // [AI] 官方沒有肺段血管的譯名；肺底外側的一段，「段」的理由同左肺前基底段動脈；和支氣管的肺段用字一致
+  lateral_basal_segmental_artery_of_right_lung: '右肺外側基底段動脈', // [AI] 官方沒有肺段血管的譯名；肺底外側的一段，「段」的理由同右肺前底段動脈；和支氣管的肺段用字一致
+  lateral_circumflex_femoral_veins: '旋股外側靜脈', // [A] 醫學名詞 20759481 "lateral circumflex femoral veins"
+  lateral_plantar_veins: '足底外側靜脈', // [AI] 官方沒有這條靜脈；比照同名的足底外側動脈
+  lateral_sacral_veins: '薦外側靜脈', // [AI] 官方作「骶外側靜脈」（醫學名詞 20773195 "venae sacrales laterlaes"）；「骶」依台灣習慣改「薦」
+  lateral_segmental_artery_of_right_lung: '右肺外側段動脈', // [AI] 官方沒有肺段血管的譯名；右肺中葉外側的一段，「段」的理由同右肺前段動脈
+  lateral_thoracic_vein: '胸外側靜脈', // [A] 人體解剖學 3174298 "V. thoracalis lateralis"
+  left_ascending_lumbar_vein: '左腰升靜脈', // [B] 醫學名詞 20769316 "sinister"（原文：左的；不吉的） + 醫學名詞 20746173 "ascending lumbar vein"
+  left_brachiocephalic_vein: '左頭臂靜脈', // [B] 醫學名詞 20769316 "sinister"（原文：左的；不吉的） + 醫學名詞 20747713 "brachiocephalic vein"
+  left_gastro_omental_vein: '胃網膜左靜脈', // [A] 醫學名詞 20759542 "left gastroepiploic vein"
+  left_pulmonary_artery: '左肺動脈', // [A] 醫學名詞 20759553 "left pulmonary artery"
+  left_renal_vein: '左腎靜脈', // [B] 醫學名詞 20769316 "sinister"（原文：左的；不吉的） + 醫學名詞 20767831 "renal vein"
+  left_subclavian_vein: '左鎖骨下靜脈', // [A] 醫學名詞 20759559 "left subclavian vein"
+  left_subcostal_vein: '左肋下靜脈', // [B] 醫學名詞 20769316 "sinister"（原文：左的；不吉的） + 醫學名詞 20770456 "subcostal vein"
+  left_superior_intercostal_vein: '左上肋間靜脈', // [A] 醫學名詞 20759560 "left superior intercostal vein"
+  left_testicular_vein: '左睪丸靜脈', // [A] 醫學名詞 20759561 "left testicular vein"
+  lingual_vein: '舌靜脈', // [A] 醫學名詞 20759795 "lingual vein"
+  lumbar_veins: '腰靜脈', // [A] 醫學名詞 20760039 "lumbar veins"
+  maxillary_veins: '上顎靜脈', // [AI] 官方作「上頜靜脈」（醫學名詞 20760708 "maxillary vein"）；「頜」依台灣習慣改「顎」，和上顎動脈一致
+  medial_basal_segmental_artery_of_left_lung: '左肺內側基底段動脈', // [AI] 官方沒有肺段血管的譯名；肺底內側的一段，「段」的理由同左肺前基底段動脈；和支氣管的肺段用字一致
+  medial_basal_segmental_artery_of_right_lung: '右肺內側基底段動脈', // [AI] 官方沒有肺段血管的譯名；肺底內側的一段，「段」的理由同右肺前底段動脈；和支氣管的肺段用字一致
+  medial_circumflex_femoral_veins: '旋股內側靜脈', // [A] 人體解剖學 3174487 "Vv. circumflexæ femoris mediales"
+  medial_plantar_veins: '足底內側靜脈', // [AI] 官方沒有這條靜脈；比照同名的足底內側動脈
+  medial_segmental_artery_of_right_lung: '右肺內側段動脈', // [AI] 官方沒有肺段血管的譯名；右肺中葉內側的一段，「段」的理由同右肺前段動脈
+  median_antebrachial_vein: '前臂正中靜脈', // [A] 醫學名詞 20760799 "median antebrachial vein"
+  median_cubital_vein: '肘正中靜脈', // [A] 醫學名詞 20760804 "median cubital vein"
+  middle_cardiac_vein: '心中靜脈', // [A] 醫學名詞 20761278 "middle cardiac vein"
+  middle_colic_vein: '中結腸靜脈', // [A] 醫學名詞 20761286 "middle colic vein"
+  middle_lobar_artery_of_right_lung: '右肺中葉動脈', // [AI] 官方沒有這條動脈；比照「右肺中葉支氣管」（醫學名詞 20747908 "bronchus lobaris medius dexter"）
+  musculophrenic_veins: '肌膈靜脈', // [A] 醫學名詞 20761881 "musculophrenic vein"
+  occipital_sinus: '枕竇', // [A] 人體解剖學 3173533 "Sinus occipitalis"
+  occipital_vein: '枕靜脈', // [A] 醫學名詞 20763184 "occipital vein"
+  palmar_digital_veins: '指掌側靜脈', // [AI] 官方作「掌指靜脈」（醫學名詞 20764041 "palmar digital veins"），看不出是手指的血管；用字和「指掌側總動脈」一致
+  perforating_veins: '股穿通靜脈', // [AI] 官方只有泛稱「穿通靜脈」（醫學名詞 20764781 "perforating vein"）；模型裡這幾條在大腿，和「股穿通動脈」對稱
+  plantar_digital_veins: '趾底靜脈', // [A] 醫學名詞 20773128 "venae digitales plantares"
+  plantar_metatarsal_veins: '蹠底靜脈', // [A] 人體解剖學 3174519 "Vv. metatarseæ plantares"
+  plantar_venous_arch: '足底靜脈弓', // [A] 人體解剖學 3169530 "Arcus venosus plantaris"
+  popliteal_vein: '膕靜脈', // [A] 醫學名詞 20766130 "popliteal vein"
+  posterior_auricular_vein: '耳後靜脈', // [A] 醫學名詞 20766217 "posterior auricular vein"
+  posterior_basal_segmental_artery_of_left_lung: '左肺後基底段動脈', // [AI] 官方沒有肺段血管的譯名；肺底後側的一段，「段」的理由同左肺前基底段動脈；和支氣管的肺段用字一致
+  posterior_basal_segmental_artery_of_right_lung: '右肺後基底段動脈', // [AI] 官方沒有肺段血管的譯名；肺底後側的一段，「段」的理由同右肺前底段動脈；和支氣管的肺段用字一致
+  posterior_circumflex_humeral_vein: '旋肱後靜脈', // [AI] 官方只有同名的「旋肱後動脈」（醫學名詞 20766243 "posterior humeral circumflex artery"）；靜脈比照
+  posterior_division_of_retromandibular_vein: '下顎後靜脈後支', // [AI] 官方沒有這個分支；由「下顎後靜脈」加「後支」
+  posterior_intercavernous_sinus: '後海綿間竇', // [AI] 官方作「海綿體間竇」（人體解剖學 3173529 "Sinus intercavernosi"），不分前後；這裡連接兩側海綿竇，和海綿體無關，去掉「體」
+  posterior_segmental_artery_of_left_lung: '左肺後段動脈', // [AI] 官方沒有肺段血管的譯名；上葉後側的一段，「段」的理由同左肺前段動脈
+  posterior_segmental_artery_of_right_lung: '右肺後段動脈', // [AI] 官方沒有肺段血管的譯名；上葉後側的一段，「段」的理由同右肺前段動脈
+  posterior_tibial_veins: '脛後靜脈', // [A] 醫學名詞 20766292 "posterior tibial vein"
+  pulmonary_trunk: '肺動脈幹', // [A] 醫學名詞 20767158 "pulmonary trunk"
+  radial_veins: '橈靜脈', // [A] 醫學名詞 20767461 "radial veins"
+  retromandibular_vein: '下顎後靜脈', // [AI] 官方作「下頜後靜脈」（醫學名詞 20768028 "retromandibular vein"）；「頜」依台灣習慣改「顎」
+  right_ascending_lumbar_vein: '右腰升靜脈', // [B] 醫學名詞 20768179 "right"（原文：右側的；右的） + 醫學名詞 20746173 "ascending lumbar vein"
+  right_brachiocephalic_vein: '右頭臂靜脈', // [A] 醫學名詞 20768181 "right brachiocephalic vein"
+  right_colic_vein: '右結腸靜脈', // [A] 醫學名詞 20768185 "right colic vein"
+  right_gastro_omental_vein: '胃網膜右靜脈', // [A] 醫學名詞 20768195 "right gastroepiploic vein"
+  right_pulmonary_artery: '右肺動脈', // [B] 醫學名詞 20768179 "right"（原文：右側的；右的） + 醫學名詞 20767132 "pulmonary artery"
+  right_renal_vein: '右腎靜脈', // [A] 醫學名詞 20768205 "right renal vein"
+  right_subclavian_vein: '右鎖骨下靜脈', // [A] 醫學名詞 20768207 "right subclavian vein"
+  right_subcostal_vein: '右肋下靜脈', // [B] 醫學名詞 20768179 "right"（原文：右側的；右的） + 醫學名詞 20770456 "subcostal vein"
+  right_superior_intercostal_vein: '右上肋間靜脈', // [A] 醫學名詞 20768208 "right superior intercostal vein"
+  right_superior_phrenic_vein: '右膈上靜脈', // [B] 醫學名詞 20768179 "right"（原文：右側的；右的） + 醫學名詞 20770785 "superior phrenic vein"
+  right_testicular_vein: '右睪丸靜脈', // [B] 醫學名詞 20768179 "right"（原文：右側的；右的） + 人體解剖學 3174297 "V. testicularis"
+  sigmoid_sinus: '乙狀竇', // [A] 人體解剖學 3173545 "Sinus sigmoides"
+  sigmoid_veins: '乙狀結腸靜脈', // [A] 醫學名詞 20769250 "sigmoid veins"
+  small_saphenous_vein: '小隱靜脈', // [A] 醫學名詞 20769450 "small saphenous vein"
+  splenic_vein: '脾靜脈', // [A] 醫學名詞 20769854 "splenic vein"
+  straight_sinus: '直竇', // [A] 人體解剖學 3173541 "Sinus rectus"
+  submental_vein: '頦下靜脈', // [A] 醫學名詞 20770516 "submental vein"
+  subscapular_vein: '肩胛下靜脈', // [AI] 官方只有同名的「肩胛下動脈」（人體解剖學 3169299 "A. subscapularis"）；靜脈比照
+  superficial_dorsal_veins_of_penis: '陰莖背淺靜脈', // [A] 醫學名詞 20773131 "venae dorsales superficiales penis"
+  superficial_epigastric_vein: '腹壁淺靜脈', // [A] 醫學名詞 20770723 "superficial epigastric vein"
+  superficial_temporal_veins: '顳淺靜脈', // [A] 醫學名詞 20770733 "superficial temporal veins"
+  superficial_venous_palmar_arch: '掌淺靜脈弓', // [A] 人體解剖學 3169535 "Arcus volaris venosus superficialis"
+  superior_epigastric_veins: '腹壁上靜脈', // [A] 醫學名詞 20770760 "superior epigastric veins"
+  superior_gluteal_veins: '臀上靜脈', // [A] 人體解剖學 3174505 "Vv. glutææ superiores"
+  superior_labial_vein: '上唇靜脈', // [A] 醫學名詞 20770766 "superior labial vein"
+  superior_lingular_artery_of_left_lung: '左肺上舌段動脈', // [AI] 官方沒有這條動脈；「舌葉」比照官方「肺舌葉上支氣管」（醫學名詞 20770770 "superior lingular bronchus"）；和支氣管的肺段用字一致
+  superior_lobar_artery_of_right_lung: '右肺上葉動脈', // [AI] 官方沒有這條動脈；比照「右肺上葉支氣管」（醫學名詞 20747909 "bronchus lobaris superior dexter"）
+  superior_mesenteric_vein: '腸繫膜上靜脈', // [A] 醫學名詞 20770778 "superior mesenteric vein"
+  superior_ophthalmic_vein: '眼上靜脈', // [A] 醫學名詞 20770781 "superior ophthalmic vein"
+  superior_petrosal_sinus: '岩上竇', // [AI] 官方作「巖上竇」（人體解剖學 3173535 "Sinus petrosus superior"）；改用現在通行的「岩」字
+  superior_sagittal_sinus: '上矢狀竇', // [A] 醫學名詞 20770790 "superior sagittal sinus"
+  superior_segmental_artery_of_left_lung: '左肺下葉上段動脈', // [AI] 官方沒有肺段血管的譯名；這是下葉最上面的一段，不是整個上葉；加「下葉」，因為這一段在下葉的頂端
+  superior_segmental_artery_of_right_lung: '右肺下葉上段動脈', // [AI] 官方沒有肺段血管的譯名；這是下葉最上面的一段，不是整個上葉；加「下葉」，因為這一段在下葉的頂端
+  superior_thyroid_vein: '甲狀腺上靜脈', // [A] 醫學名詞 20770796 "superior thyroid vein"
+  superior_vena_cava: '上腔靜脈', // [A] 醫學名詞 20770800 "superior vena cava"
+  suprascapular_vein: '肩胛上靜脈', // [A] 醫學名詞 20770871 "suprascapular vein"
+  thoracodorsal_vein: '胸背靜脈', // [AI] 官方只有同名的「胸背動脈」（人體解剖學 3169308 "A. thoracodorsalis"）；靜脈比照
+  transverse_sinus: '橫竇', // [A] 人體解剖學 3173550 "Sinus transversus"
+  ulnar_veins: '尺靜脈', // [A] 醫學名詞 20772506 "ulnar veins"
+  vertebral_vein: '椎靜脈', // [A] 醫學名詞 20773384 "vertebral vein"
+
+  // ---------- nerves ----------
+  abducens_nerve_vi: '外展神經（第六腦神經）', // [B] 醫學名詞 20743299 "abducent nerve" + 醫學名詞 20751016 "cranial nerve"
+  accessory_nerve_xi: '副神經（第十一腦神經）', // [B] 醫學名詞 20743462 "accessory nerve" + 醫學名詞 20751016 "cranial nerve"
+  accessory_nucleus_of_oculomotor_nerve: '動眼神經副核', // [B] 醫學名詞 20763251 "oculomotor nerve" + 醫學名詞 20743463 "accessory nucleus"
+  amygdaloid_body: '杏仁核', // [A] 人體解剖學 3172207 "Nucleus amygdalæ"
+  angular_gyrus: '角迴', // [AI] 官方作「角囘」（人體解剖學 3171050 "Gyrus angularis"）；「囘」是異體字，台灣通行「迴」
+  anterior_branch_of_medial_antebrachial_cutaneous_nerve: '前臂內側皮神經前支', // [AI] 官方有「前臂內側皮神經」（醫學名詞 20760771 "medial cutaneous nerve of forearm"），沒有這個分支；分支統一用「支」
+  anterior_branch_of_obturator_nerve: '閉孔神經前支', // [AI] 官方詞組成「閉孔神經前枝」（醫學名詞 20763167 "obturator nerve" + 人體解剖學 3173047 "Ramus anterior"）；「枝」改用通行的「支」
+  anterior_cochlear_nucleus: '前耳蝸核', // [AI] 官方沒有這個詞；「耳蝸」照官方「耳蝸神經」（醫學名詞 20750039 "cochlear nerve"）
+  anterior_commissure: '前連合', // [AI] 官方作「嘴側連合」（人體解剖學 3168251 "*Commissura rostralis"），「嘴側」是舊式方位詞；採常見說法「前連合」
+  anterior_corticospinal_tract: '前皮質脊髓徑', // [AI] 官方作「皮質脊前徑」（醫學名詞 20745428 "anterior corticospinal tract"）；採常見的「皮質脊髓徑」，方位詞和「前脊髓小腦徑」一樣放前面
+  anterior_cutaneous_branches_of_femoral_nerve: '股神經前皮支', // [AI] 官方只有「股神經」（醫學名詞 20754941 "femoral nerve"）和「皮枝」（人體解剖學 3172970 "Rami cutanei"）；「枝」改用通行的「支」
+  anterior_division_of_inferior_trunk_of_brachial_plexus: '臂神經叢下幹前股', // [AI] 官方有「臂神經叢」（醫學名詞 20747702 "brachial plexus"），沒有各股的名稱；臂神經叢依序分為根、幹、股、索，division 通稱「股」
+  anterior_division_of_mandibular_nerve: '下顎神經前支', // [AI] 官方只有「下頜神經」（醫學名詞 20760464 "mandibular nerve"）；台灣常說「下顎」，division 在這裡是主要分支
+  anterior_division_of_middle_trunk_of_brachial_plexus: '臂神經叢中幹前股', // [AI] 官方有「臂神經叢」（醫學名詞 20747702 "brachial plexus"），沒有各股的名稱；division 通稱「股」
+  anterior_division_of_superior_trunk_of_brachial_plexus: '臂神經叢上幹前股', // [AI] 官方有「臂神經叢」（醫學名詞 20747702 "brachial plexus"），沒有各股的名稱；division 通稱「股」
+  anterior_fasciculus_proprius: '前固有束', // [AI] 官方作「固有前束」（人體解剖學 3170690 "Fasciculus anterior proprius [Flechsigi]"）；方位詞改放前面，和各神經徑的名稱一致
+  anterior_horn_of_spinal_cord: '脊髓前角', // [AI] 官方只在「脊髓前角症候群」（醫學名詞 20745426 "anterior cornual syndrome"）用到這個詞
+  anterior_interosseous_nerve_of_forearm: '前骨間神經', // [AI] 官方作「前臂前側骨間神經」（醫學名詞 20745449 "anterior interosseous nerve of forearm"）；臨床常說「前骨間神經」，只有前臂有這條，不必加部位
+  anterior_occipital_sulcus: '枕前溝', // [AI] 官方沒有這個詞；比照「枕橫溝」（人體解剖學 3173790 "Sulcus occipitales transversus"）的構詞
+  anterior_quadrangular_lobule: '小腦前方形小葉', // [AI] 官方只有「方葉」（人體解剖學 3171582 "Lobulus quadrangularis"）；採常見說法「方形小葉」，加「小腦」表明位置
+  anterior_root_of_posterior_femoral_cutaneous_nerve: '股後側皮神經前根', // [AI] 官方沒有這個詞；神經名稱同「股後側皮神經」
+  anterior_root_of_spinal_nerve: '脊神經前根', // [AI] 官方只有「脊神經」（醫學名詞 20769780 "spinal nerve"）和「根」（人體解剖學 3172939 "Radix (systematis nervorum)"）；採常見說法
+  anterior_spinocerebellar_tract: '前脊髓小腦徑', // [A] 醫學名詞 20745495 "anterior spinocerebellar tract"
+  anterior_spinothalamic_tract: '前脊髓視丘徑', // [AI] 官方作「前脊髓丘腦徑」（醫學名詞 20745496 "anterior spinothalamic tract"）；thalamus 台灣常說「視丘」，和官方的「下視丘」一致
+  axillary_nerve: '腋神經', // [A] 醫學名詞 20746708 "axillary nerve"
+  base_of_peduncle: '大腦腳底', // [AI] 官方作「(大腦)腳底」（人體解剖學 3169714 "Basis pedunculi (cerebri)"）；去掉括號，免得誤會成腳掌
+  biventral_lobule: '小腦二腹小葉', // [AI] 官方作「二腹葉」（人體解剖學 3171577 "Lobulus biventer"）；採常見說法「小葉」，加「小腦」表明位置
+  buccal_nerve: '頰神經', // [A] 醫學名詞 20747993 "buccal nerve"
+  calcarine_sulcus: '距狀溝', // [A] 人體解剖學 3169043 "*Sulcus calcarinus"
+  cauda_equina: '馬尾神經', // [AI] 官方作「馬尾」（人體解剖學 3169895 "Cauda equina"）；台灣常說「馬尾神經」，也看得出是神經
+  caudate_nucleus: '尾狀核', // [A] 人體解剖學 3172208 "Nucleus caudatus"
+  central_lobule: '小腦中央小葉', // [AI] 官方作「中央葉」（人體解剖學 3171578 "Lobulus centralis"）；採常見說法「小葉」，加「小腦」表明位置
+  central_sulcus: '中央溝', // [A] 醫學名詞 20749010 "central sulcus"
+  chorda_tympani: '鼓索神經', // [A] 醫學名詞 20749531 "chorda tympani nerve"
+  choroid_plexus: '脈絡叢', // [A] 醫學名詞 20749558 "choroid plexus"
+  cingulate_gyrus_and_sulcus_middle_anterior_part: '扣帶迴與扣帶溝中前部', // [AI] 官方有「扣帶囘」（人體解剖學 3171051 "Gyrus cinguli"）和「扣帶溝」（人體解剖學 3173756 "Sulcus cinguli"），沒有這個分區；「囘」改用通行的「迴」
+  cingulate_gyrus_and_sulcus_middle_posterior_part: '扣帶迴與扣帶溝中後部', // [AI] 官方有「扣帶囘」（人體解剖學 3171051 "Gyrus cinguli"）和「扣帶溝」（人體解剖學 3173756 "Sulcus cinguli"），沒有這個分區；「囘」改用通行的「迴」
+  cingulate_gyrus_and_sulcus_posterior_dorsal_part: '扣帶迴與扣帶溝後上部', // [AI] 官方有「扣帶囘」（人體解剖學 3171051 "Gyrus cinguli"）和「扣帶溝」（人體解剖學 3173756 "Sulcus cinguli"），沒有這個分區；dorsal 在大腦是指上方
+  cingulate_gyrus_posteroventral_part: '扣帶迴後下部', // [AI] 官方有「扣帶囘」（人體解剖學 3171051 "Gyrus cinguli"），沒有這個分區；ventral 在大腦是指下方
+  cingulate_sulcus_marginal_part: '扣帶溝緣部', // [AI] 官方有「扣帶溝」（人體解剖學 3173756 "Sulcus cinguli"），沒有這個分區
+  circular_sulcus_of_insula: '腦島環狀溝', // [B] 人體解剖學 3171197 "Insula"（原文：島；腦島） + 人體解剖學 3173757 "Sulcus circularis"
+  cochlear_nerve: '耳蝸神經', // [A] 醫學名詞 20750039 "cochlear nerve"
+  collateral_sulcus: '側副溝', // [A] 人體解剖學 3169044 "*Sulcus collateralis"
+  common_fibular_nerve: '腓總神經', // [A] 醫學名詞 20750283 "common fibular nerve"
+  common_palmar_digital_branches_of_median_nerve: '正中神經指掌側總神經', // [A] 醫學名詞 20750291 "common palmar digital nerve of median nerve"
+  common_palmar_digital_branches_of_ulnar_nerve: '尺神經指掌側總神經', // [B] 醫學名詞 20772505 "ulnar nerve" + 人體解剖學 3172169 "Nn. digitales volares communes"
+  common_plantar_digital_branches_of_lateral_plantar_nerve: '足底外側神經趾底總神經', // [AI] 官方作「蹠外側底總神經」（醫學名詞 20750295 "common plantar digital nerve of lateral plantar nerve"），有漏字，也看不出是趾的神經；改和「足底內側神經趾底總神經」一致
+  common_plantar_digital_branches_of_medial_plantar_nerve: '足底內側神經趾底總神經', // [B] 醫學名詞 20760788 "medial plantar nerve" + 人體解剖學 3172167 "Nn. digitales plantares communes"
+  communicating_branch_of_median_nerve_with_ulnar_nerve: '正中神經與尺神經交通支', // [AI] 官方作「[與]尺神經交通枝」（人體解剖學 3168937 "Ramus communicans cum n. ulnari"）；補上「正中神經」，「枝」改用通行的「支」
+  corpus_callosum: '胼胝體', // [A] 醫學名詞 20750805 "corpus callosum"
+  culmen: '小腦山頂', // [B] 人體解剖學 3169931 "Cerebellum" + 人體解剖學 3170261 "Culmen"
+  cuneate_fasciculus: '楔狀束', // [AI] 官方沒有這個詞；採常見說法
+  cuneus: '楔狀葉', // [A] 人體解剖學 3170271 "Cuneus"
+  declive: '小腦山坡', // [AI] 官方作「坡」（人體解剖學 3170291 "Declive"）；採常見說法「山坡」，和相鄰的「小腦山頂」成對
+  deep_branch_of_radial_nerve: '橈神經深支', // [AI] 官方作「橈深神經」（醫學名詞 20751600 "deep radial nerve"）；採常見說法，也和「尺神經深支」一致
+  deep_branch_of_ulnar_nerve: '尺神經深支', // [AI] 官方詞組成「尺神經深枝」（醫學名詞 20772505 "ulnar nerve" + 人體解剖學 3173126 "Ramus profundus"）；「枝」改用通行的「支」
+  deep_fibular_nerve: '腓深神經', // [A] 醫學名詞 20751586 "deep fibular nerve"
+  dorsal_branch_of_ulnar_nerve: '尺神經手背支', // [AI] 官方詞組成「尺神經手背枝」（醫學名詞 20772505 "ulnar nerve" + 人體解剖學 3173084 "Ramus dorsalis manus"）；「枝」改用通行的「支」
+  dorsal_digital_branches_of_deep_fibular_nerve: '腓深神經趾背神經', // [B] 醫學名詞 20751586 "deep fibular nerve" + 醫學名詞 20752570 "dorsal digital nerve of foot"
+  dorsal_digital_branches_of_radial_nerve: '橈神經指背神經', // [B] 醫學名詞 20767460 "radial nerve" + 人體解剖學 3172164 "Nn. digitales dorsales manus"
+  dorsal_digital_branches_of_superficial_fibular_nerve: '腓淺神經趾背神經', // [B] 醫學名詞 20770724 "superficial fibular nerve" + 醫學名詞 20752570 "dorsal digital nerve of foot"
+  dorsal_digital_branches_of_ulnar_nerve: '尺神經指背神經', // [B] 醫學名詞 20772505 "ulnar nerve" + 人體解剖學 3172164 "Nn. digitales dorsales manus"
+  dorsal_scapular_nerve: '肩胛背神經', // [A] 醫學名詞 20752606 "dorsal scapular nerve"
+  facial_nerve_vii: '顏面神經（第七腦神經）', // [B] 醫學名詞 20754684 "facial nerve" + 醫學名詞 20751016 "cranial nerve"
+  femoral_branch_of_genitofemoral_nerve: '生殖股神經股支', // [AI] 官方作「(生殖股神經)股枝」（人體解剖學 3168057 "**Ramus femoralis (n. genitofemoralis)"）；「枝」改用通行的「支」
+  femoral_nerve: '股神經', // [A] 醫學名詞 20754941 "femoral nerve"
+  flocculus: '小腦絨球', // [AI] 官方作「小葉」（人體解剖學 3170766 "Flocculus"），和一般的「小葉」分不出來；採常見說法「絨球」，官方的「絨球小結葉」（醫學名詞 20755299 "flocculonodular lobe"）也這樣用
+  folium_of_vermis: '蚓葉', // [A] 人體解剖學 3170772 "Folium vermis"
+  fornix: '穹窿', // [A] 醫學名詞 20755498 "fornix"
+  ganglia_of_sympathetic_trunk: '交感神經幹神經節', // [AI] 官方作「交感幹神經節」（人體解剖學 3170934 "Ganglia trunci sympathici"）；補上「神經」，和「交感神經幹」一致
+  genital_branch_of_genitofemoral_nerve: '生殖股神經生殖支', // [AI] 官方作「(生殖股神經)生殖枝」（人體解剖學 3168058 "**Ramus genitalis (n. genitofemoralis)"）；「枝」改用通行的「支」
+  genitofemoral_nerve: '生殖股神經', // [A] 人體解剖學 3172066 "N. genitofemoralis"
+  globus_pallidus: '蒼白球', // [A] 醫學名詞 20764034 "pallidum"
+  glossopharyngeal_nerve_ix: '舌咽神經（第九腦神經）', // [B] 醫學名詞 20756194 "glossopharyngeal nerve" + 醫學名詞 20751016 "cranial nerve"
+  gracile_fasciculus: '薄束', // [AI] 官方沒有這個詞；採常見說法
+  gracile_lobule: '小腦薄小葉', // [AI] 官方沒有這個詞；採常見說法「薄小葉」，加「小腦」表明位置
+  habenula: '韁核', // [AI] 官方作「韁；系帶」（醫學名詞 20756605 "habenula"）；單字不好懂，採常見說法「韁核」
+  hippocampal_commissure: '海馬連合', // [A] 人體解剖學 3170025 "Commissura hippocampi"
+  hippocampus: '海馬體', // [AI] 官方只在「海馬體裂隙」（醫學名詞 20755167 "fissura hippocampi"）用到「海馬體」；不用俗稱「海馬迴」，因為那是另一個構造
+  hypothalamus: '下視丘', // [A] 醫學名詞 20757914 "hypothalamus"
+  ilio_inguinal_nerve: '髂腹股溝神經', // [A] 人體解剖學 3172069 "N. ilioinguinalis"
+  iliohypogastric_nerve: '髂腹下神經', // [A] 人體解剖學 3172068 "N. iliohypogastricus"
+  inferior_alveolar_nerve: '下齒槽神經', // [A] 醫學名詞 20758340 "inferior alveolar nerve"
+  inferior_colliculus: '下丘', // [A] 醫學名詞 20758352 "inferior colliculus"
+  inferior_frontal_sulcus: '額下溝', // [A] 人體解剖學 3173763 "Sulcus frontalis inferior"
+  inferior_lateral_brachial_cutaneous_nerve: '臂下外側皮神經', // [AI] 官方只有「臂橈側皮枝」（人體解剖學 3168943 "*Ramus cutaneus brachii radialis"）；採常見說法，和「臂內側皮神經」構詞一致
+  inferior_occipital_gyrus_and_sulcus: '枕下迴與枕下溝', // [AI] 官方沒有這個詞；比照「枕上囘」（人體解剖學 3171044 "Gyri occipitales superiores"），「囘」改用通行的「迴」
+  inferior_salivatory_nucleus: '下唾液核', // [AI] 官方作「延髓泌涎起核」（人體解剖學 3172225 "Nucleus originis salivatorius medullæ oblongatæ = Nucleus originis accessorius n. glossopharyngici"）；採常見說法
+  inferior_semilunar_lobule: '小腦下半月小葉', // [AI] 官方作「下半月葉」（人體解剖學 3171583 "Lobulus semilunaris inferior"）；採常見說法「小葉」，加「小腦」表明位置
+  inferior_subscapular_nerve: '下肩胛下神經', // [AI] 官方只有「肩胛下神經」（醫學名詞 20770543 "subscapular nerve"），不分上下；前面的「下」表示兩條中較低的一條
+  inferior_temporal_gyrus: '顳下迴', // [AI] 官方作「顳下囘」（人體解剖學 3171060 "Gyrus temporalis inferior"）；「囘」改用通行的「迴」
+  inferior_temporal_sulcus: '顳下溝', // [A] 人體解剖學 3173811 "Sulcus temporalis inferior"
+  inferior_trunk_of_brachial_plexus: '臂神經叢下幹', // [AI] 官方作「(臂叢)尾側(下)幹」（人體解剖學 3174071 "Truncus caudalis (plexus brachialis)"）；採常見說法
+  infrapatellar_branch_of_saphenous_nerve: '隱神經髕骨下支', // [AI] 官方詞組成「隱神經髕下枝」（醫學名詞 20768559 "saphenous nerve" + 人體解剖學 3173092 "Ramus infrapatellaris"）；「髕骨下」和「髕骨下脂肪墊」一致
+  insula_subcentral_gyrus_and_ant_and_post_sulci: '中央下迴與前後溝', // [AI] 官方沒有這個詞；原文的 Insula 是腦島，但中央下迴只是緊鄰腦島，所以不寫進名稱
+  intercostal_nerves: '肋間神經', // [A] 醫學名詞 20758524 "intercostal nerve"
+  intermediate_dorsal_cutaneous_nerve_of_foot: '足背中皮神經', // [A] 醫學名詞 20758581 "intermediate dorsal cutaneous nerve of foot"
+  intermediolateral_nucleus: '中間外側核', // [AI] 官方只有「中間外側徑」（醫學名詞 20758595 "intermediolateral tract"）；比照翻譯 nucleus
+  intermediomedial_nucleus: '中間內側核', // [AI] 官方沒有這個詞；和「中間外側核」成對
+  interpeduncular_fossa: '腳間窩', // [AI] 官方作「[腦]腳間凹」（人體解剖學 3168394 "*Fossa intercruralis"）；採常見說法「腳間窩」，指兩側大腦腳之間
+  intraparietal_sulcus: '頂間溝', // [A] 人體解剖學 3173771 "Sulcus interparietalis"
+  lat_fis_ant_horizont: '大腦外側裂前水平支', // [AI] 官方有「大腦外側裂」（人體解剖學 3170753 "Fissura cerebri lateralis"），沒有各分支的名稱
+  lat_fis_ant_vertical: '大腦外側裂前垂直支', // [AI] 官方有「大腦外側裂」（人體解剖學 3170753 "Fissura cerebri lateralis"），沒有各分支的名稱
+  lat_fis_post: '大腦外側裂後支', // [AI] 官方有「大腦外側裂」（人體解剖學 3170753 "Fissura cerebri lateralis"），沒有各分支的名稱
+  lateral_antebrachial_cutaneous_nerve: '前臂外側皮神經', // [A] 醫學名詞 20759490 "lateral cutaneous nerve of forearm"
+  lateral_corticospinal_tract: '外側皮質脊髓徑', // [AI] 官方作「皮質脊側徑」（醫學名詞 20759485 "lateral corticospinal tract"）；採常見的「皮質脊髓徑」，方位詞和其他神經徑一樣放前面
+  lateral_fasciculus_proprius: '外側固有束', // [AI] 官方作「固有外側束」（人體解剖學 3170695 "Fasciculus lateralis proprius [Flechsigi]"）；方位詞改放前面，和各神經徑的名稱一致
+  lateral_femoral_cutaneous_nerve: '股外側皮神經', // [A] 醫學名詞 20759491 "lateral cutaneous nerve of thigh"
+  lateral_geniculate_body: '外側膝狀體', // [A] 人體解剖學 3170129 "Corpus geniculatum laterale"
+  lateral_intermediate_substance: '外側中間質', // [AI] 官方沒有這個詞；這是脊髓灰質前角與後角之間的部分
+  lateral_occipital_gyrus_middle_occipital_gyrus: '枕外側迴（枕中迴）', // [AI] 官方作「枕外側囘」（人體解剖學 3171043 "Gyri occipitales laterales"）；原文並列兩個名稱，「枕中迴」放括號，「囘」改用通行的「迴」
+  lateral_occipitotemporal_gyrus: '枕顳外側迴（梭狀迴）', // [AI] 官方作「枕顳外側囘」（人體解剖學 3168428 "*Gyrus occipitotemporalis lateralis"）；「囘」改用通行的「迴」，並加註更常見的名稱「梭狀迴」
+  lateral_pectoral_nerve: '胸外側神經', // [AI] 官方只有「胸腹側神經」（人體解剖學 3168701 "*Nn. thoracici ventrales"），不分內外側；採常見說法
+  lateral_plantar_nerve: '足底外側神經', // [AI] 官方作「足底腓側神經」（人體解剖學 3168680 "*N. plantaris fibularis"）；腓側就是外側，採常見說法，和「足底內側神經」成對
+  lateral_reticulospinal_tract: '外側網狀脊髓徑', // [AI] 官方只有「網狀脊髓束」（醫學名詞 20767987 "reticulospinal tract"），不分內外側；tract 統一用「徑」
+  lateral_spinothalamic_tract: '外側脊髓視丘徑', // [AI] 官方只有「脊髓丘腦徑」（醫學名詞 20769809 "spinothalamic tract"），不分前外側；thalamus 台灣常說「視丘」
+  lateral_vestibulospinal_tract: '外側前庭脊髓徑', // [B] 醫學名詞 20759464 "lateral"（原文：外側的） + 人體解剖學 3174028 "Tractus vestibulospinalis"
+  lentiform_nucleus: '豆狀核', // [A] 人體解剖學 3172219 "Nucleus lentiformis"
+  lingual_gyrus: '舌迴', // [AI] 官方沒有這個詞；採常見說法
+  lingual_nerve: '舌神經', // [A] 醫學名詞 20759789 "lingual nerve"
+  lingula_of_cerebellum: '小腦小舌', // [B] 人體解剖學 3169931 "Cerebellum" + 醫學名詞 20759797 "lingula"
+  long_thoracic_nerve: '胸長神經', // [A] 醫學名詞 20759941 "long thoracic nerve"
+  lunate_sulcus: '月狀溝', // [AI] 官方沒有這個詞；採常見說法
+  mamillary_body: '乳頭體', // [AI] 官方作「乳頭狀體」（人體解剖學 3170138 "Corpus mamillare"）；採常見說法「乳頭體」
+  maxillary_nerve: '上顎神經', // [A] 醫學名詞 20760692 "maxillary nerve"
+  medial_antebrachial_cutaneous_nerve: '前臂內側皮神經', // [A] 醫學名詞 20760771 "medial cutaneous nerve of forearm"
+  medial_brachial_cutaneous_nerve: '臂內側皮神經', // [A] 醫學名詞 20760769 "medial cutaneous nerve of arm"
+  medial_crural_cutaneous_branches_of_saphenous_nerve: '隱神經小腿內側皮支', // [AI] 官方作「小腿脛側皮枝」（人體解剖學 3168897 "*Rami cutanei cruris tibiales"）；脛側就是內側，採常見說法
+  medial_dorsal_cutaneous_nerve_of_foot: '足背內側皮神經', // [AI] 官方作「足背脛側皮神經」（人體解剖學 3168667 "*N. cutaneus dorsi pedis tibialis"）；脛側就是內側，採常見說法
+  medial_geniculate_body: '內側膝狀體', // [A] 人體解剖學 3170130 "Corpus geniculatum mediale"
+  medial_occipitotemporal_gyrus_parahippocampal: '海馬旁迴', // [AI] 官方作「枕顳內側囘」（人體解剖學 3168429 "*Gyrus occipitotemporalis medialis"）；原文指它的海馬旁部分，採常見說法「海馬旁迴」
+  medial_pectoral_nerve: '胸內側神經', // [AI] 官方只有「胸腹側神經」（人體解剖學 3168701 "*Nn. thoracici ventrales"），不分內外側；採常見說法
+  medial_plantar_nerve: '足底內側神經', // [A] 醫學名詞 20760788 "medial plantar nerve"
+  medial_reticulospinal_tract: '內側網狀脊髓徑', // [AI] 官方只有「網狀脊髓束」（醫學名詞 20767987 "reticulospinal tract"），不分內外側；tract 統一用「徑」
+  medial_sural_cutaneous_nerve: '腓腸內側皮神經', // [A] 醫學名詞 20760770 "medial cutaneous nerve of calf"
+  medial_vestibulospinal_tract: '內側前庭脊髓徑', // [B] 醫學名詞 20760758 "medial"（原文：內側的；中層的） + 人體解剖學 3174028 "Tractus vestibulospinalis"
+  median_nerve: '正中神經', // [A] 醫學名詞 20760809 "median nerve"
+  medulla_oblongata: '延髓', // [A] 醫學名詞 20760875 "medulla oblongata"
+  meningeal_branch_of_maxillary_nerve: '上顎神經腦膜支', // [AI] 官方詞組成「上顎神經腦膜枝」（醫學名詞 20760692 "maxillary nerve" + 人體解剖學 3173106 "Ramus meningicus"）；「枝」改用通行的「支」
+  mental_nerve: '頦神經', // [A] 醫學名詞 20761024 "mental nerve"
+  midbrain: '中腦', // [A] 醫學名詞 20761273 "midbrain"
+  middle_frontal_gyrus: '額中迴', // [AI] 官方作「額中囘」（人體解剖學 3171054 "Gyrus frontalis medius"）；「囘」改用通行的「迴」
+  middle_temporal_gyrus: '顳中迴', // [AI] 官方作「顳中囘」（人體解剖學 3171061 "Gyrus temporalis medius"）；「囘」改用通行的「迴」
+  middle_trunk_of_brachial_plexus: '臂神經叢中幹', // [AI] 官方作「(臂叢)中間幹」（人體解剖學 3174075 "Truncus intermedius (plexus brachialis)"）；採常見說法
+  motor_nucleus_of_facial_nerve: '顏面神經運動核', // [B] 醫學名詞 20754684 "facial nerve" + 醫學名詞 20761666 "motor" + 醫學名詞 20763072 "nucleus"
+  motor_root_of_trigeminal_nerve: '三叉神經運動根', // [B] 醫學名詞 20772204 "trigeminal nerve" + 醫學名詞 20761666 "motor" + 人體解剖學 3172939 "Radix (systematis nervorum)"（原文：(神經系)根）
+  muscular_branches_of_axillary_nerve: '腋神經肌支', // [AI] 官方作「(腋神經)肌枝」（人體解剖學 3173396 "Rr. musculares (n. axillaris)"）；「枝」改用通行的「支」
+  muscular_branches_of_deep_fibular_nerve: '腓深神經肌支', // [AI] 官方作「(腓深神經)肌枝」（人體解剖學 3173404 "Rr. musculares (n. peronæi prof.)"）；「枝」改用通行的「支」
+  muscular_branches_of_median_nerve: '正中神經肌支', // [AI] 官方作「(正中神經)肌枝」（人體解剖學 3173401 "Rr. musculares (n. mediani)"）；「枝」改用通行的「支」
+  muscular_branches_of_radial_nerve: '橈神經肌支', // [AI] 官方作「(橈神經)肌枝」（人體解剖學 3173406 "Rr. musculares (n. radialis)"）；「枝」改用通行的「支」
+  muscular_branches_of_ulnar_nerve: '尺神經肌支', // [AI] 官方作「(尺神經)肌枝」（人體解剖學 3173408 "Rr. musculares (n. ulnaris)"）；「枝」改用通行的「支」
+  musculocutaneous_nerve: '肌皮神經', // [A] 醫學名詞 20761879 "musculocutaneous nerve"
+  nerve_to_mylohyoid_muscle: '下顎舌骨肌神經', // [AI] 官方作「下頜舌骨神經」（醫學名詞 20762210 "mylohyoid nerve"）；台灣常說「下顎」，並和「下顎舌骨肌」一致
+  nerve_to_piriformis_muscle: '梨狀肌神經', // [B] 醫學名詞 20762011 "musculus piriformis" + 醫學名詞 20762534 "nerve"
+  nerve_to_quadratus_femoris_muscle: '股方肌神經', // [B] 醫學名詞 20762029 "musculus quadratus femoris" + 醫學名詞 20762534 "nerve"
+  nodule_of_vermis: '蚓小結', // [AI] 官方只在「絨球小結葉」（醫學名詞 20755299 "flocculonodular lobe"）用到「小結」；加「蚓」和「蚓葉」、「蚓結節」一致
+  nucleus_ambiguus: '疑核', // [AI] 官方作「疑核 = 舌咽及迷走神經腹側起核」（人體解剖學 3172206 "Nucleus ambiguus = Nucleus originis ventralis n. glossopharyngici et n. vagi"）；只取常見的「疑核」
+  nucleus_of_abducens_nerve: '外展神經核', // [B] 醫學名詞 20743299 "abducent nerve" + 醫學名詞 20763072 "nucleus"
+  nucleus_of_accessory_nerve: '副神經核', // [B] 醫學名詞 20743462 "accessory nerve" + 醫學名詞 20763072 "nucleus"
+  nucleus_of_hypoglossal_nerve: '舌下神經核', // [B] 醫學名詞 20757863 "hypoglossal nerve" + 醫學名詞 20763072 "nucleus"
+  nucleus_of_oculomotor_nerve: '動眼神經核', // [B] 醫學名詞 20763251 "oculomotor nerve" + 醫學名詞 20763072 "nucleus"
+  nucleus_of_solitary_tract: '孤立徑核', // [AI] 官方作「孤立徑核 = 舌咽神經副終核」（人體解剖學 3172231 "Nucleus tractus solitarii = Nucleus terminalis n. intermedii et nucleus terminalis accessorius n. glossopharyngici"）；只取常見的「孤立徑核」
+  nucleus_of_trochlear_nerve: '滑車神經核', // [B] 醫學名詞 20772242 "trochlear nerve" + 醫學名詞 20763072 "nucleus"
+  nucleus_proprius: '固有核', // [AI] 官方沒有這個詞；proprius 照官方「固有外側束」（人體解剖學 3170695 "Fasciculus lateralis proprius [Flechsigi]"）譯為「固有」
+  obturator_nerve: '閉孔神經', // [A] 醫學名詞 20763167 "obturator nerve"
+  occipital_pole: '枕極', // [A] 人體解剖學 3172759 "Polus occipitalis （cerebri）"（原文：(大腦)枕極）
+  occipitotemporal_sulcus_lateral_part: '枕顳溝外側部', // [AI] 官方只有「枕顳外側囘」（人體解剖學 3168428 "*Gyrus occipitotemporalis lateralis"）；比照翻譯 sulcus
+  oculomotor_nerve_iii: '動眼神經（第三腦神經）', // [B] 醫學名詞 20763251 "oculomotor nerve" + 醫學名詞 20751016 "cranial nerve"
+  olfactory_nerve_i: '嗅神經（第一腦神經）', // [B] 兩岸醫學名詞 3185387 "olfactory nerve"（原文：嗅覺神經；嗅神經） + 醫學名詞 20751016 "cranial nerve"
+  olfactory_sulcus: '嗅溝', // [A] 人體解剖學 3173791 "Sulcus olfactorius"
+  olive: '橄欖體', // [A] 人體解剖學 3172246 "Oliva"
+  opercular_part_of_inferior_frontal_gyrus: '額下迴蓋部', // [AI] 官方詞組成「額下囘蓋部」（人體解剖學 3171053 "Gyrus frontalis inferior" + 人體解剖學 3172486 "Pars opercularis"）；「囘」改用通行的「迴」
+  ophthalmic_nerve: '眼神經', // [A] 醫學名詞 20763460 "ophthalmic nerve"
+  optic_chiasm: '視交叉', // [AI] 官方作「視束交叉」（人體解剖學 3168229 "*Chiasma fasciculorum opticorum"）；採常見說法，官方的「視交叉症候群」（醫學名詞 20749374 "chiasma syndrome"）也這樣用
+  optic_nerve_ii: '視神經（第二腦神經）', // [B] 兩岸醫學名詞 3185388 "optic nerve" + 醫學名詞 20751016 "cranial nerve"
+  optic_tract: '視徑', // [A] 醫學名詞 20763485 "optic tract"
+  orbital_gyri: '眶迴', // [AI] 官方作「眶囘」（人體解剖學 3171045 "Gyri orbitales"）；「囘」改用通行的「迴」
+  orbital_gyri_frontomarginal_gyrus_and_sulcus: '額緣迴與額緣溝', // [AI] 官方沒有這個詞；frontomarginal 指額葉前緣，它是眶迴最前面的部分
+  orbital_part_of_inferior_frontal_gyrus: '額下迴眶部', // [AI] 官方詞組成「額下囘眶部」（人體解剖學 3171053 "Gyrus frontalis inferior" + 人體解剖學 3172490 "Pars orbitalis"）；「囘」改用通行的「迴」
+  orbital_sulci_h_shaped_orbital_sulci: 'H 形眶溝', // [AI] 官方只有「眶溝」（人體解剖學 3173739 "Sulci orbitales"）；這幾條溝排成 H 形
+  orbital_sulci_lateral_orbital_sulcus: '眶外側溝', // [AI] 官方只有「眶溝」（人體解剖學 3173739 "Sulci orbitales"）；比照「枕外側溝」（人體解剖學 3173737 "Sulci occipitales laterales"）的構詞
+  palmar_branch_of_median_nerve: '正中神經掌支', // [AI] 官方詞組成「正中神經掌枝」（醫學名詞 20760809 "median nerve" + 人體解剖學 3173119 "Ramus palmaris"）；「枝」改用通行的「支」
+  palmar_branch_of_ulnar_nerve: '尺神經掌支', // [AI] 官方詞組成「尺神經掌枝」（醫學名詞 20772505 "ulnar nerve" + 人體解剖學 3173119 "Ramus palmaris"）；「枝」改用通行的「支」
+  paracentral_gyrus_and_sulcus: '旁中央迴與旁中央溝', // [AI] 官方只有「旁中央小葉」（人體解剖學 3171579 "Lobulus paracentralis"）；比照翻譯 gyrus 和 sulcus
+  paracentral_sulcus: '旁中央溝', // [AI] 官方只有「旁中央小葉」（人體解剖學 3171579 "Lobulus paracentralis"）；比照翻譯 sulcus
+  parieto_occipital_sulcus: '頂枕溝', // [A] 醫學名詞 20764448 "parietooccipital sulcus"
+  peduncle_of_flocculus: '小腦絨球腳', // [AI] 官方作「小葉脚」（人體解剖學 3172558 "Pedunculus flocculi"）；「小葉」改用常見的「絨球」，和「小腦絨球」一致
+  pons: '橋腦', // [A] 醫學名詞 20766112 "pons"
+  postcentral_gyrus: '中央後迴', // [AI] 官方作「中央後囘」（人體解剖學 3168430 "*Gyrus postcentralis"）；「囘」改用通行的「迴」
+  postcentral_sulcus: '中央後溝', // [A] 人體解剖學 3173796 "Sulcus postcentralis"
+  posterior_antebrachial_cutaneous_nerve: '前臂後側皮神經', // [AI] 官方作「前臂背側皮神經」（醫學名詞 20752567 "dorsal cutaneous nerve of forearm"）；背側就是後側，和「前臂內側皮神經」等名稱構詞一致
+  posterior_branch_of_medial_antebrachial_cutaneous_nerve: '前臂內側皮神經後支', // [AI] 官方有「前臂內側皮神經」（醫學名詞 20760771 "medial cutaneous nerve of forearm"），沒有這個分支；分支統一用「支」
+  posterior_branch_of_obturator_nerve: '閉孔神經後支', // [AI] 官方詞組成「閉孔神經後枝」（醫學名詞 20763167 "obturator nerve" + 人體解剖學 3173125 "Ramus posterior"）；「枝」改用通行的「支」
+  posterior_cochlear_nucleus: '後耳蝸核', // [AI] 官方沒有這個詞；和「前耳蝸核」成對
+  posterior_commissure: '後連合', // [AI] 官方作「尾側連合」（人體解剖學 3168243 "*Commissura caudalis"），「尾側」是舊式方位詞；採常見說法「後連合」
+  posterior_cord_of_brachial_plexus: '臂神經叢後索', // [AI] 官方只有泛稱「背側束」（人體解剖學 3170692 "Fasciculus dorsalis"）；cord 在臂神經叢通稱「索」
+  posterior_division_of_inferior_trunk_of_brachial_plexus: '臂神經叢下幹後股', // [AI] 官方有「臂神經叢」（醫學名詞 20747702 "brachial plexus"），沒有各股的名稱；division 通稱「股」
+  posterior_division_of_mandibular_nerve: '下顎神經後支', // [AI] 官方只有「下頜神經」（醫學名詞 20760464 "mandibular nerve"）；台灣常說「下顎」，division 在這裡是主要分支
+  posterior_division_of_middle_trunk_of_brachial_plexus: '臂神經叢中幹後股', // [AI] 官方有「臂神經叢」（醫學名詞 20747702 "brachial plexus"），沒有各股的名稱；division 通稱「股」
+  posterior_division_of_superior_trunk_of_brachial_plexus: '臂神經叢上幹後股', // [AI] 官方有「臂神經叢」（醫學名詞 20747702 "brachial plexus"），沒有各股的名稱；division 通稱「股」
+  posterior_fasciculus_proprius: '後固有束', // [AI] 官方只有「固有前束」（人體解剖學 3170690 "Fasciculus anterior proprius [Flechsigi]"）和「固有外側束」（人體解剖學 3170695 "Fasciculus lateralis proprius [Flechsigi]"）；比照翻譯 posterior
+  posterior_femoral_cutaneous_nerve: '股後側皮神經', // [AI] 官方作「股背側皮神經」（人體解剖學 3168668 "*N. cutaneus femoris dorsalis"）；背側就是後側，和「股外側皮神經」構詞一致
+  posterior_horn_of_spinal_cord: '脊髓後角', // [AI] 官方只有「脊髓前角症候群」（醫學名詞 20745426 "anterior cornual syndrome"）；和「脊髓前角」成對
+  posterior_interosseous_nerve_of_forearm: '後骨間神經', // [AI] 官方作「骨間後神經」（醫學名詞 20766249 "posterior interosseous nerve"）；臨床常說「後骨間神經」，和「前骨間神經」成對
+  posterior_nucleus_of_vagus_nerve: '迷走神經背核', // [AI] 官方作「迷走神經運動背核」（醫學名詞 20752597 "dorsal motor nucleus of vagus nerve"）；採較短的常見說法
+  posterior_quadrangular_lobule: '小腦後方形小葉', // [AI] 官方只有「方葉」（人體解剖學 3171582 "Lobulus quadrangularis"）；採常見說法「方形小葉」，加「小腦」表明位置
+  posterior_root_of_posterior_femoral_cutaneous_nerve: '股後側皮神經後根', // [AI] 官方沒有這個詞；神經名稱同「股後側皮神經」
+  posterior_root_of_spinal_nerve: '脊神經後根', // [AI] 官方只有「脊神經」（醫學名詞 20769780 "spinal nerve"）和「根」（人體解剖學 3172939 "Radix (systematis nervorum)"）；採常見說法
+  posterior_spinocerebellar_tract: '後脊髓小腦徑', // [A] 醫學名詞 20766279 "posterior spinocerebellar tract"
+  posterior_transverse_collateral_sulcus: '後橫側副溝', // [AI] 官方只有「側副溝」（人體解剖學 3169044 "*Sulcus collateralis"）；比照翻譯 posterior transverse
+  posterolateral_tract: '後外側徑', // [AI] 官方沒有這個詞；tract 統一用「徑」
+  precentral_gyrus: '中央前迴', // [AI] 官方作「中央前囘」（人體解剖學 3168431 "*Gyrus præcentralis"）；「囘」改用通行的「迴」
+  precentral_sulcus_inferior_part: '中央前溝下部', // [AI] 官方有「中央前溝」（人體解剖學 3173798 "Sulcus præcentralis"），沒有這個分區
+  precentral_sulcus_superior_part: '中央前溝上部', // [AI] 官方有「中央前溝」（人體解剖學 3173798 "Sulcus præcentralis"），沒有這個分區
+  precuneus: '楔前葉', // [AI] 官方只有「楔狀葉」（人體解剖學 3170271 "Cuneus"）；它在楔狀葉前方，採常見說法
+  proper_palmar_digital_branches_of_median_nerve: '正中神經指掌側固有神經', // [B] 醫學名詞 20760809 "median nerve" + 人體解剖學 3172171 "Nn. digitales volares proprii"
+  proper_palmar_digital_branches_of_ulnar_nerve: '尺神經指掌側固有神經', // [B] 醫學名詞 20772505 "ulnar nerve" + 人體解剖學 3172171 "Nn. digitales volares proprii"
+  proper_plantar_digital_branches_of_lateral_plantar_nerve: '足底外側神經趾底固有神經', // [AI] 官方作「蹠外側神經趾底固有神經」（醫學名詞 20766748 "proper plantar digital nerve of lateral plantar nerve"）；神經名稱改用「足底外側神經」，和其他分支一致
+  proper_plantar_digital_branches_of_medial_plantar_nerve: '足底內側神經趾底固有神經', // [B] 醫學名詞 20760788 "medial plantar nerve" + 人體解剖學 3172168 "Nn. digitales plantares proprii"
+  pudendal_nerve: '陰部神經', // [A] 醫學名詞 20767100 "pudendal nerve"
+  putamen: '殼核', // [AI] 官方作「殼」（人體解剖學 3172890 "Putamen"）；單字不好懂，採常見說法「殼核」
+  pyramid_of_medulla_oblongata: '延髓錐體', // [A] 人體解剖學 3172895 "Pyramis medullæ oblongatæ"
+  pyramis_of_vermis: '蚓錐體', // [A] 人體解剖學 3172896 "Pyramis vermis"
+  radial_nerve: '橈神經', // [A] 醫學名詞 20767460 "radial nerve"
+  red_nucleus: '紅核', // [A] 人體解剖學 3172229 "Nucleus ruber"
+  roots_of_brachial_plexus: '臂神經叢神經根', // [B] 醫學名詞 20747702 "brachial plexus" + 醫學名詞 20762561 "nerve root"
+  rubrospinal_tract: '紅核脊髓徑', // [A] 人體解剖學 3174013 "Tractus rubrospinalis"
+  saphenous_nerve: '隱神經', // [A] 醫學名詞 20768559 "saphenous nerve"
+  sciatic_nerve: '坐骨神經', // [A] 醫學名詞 20768729 "sciatic nerve"
+  sensory_root_of_trigeminal_nerve: '三叉神經感覺根', // [B] 醫學名詞 20772204 "trigeminal nerve" + 醫學名詞 20769021 "sensory"（原文：感覺的） + 人體解剖學 3172939 "Radix (systematis nervorum)"（原文：(神經系)根）
+  septal_nuclei: '中隔核', // [B] 醫學名詞 20769041 "septal"（原文：中隔的） + 醫學名詞 20763072 "nucleus"
+  septum_pellucidum: '透明隔', // [A] 人體解剖學 3173500 "Septum pellucidum"
+  spinal_ganglion: '脊神經節', // [A] 人體解剖學 3170946 "Ganglion spinale"
+  spinal_reticular_process: '脊髓網狀突', // [AI] 官方只有「網狀結構」（人體解剖學 3170822 "Formatio reticularis"）；這是它在脊髓的部分，process 譯為「突」
+  spinotectal_tract: '脊髓頂蓋徑', // [AI] 官方作「脊髓四疊板徑」（醫學名詞 20769807 "spinotectal tract"）；四疊板就是中腦頂蓋，採常見說法「頂蓋」
+  straight_gyrus_gyrus_rectus: '直迴', // [AI] 官方作「直囘」（人體解剖學 3171058 "Gyrus rectus"）；「囘」改用通行的「迴」
+  stria_medullaris_thalami: '視丘髓紋', // [AI] 官方只有「髓紋」（人體解剖學 3173681 "Stria medullaris"）；加上位置，thalamus 台灣常說「視丘」
+  stria_terminalis: '終紋', // [A] 人體解剖學 3173686 "Stria terminalis"
+  subclavian_nerve: '鎖骨下肌神經', // [AI] 官方作「鎖骨下神經」（醫學名詞 20770439 "subclavian nerve"）；它支配鎖骨下肌，寫出「肌」比較清楚
+  subparietal_sulcus: '頂下溝', // [A] 人體解剖學 3173809 "Sulcus subparietalis"
+  sulcus_interm_prim_jensen: '第一中間溝', // [AI] 官方沒有這個詞；原文是縮寫，指頂葉的第一中間溝，又稱 Jensen 溝
+  superficial_branch_of_radial_nerve: '橈神經淺支', // [AI] 官方作「橈淺神經」（醫學名詞 20770732 "superficial radial nerve"）；採常見說法，也和「尺神經淺支」一致
+  superficial_branch_of_ulnar_nerve: '尺神經淺支', // [AI] 官方詞組成「尺神經淺枝」（醫學名詞 20772505 "ulnar nerve" + 人體解剖學 3173146 "Ramus superficialis"）；「枝」改用通行的「支」
+  superficial_fibular_nerve: '腓淺神經', // [A] 醫學名詞 20770724 "superficial fibular nerve"
+  superior_cerebellar_peduncle: '上小腦腳', // [A] 醫學名詞 20770749 "superior cerebellar peduncles"
+  superior_colliculus: '上丘', // [A] 醫學名詞 20770756 "superior colliculus"
+  superior_frontal_gyrus: '額上迴', // [AI] 官方作「額上囘」（人體解剖學 3171055 "Gyrus frontalis superior"）；「囘」改用通行的「迴」
+  superior_frontal_sulcus: '額上溝', // [A] 人體解剖學 3173764 "Sulcus frontalis superior"
+  superior_gluteal_nerve: '臀上神經', // [AI] 官方作「臂上神經」（醫學名詞 20770763 "superior gluteal nerve"），「臂」是「臀」的錯字；這條神經支配臀中肌和臀小肌
+  superior_lateral_brachial_cutaneous_nerve: '臂上外側皮神經', // [AI] 官方只有「臂橈側皮枝」（人體解剖學 3168943 "*Ramus cutaneus brachii radialis"）；採常見說法，和「臂內側皮神經」構詞一致
+  superior_occipital_gyri: '枕上迴', // [AI] 官方作「枕上囘」（人體解剖學 3171044 "Gyri occipitales superiores"）；「囘」改用通行的「迴」
+  superior_parietal_lobule: '頂上小葉', // [AI] 官方作「頂上葉」（人體解剖學 3171581 "Lobulus parietalis superior"）；採常見說法「小葉」
+  superior_salivatory_nucleus: '上唾液核', // [AI] 官方作「橋腦泌涎起核」（人體解剖學 3172226 "Nucleus originis salivatorius pontis = Nucleus secretorius n. intermedii"）；採常見說法
+  superior_semilunar_lobule: '小腦上半月小葉', // [AI] 官方作「上半月葉」（人體解剖學 3171584 "Lobulus semilunaris superior"）；採常見說法「小葉」，加「小腦」表明位置
+  superior_subscapular_nerve: '上肩胛下神經', // [AI] 官方只有「肩胛下神經」（醫學名詞 20770543 "subscapular nerve"），不分上下；前面的「上」表示兩條中較高的一條
+  superior_temporal_gyrus_lateral_part: '顳上迴外側部', // [AI] 官方有「顳上囘」（人體解剖學 3171062 "Gyrus temporalis superior"），沒有這個分區；「囘」改用通行的「迴」
+  superior_temporal_sulcus: '顳上溝', // [A] 人體解剖學 3173813 "Sulcus temporalis superior"
+  superior_trunk_of_brachial_plexus: '臂神經叢上幹', // [AI] 官方作「(臂叢)顱側(上)幹」（人體解剖學 3174074 "Truncus cranialis (plexus brachialis)"）；採常見說法
+  supramarginal_gyrus: '緣上迴', // [AI] 官方沒有這個詞；採常見說法
+  suprascapular_nerve: '肩胛上神經', // [A] 醫學名詞 20770870 "suprascapular nerve"
+  sural_communicating_branch_of_common_fibular_nerve: '腓總神經腓腸交通支', // [AI] 官方作「[與]腓神經交通枝」（人體解剖學 3168941 "Ramus communicans fibularis"）；採常見說法，「枝」改用通行的「支」
+  sural_nerve: '腓腸神經', // [A] 醫學名詞 20770888 "sural nerve"
+  sympathetic_nerves: '交感神經', // [A] 醫學名詞 20770995 "sympathetic nerve"
+  sympathetic_trunk: '交感神經幹', // [AI] 官方作「交感幹」（人體解剖學 3174081 "Truncus sympathicus"）；採較完整的常見說法
+  tectospinal_tract: '頂蓋脊髓徑', // [AI] 官方作「四疊體脊髓徑」（醫學名詞 20771307 "tectospinal tract"）；四疊體就是中腦頂蓋的上下丘，採常見說法「頂蓋」
+  temporal_plane: '顳平面', // [A] 人體解剖學 3172605 "Planum temporale"
+  temporal_pole: '顳極', // [A] 人體解剖學 3172762 "Polus temporalis (cerebri)"（原文：(大腦)顳極）
+  thalamus: '視丘', // [AI] 官方作「丘腦」（醫學名詞 20771452 "thalamus"）；台灣常說「視丘」，也和官方的「下視丘」（醫學名詞 20757914 "hypothalamus"）一致
+  thoracodorsal_nerve: '胸背神經', // [A] 醫學名詞 20771569 "thoracodorsal nerve"
+  tibial_nerve: '脛神經', // [A] 醫學名詞 20771674 "tibial nerve"
+  tonsil_of_cerebellum: '小腦扁桃體', // [A] 人體解剖學 3173965 "Tonsilla cerebelli"
+  transverse_frontopolar_gyrus_and_sulcus: '額極橫迴與額極橫溝', // [AI] 官方只有「額極」（人體解剖學 3172758 "Polus frontalis (cerebri)"）；比照「枕橫溝」（人體解剖學 3173790 "Sulcus occipitales transversus"）的構詞
+  transverse_occipital_sulcus: '枕橫溝', // [A] 人體解剖學 3173790 "Sulcus occipitales transversus"
+  transverse_temporal_gyri: '顳橫迴', // [AI] 官方作「顳橫囘」（人體解剖學 3171047 "Gyri temporales transversi"）；「囘」改用通行的「迴」
+  triangular_part_of_inferior_frontal_gyrus: '額下迴三角部', // [AI] 官方詞組成「額下囘三角部」（人體解剖學 3171053 "Gyrus frontalis inferior" + 人體解剖學 3172543 "Pars triangularis"）；「囘」改用通行的「迴」
+  trigeminal_nerve_v: '三叉神經（第五腦神經）', // [B] 醫學名詞 20772204 "trigeminal nerve" + 醫學名詞 20751016 "cranial nerve"
+  trochlear_nerve_iv: '滑車神經（第四腦神經）', // [B] 醫學名詞 20772242 "trochlear nerve" + 醫學名詞 20751016 "cranial nerve"
+  tuber_of_vermis: '蚓結節', // [A] 人體解剖學 3174091 "Tuber vermis"
+  ulnar_nerve: '尺神經', // [A] 醫學名詞 20772505 "ulnar nerve"
+  uvula_of_vermis: '蚓垂', // [A] 人體解剖學 3174240 "Uvula vermis"（原文：蚓垂；小腦懸雍垂）
+  vagus_nerve_x: '迷走神經（第十腦神經）', // [B] 醫學名詞 20772799 "vagus nerve" + 醫學名詞 20751016 "cranial nerve"
+  vestibular_nerve: '前庭神經', // [A] 醫學名詞 20773447 "vestibular nerve"
+  vestibular_nuclei: '前庭神經核', // [B] 醫學名詞 20773447 "vestibular nerve" + 醫學名詞 20763072 "nucleus"
+  vestibulocochlear_nerve_viii: '前庭耳蝸神經（第八腦神經）', // [B] 醫學名詞 20773456 "vestibulocochlear nerve" + 醫學名詞 20751016 "cranial nerve"
+  white_matter_of_spinal_cord: '脊髓白質', // [B] 人體解剖學 3171926 "Medulla spinalis" + 人體解剖學 3173699 "Substantia alba"
+  white_matter_of_telencephalon: '大腦白質', // [AI] 官方詞組成「終腦白質」（醫學名詞 20771327 "telencephalon" + 人體解剖學 3173699 "Substantia alba"）；telencephalon 就是大腦主體，採常見說法
+  wing_of_central_lobule: '小腦中央小葉翼', // [AI] 官方作「中央葉翼」（人體解剖學 3169386 "Ala lobuli centralis"）；採常見說法「小葉」，和「小腦中央小葉」一致
+
+  // ---------- organs ----------
+  accessory_pancreatic_duct: '副胰管', // [A] 醫學名詞 20743465 "accessory pancreatic duct"
+  accessory_parotid_gland: '副腮腺', // [A] 人體解剖學 3174355 "var. Gl. parotis accessoria"（原文：副腮腺(變)）
+  adenohypophysis: '腦下垂體前葉', // [AI] 官方沒有單獨的詞，只在複合詞見到「腦下垂前葉」（醫學名詞 20745481 "anterior pituitary like substance"）；台灣常說「腦下垂體前葉」
+  anterior_basal_segmental_bronchus_of_left_lung_bviii: '左肺前基底段支氣管（B8）', // [AI] 官方作「肺底前小葉支氣管」（醫學名詞 20747917 "bronchus segmentalis basalis anterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  anterior_basal_segmental_bronchus_of_right_lung_bviii: '右肺前基底段支氣管（B8）', // [AI] 官方作「肺底前小葉支氣管」（醫學名詞 20747917 "bronchus segmentalis basalis anterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  anterior_chamber_of_eyeball: '眼球前房', // [AI] 官方作「眼前房」（人體解剖學 3169770 "Camera oculi anterior"）；字序改成和「眼球前段」一致，也避免讀成「眼前」
+  anterior_papillary_muscle_of_right_ventricle: '右心室前乳頭肌', // [AI] 官方作「右心室前乳頭狀肌」（醫學名詞 20745478 "anterior papillary muscle of right ventricle"）；常見說法是「乳頭肌」（醫學名詞 20764148 "papillary muscle"）
+  anterior_segment_of_eyeball: '眼球前段', // [AI] 官方沒有這個詞；眼科常說「前段」，指角膜到水晶體這一段
+  anterior_segmental_bronchus_of_left_lung_biii: '左肺前段支氣管（B3）', // [AI] 官方作「肺前小葉支氣管」（醫學名詞 20747913 "bronchus segmentalis anterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  anterior_segmental_bronchus_of_right_lung_biii: '右肺前段支氣管（B3）', // [AI] 官方作「肺前小葉支氣管」（醫學名詞 20747913 "bronchus segmentalis anterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  anterior_semilunar_leaflet_of_pulmonary_valve: '肺動脈瓣前瓣葉', // [AI] 官方只有「肺動脈瓣」（醫學名詞 20767159 "pulmonary valve"）；省略「半月」，和其他瓣膜用字一致
+  anteromedial_basal_segmental_bronchus_of_left_lung: '左肺前內側基底段支氣管', // [AI] 官方沒有這個詞；左肺的前基底段和內側基底段常共用這條支氣管，照兩段的譯名合稱
+  apical_segmental_bronchus_of_right_lung_bi: '右肺尖段支氣管（B1）', // [AI] 官方作「肺尖支氣管」（醫學名詞 20747914 "bronchus segmentalis apicalis"）；肺段一律稱「段」，和其他肺段一致
+  apicoposterior_segmental_bronchus_of_left_lung_bi_bii: '左肺尖後段支氣管（B1+2）', // [AI] 官方作「肺尖後小葉支氣管」（醫學名詞 20747916 "bronchus segmentalis apicoposterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  ascending_colon: '升結腸', // [A] 人體解剖學 3170009 "Colon ascendens"
+  bile_duct: '膽管', // [A] 醫學名詞 20747297 "bile duct"（原文：膽道；膽管）
+  cornea: '角膜', // [A] 醫學名詞 20750749 "cornea"
+  corpus_cavernosum_of_penis: '陰莖海綿體', // [A] 人體解剖學 3170120 "Corpus cavernosum penis"
+  corpus_spongiosum_of_penis: '尿道海綿體', // [A] 人體解剖學 3170152 "Corpus spongiosumurethræ"
+  descending_colon: '降結腸', // [A] 人體解剖學 3170010 "Colon descendens"
+  ductus_deferens: '輸精管', // [A] 醫學名詞 20752745 "ductus deferens"
+  duodenum: '十二指腸', // [A] 兩岸醫學名詞 3185067 "duodenum"
+  ejaculatory_duct: '射精管', // [A] 醫學名詞 20753269 "ejaculatory duct"
+  epididymis: '副睪', // [A] 兩岸醫學名詞 3185089 "epididymis"（原文：附睪；副睪）
+  epiglottis: '會厭', // [A] 醫學名詞 20753919 "epiglottis"
+  gallbladder: '膽囊', // [A] 醫學名詞 20755784 "gallbladder"
+  gingiva: '牙齦', // [A] 醫學名詞 20756106 "gingiva"
+  glans_penis: '龜頭', // [A] 人體解剖學 3170991 "Glans penis"（原文：陰莖頭；龜頭）
+  inferior_leaflet_of_right_atrioventricular_valve: '三尖瓣後瓣葉', // [AI] 官方只有「三尖瓣」（醫學名詞 20772193 "tricuspid valve"）；英文新名稱作「下」，臨床仍常說「後」
+  inferior_lingular_segmental_bronchus_of_left_lung_bv: '左肺下舌段支氣管（B5）', // [AI] 官方沒有這個詞；台灣臨床把左肺上葉的舌狀部分稱為「舌段」
+  inferior_lobe_of_left_lung: '左肺下葉', // [AI] 官方只有「下葉」（醫學名詞 20758370 "inferior lobe"）；加上左右肺
+  inferior_lobe_of_right_lung: '右肺下葉', // [AI] 官方只有「下葉」（醫學名詞 20758370 "inferior lobe"）；加上左右肺
+  inferior_papillary_muscle_of_left_ventricle: '左心室後乳頭肌', // [AI] 英文新名稱作「下」，臨床仍常說「後」；官方作「左心室後乳頭狀肌」（醫學名詞 20762004 "musculus papillaris posterior ventriculi sinistri"），常見說法是「乳頭肌」
+  inferior_papillary_muscle_of_right_ventricle: '右心室後乳頭肌', // [AI] 英文新名稱作「下」，臨床仍常說「後」；官方作「右心室後乳頭狀肌」（醫學名詞 20762003 "musculus papillaris posterior ventriculi dextri"），常見說法是「乳頭肌」
+  inferior_parathyroid_gland: '下副甲狀腺', // [AI] 官方只有不分上下的「副甲狀腺」（醫學名詞 20764379 "parathyroid"）；加上位置
+  intermediate_bronchus: '中間支氣管', // [AI] 官方沒有這個詞；臨床常見說法，指右肺上葉支氣管分出後、到中葉和下葉之前的一段
+  iris: '虹膜', // [A] 人體解剖學 3171230 "Iris"
+  jejunum: '空腸', // [A] 人體解剖學 3171221 "Intestinum jejunm"
+  kidney: '腎臟', // [AI] 官方作「腎」（醫學名詞 20759227 "kidney"）；單獨稱呼時常說「腎臟」
+  laryngopharynx: '喉咽（下咽）', // [AI] 官方只在複合詞用「喉咽」（人體解剖學 3168006 "**M. laryngopharyngicus"）和「下咽」（醫學名詞 20757888 "hypopharyngoscope"）；「喉咽」和鼻咽、口咽成一組，「下咽」是臨床常見說法
+  lateral_basal_segmental_bronchus_of_left_lung_bix: '左肺外側基底段支氣管（B9）', // [AI] 官方作「肺底外側小葉支氣管」（醫學名詞 20747919 "bronchus segmentalis basalis lateralis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  lateral_basal_segmental_bronchus_of_right_lung_bix: '右肺外側基底段支氣管（B9）', // [AI] 官方作「肺底外側小葉支氣管」（醫學名詞 20747919 "bronchus segmentalis basalis lateralis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  lateral_segmental_bronchus_of_right_lung_biv: '右肺外側段支氣管（B4）', // [AI] 官方作「肺外側小葉支氣管」（醫學名詞 20747923 "bronchus segmentalis lateralis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  left_atrium: '左心房', // [A] 兩岸醫學名詞 3185267 "left atrium"
+  left_coronary_leaflet: '主動脈瓣左冠瓣葉', // [AI] 官方只有「主動脈瓣」（醫學名詞 20745712 "aortic valve"）；加上瓣膜名稱才看得出位置，「冠」指冠狀動脈
+  left_inferior_lobar_bronchus: '左肺下葉支氣管', // [A] 醫學名詞 20747907 "bronchus lobaris inferior sinister"
+  left_lobe_of_thymus: '胸腺左葉', // [AI] 官方只有「胸腺」（醫學名詞 20771636 "thymus"）；加上左右葉
+  left_main_bronchus: '左主支氣管', // [AI] 官方只有不分左右的「主支氣管」（醫學名詞 20766564 "primary bronchus"）；加上左右
+  left_semilunar_leaflet_of_pulmonary_valve: '肺動脈瓣左瓣葉', // [AI] 官方只有「肺動脈瓣」（醫學名詞 20767159 "pulmonary valve"）；省略「半月」，和其他瓣膜用字一致
+  left_superior_lobar_bronchus: '左肺上葉支氣管', // [A] 醫學名詞 20747910 "bronchus lobaris superior sinister"
+  left_ventricle: '左心室', // [A] 醫學名詞 20759562 "left ventricle"
+  lens: '水晶體', // [A] 兩岸醫學名詞 3185270 "lens"（原文：晶狀體；鏡頭；透鏡；水晶體）
+  liver: '肝臟', // [AI] 官方作「肝」（醫學名詞 20759862 "liver"）；單獨稱呼時常說「肝臟」
+  medial_basal_segmental_bronchus_of_left_lung_bvii: '左肺內側基底段支氣管（B7）', // [AI] 官方作「肺底內側小葉支氣管」（醫學名詞 20747921 "bronchus segmentalis basalis medius"）或「心葉支氣管」（醫學名詞 20747920 "bronchus segmentalis basalis medialis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  medial_basal_segmental_bronchus_of_right_lung_bvii: '右肺內側基底段支氣管（B7）', // [AI] 官方作「肺底內側小葉支氣管」（醫學名詞 20747921 "bronchus segmentalis basalis medius"）或「心葉支氣管」（醫學名詞 20747920 "bronchus segmentalis basalis medialis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  medial_segmental_bronchus_of_right_lung_bv: '右肺內側段支氣管（B5）', // [AI] 官方作「肺內側小葉支氣管」（醫學名詞 20747924 "bronchus segmentalis medialis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  middle_lobar_bronchus: '右肺中葉支氣管', // [A] 醫學名詞 20747908 "bronchus lobaris medius dexter"
+  middle_lobe_of_right_lung: '右肺中葉', // [AI] 官方只有「中葉」（醫學名詞 20761298 "middle lobe"）；加上左右肺
+  mucosa_of_nasal_cavity: '鼻黏膜', // [A] 醫學名詞 20762379 "nasal mucosa"
+  mucosa_of_stomach: '胃黏膜', // [A] 醫學名詞 20755866 "gastric mucosa"
+  nasopharynx: '鼻咽', // [AI] 官方只在複合詞用「鼻咽」（醫學名詞 20762407 "nasopharyngeal carcinoma"）；這也是常見說法
+  neurohypophysis: '腦下垂體後葉', // [AI] 官方只在複合詞用「腦垂體後葉」（醫學名詞 20766268 "posterior pituitary solution"）；台灣常說「腦下垂體」，和前葉用字一致
+  non_coronary_leaflet: '主動脈瓣無冠瓣葉', // [AI] 官方只有「主動脈瓣」（醫學名詞 20745712 "aortic valve"）；加上瓣膜名稱才看得出位置，「冠」指冠狀動脈
+  oesophagus: '食道', // [A] 兩岸醫學名詞 3185097 "esophagus"（原文：食管；食道）
+  oropharynx: '口咽', // [A] 醫學名詞 20763623 "oropharynx"
+  pancreas: '胰臟', // [A] 醫學名詞 20764089 "pancreas"（原文：胰；胰臟）
+  pancreatic_duct: '胰管', // [A] 醫學名詞 20752758 "ductus pancreaticus"
+  parotid_duct: '腮腺管', // [A] 醫學名詞 20764464 "parotid duct"
+  parotid_gland: '腮腺', // [A] 兩岸醫學名詞 3185412 "parotid gland"
+  pineal_gland: '松果體', // [A] 醫學名詞 20765512 "pineal body"
+  posterior_basal_segmental_bronchus_of_left_lung_bx: '左肺後基底段支氣管（B10）', // [AI] 官方作「肺底後小葉支氣管」（醫學名詞 20747922 "bronchus segmentalis basalis posterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  posterior_basal_segmental_bronchus_of_right_lung_bx: '右肺後基底段支氣管（B10）', // [AI] 官方作「肺底後小葉支氣管」（醫學名詞 20747922 "bronchus segmentalis basalis posterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  posterior_leaflet_of_left_atrioventricular_valve: '二尖瓣後瓣葉', // [AI] 官方只有「二尖瓣」，又稱「僧帽瓣」（醫學名詞 20761436 "mitral valve"）；選「二尖瓣」和「三尖瓣」成一組
+  posterior_segment_of_eyeball: '眼球後段', // [AI] 官方沒有這個詞；眼科常說「後段」，指水晶體後方的玻璃體、視網膜這一段
+  posterior_segmental_bronchus_of_right_lung_bii: '右肺後段支氣管（B2）', // [AI] 官方作「肺後小葉支氣管」（醫學名詞 20747925 "bronchus segmentalis posterior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
+  prostate: '攝護腺', // [A] 醫學名詞 20766770 "prostate"
+  renal_pelvis: '腎盂', // [A] 人體解剖學 3172562 "Pelvis renalis"
+  retina: '視網膜', // [A] 醫學名詞 20767992 "retina"
+  right_atrium: '右心房', // [A] 醫學名詞 20768180 "right atrium"
+  right_coronary_leaflet: '主動脈瓣右冠瓣葉', // [AI] 官方只有「主動脈瓣」（醫學名詞 20745712 "aortic valve"）；加上瓣膜名稱才看得出位置，「冠」指冠狀動脈
+  right_inferior_lobar_bronchus: '右肺下葉支氣管', // [A] 醫學名詞 20747906 "bronchus lobaris inferior dexter"
+  right_lobe_of_thymus: '胸腺右葉', // [AI] 官方只有「胸腺」（醫學名詞 20771636 "thymus"）；加上左右葉
+  right_main_bronchus: '右主支氣管', // [AI] 官方只有不分左右的「主支氣管」（醫學名詞 20766564 "primary bronchus"）；加上左右
+  right_semilunar_leaflet_of_pulmonary_valve: '肺動脈瓣右瓣葉', // [AI] 官方只有「肺動脈瓣」（醫學名詞 20767159 "pulmonary valve"）；省略「半月」，和其他瓣膜用字一致
+  right_superior_lobar_bronchus: '右肺上葉支氣管', // [A] 醫學名詞 20747909 "bronchus lobaris superior dexter"
+  right_ventricle: '右心室', // [A] 醫學名詞 20768213 "right ventricle"
+  sclera: '鞏膜（眼白）', // [AI] 官方作「鞏膜」（醫學名詞 20768737 "sclera"）；加註俗稱
+  seminal_gland: '精囊', // [A] 醫學名詞 20768965 "seminal vesicle"（原文：儲精囊；精囊）
+  septal_leaflet_of_right_atrioventricular_valve: '三尖瓣中隔瓣葉', // [AI] 官方只有「三尖瓣」（醫學名詞 20772193 "tricuspid valve"）和「隔側尖」（人體解剖學 3168283 "*Cuspis septalis"）；採臨床常見的「瓣葉」
+  septal_papillary_muscle_of_right_ventricle: '右心室中隔乳頭肌', // [AI] 官方作「中隔乳頭狀肌」（醫學名詞 20769046 "septal papillary muscle"）；加上右心室，常見說法是「乳頭肌」
+  sigmoid_colon: '乙狀結腸', // [A] 人體解剖學 3170011 "Colon sigmoides"
+  soft_palate: '軟顎', // [AI] 官方作「軟腭」（人體解剖學 3172350 "Palatum molle"）；台灣常寫「顎」
+  spleen: '脾臟', // [A] 人體解剖學 3171357 "Lien"（原文：脾；脾臟）
+  stomach: '胃', // [A] 醫學名詞 20770244 "stomach"
+  sublingual_gland: '舌下腺', // [A] 兩岸醫學名詞 3185587 "sublingual gland"
+  submandibular_duct: '顎下腺管', // [AI] 官方作「頜下腺管」（醫學名詞 20752769 "ductus submandibularis"）；台灣常說「顎下腺」
+  submandibular_gland: '顎下腺', // [AI] 官方作「下頜下腺」（人體解剖學 3168415 "*Gl. submandibularis"）；台灣常說「顎下腺」
+  superior_lingular_segmental_bronchus_of_left_lung_biv: '左肺上舌段支氣管（B4）', // [AI] 官方沒有這個詞；台灣臨床把左肺上葉的舌狀部分稱為「舌段」
+  superior_lobe_of_left_lung: '左肺上葉', // [AI] 官方只有「上葉」（醫學名詞 20770771 "superior lobe"）；加上左右肺
+  superior_lobe_of_right_lung: '右肺上葉', // [AI] 官方只有「上葉」（醫學名詞 20770771 "superior lobe"）；加上左右肺
+  superior_parathyroid_gland: '上副甲狀腺', // [AI] 官方只有不分上下的「副甲狀腺」（醫學名詞 20764379 "parathyroid"）；加上位置
+  superior_segmental_bronchus_of_left_lung_bvi: '左肺下葉上段支氣管（B6）', // [AI] 官方作「肺上小葉支氣管」（醫學名詞 20747928 "bronchus segmentalis superior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」；加「下葉」，因為這一段在下葉的頂端，不在上葉
+  superior_segmental_bronchus_of_right_lung_bvi: '右肺下葉上段支氣管（B6）', // [AI] 官方作「肺上小葉支氣管」（醫學名詞 20747928 "bronchus segmentalis superior"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」；加「下葉」，因為這一段在下葉的頂端，不在上葉
+  suprarenal_gland: '腎上腺', // [A] 兩岸醫學名詞 3184834 "adrenal gland"（原文：腎上腺；副腎）
+  testis: '睪丸', // [A] 醫學名詞 20771428 "testis"
+  thyroid_gland: '甲狀腺', // [A] 兩岸醫學名詞 3185626 "thyroid gland"（原文：甲狀腺；盾狀腺）
+  tongue: '舌頭', // [AI] 官方作「舌」（醫學名詞 20771757 "tongue"）；一般人常說「舌頭」
+  trachea: '氣管', // [A] 醫學名詞 20771858 "trachea"
+  transverse_colon: '橫結腸', // [A] 人體解剖學 3170012 "Colon transversum"
+  ureter: '輸尿管', // [A] 醫學名詞 20772624 "ureter"
+  urethra: '尿道', // [A] 醫學名詞 20772630 "urethra"
+  urinary_bladder: '膀胱', // [A] 醫學名詞 20772662 "urinary bladder"
+  uvula_of_palate: '懸壅垂（小舌）', // [AI] 官方作「懸雍垂」（人體解剖學 3174239 "Uvula palatina"），肌肉名又寫「懸壅垂肌」（醫學名詞 20762107 "musculus uvulae"）；台灣多寫「懸壅垂」，加註俗稱
+  vermiform_appendix: '闌尾', // [A] 醫學名詞 20773335 "vermiform appendix"
+  vitreous_body: '玻璃體', // [AI] 官方作「玻璃狀體」（人體解剖學 3170166 "Corpus vitreum"）；眼科和一般人都說「玻璃體」
 
   // ---------- skeleton ----------
   acetabular_labrum: '髖臼唇', // [AI] 官方沒有這個詞；「髖臼」見 醫學名詞 20743503 "acetabulum"，採運動傷害常用說法「唇」

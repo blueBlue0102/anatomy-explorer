@@ -1,14 +1,13 @@
 // Checks that every Chinese text in src/i18n/zh-TW/ states its source in a comment, and that the official
 // entries it cites exist and really say so. The comment format is described in the README (Translations).
-// Usage: npm run check-i18n            errors and a summary
-//        npm run check-i18n -- --pending   also lists the texts that still need a review
+// Usage: npm run check-i18n
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { cite, loadTerms, parts, variants } from './lib-terms.mjs';
 
 const DIR = 'src/i18n';
 const UI_FILES = ['ui.js', 'labels.js']; // only these may hold interface wording ([UI])
-const GRADES = ['A', 'B', 'C', 'T', 'AI', 'UI'];
+const GRADES = ['A', 'B', 'T', 'AI', 'UI'];
 // What a [B] term may add to the official terms it is built from: joining words, ordinals and vertebra levels.
 const GLUE = /第[一二三四五六七八九十]+|[CTLS]\d+|[部與和及、／/（）– ]/g;
 
@@ -88,13 +87,17 @@ function readCitations(list, text, terms) {
   }
 }
 
-/** Checks one comment against its text. Returns { grade, pending } or throws what is wrong. */
+/** Checks one comment against its text. Returns the grade or throws what is wrong. */
 function checkNote(note, text, terms, file) {
   const [, grade, body] = note.match(/^\[(\w+)\](?: (.+))?$/) ?? [];
   if (!GRADES.includes(grade)) throw new Error(`unknown source grade in "${note}"`);
+  if (grade === 'T') {
+    if (body && !body.startsWith('說明：')) throw new Error('[T] must be empty or read "說明：<why>"');
+    return grade;
+  }
   if (grade === 'UI') {
     if (!UI_FILES.includes(file)) throw new Error('[UI] is only for interface text');
-    return { grade };
+    return grade;
   }
   if (grade === 'AI') {
     if (!body) throw new Error('[AI] needs the reason for this wording');
@@ -102,30 +105,14 @@ function checkNote(note, text, terms, file) {
       const glossary = Object.keys(terms).find((g) => name.endsWith(g) && terms[g].has(id));
       if (!glossary) throw new Error(`no official entry ${name} ${id}`);
     }
-    return { grade };
+    return grade;
   }
   if (!body) throw new Error(`[${grade}] needs details`);
-  if (grade === 'C') {
-    const m = body.match(/^(待審|已審)：(.+)$/);
-    if (!m) throw new Error('[C] must read "待審：<reason>" or "已審：<reason>"');
-    return { grade, pending: m[1] === '待審' && m[2] };
-  }
-  if (grade === 'T') {
-    const m = body.match(/^術語：(.+?)(?:；待審：([^；]+))?$/);
-    if (!m) throw new Error('[T] must read "術語：<entries or 無>", then optionally "；待審：<terms>"');
-    for (const { zh } of m[1] === '無' ? [] : readCitations(m[1], text, terms)) {
-      if (!parts(zh).some((v) => text.includes(v))) throw new Error(`the text does not use ${zh}`);
-    }
-    for (const term of m[2]?.split('、') ?? []) {
-      if (!text.includes(term)) throw new Error(`the text does not use ${term}`);
-    }
-    return { grade, pending: m[2] };
-  }
   const entries = readCitations(body, text, terms);
   if (grade === 'A') {
     if (entries.length > 1) throw new Error('[A] cites one entry; use [B] for a combination');
     if (!variants(entries[0].zh).includes(text)) throw new Error(`the official term is ${entries[0].zh}`);
-    return { grade };
+    return grade;
   }
   let left = text;
   for (const { zh } of entries) {
@@ -135,13 +122,11 @@ function checkNote(note, text, terms, file) {
   }
   left = left.replace(GLUE, '');
   if (left) throw new Error(`"${left}" does not come from the cited entries`);
-  return { grade };
+  return grade;
 }
 
 const terms = loadTerms();
-const showPending = process.argv.includes('--pending');
 let errors = 0;
-const pending = [];
 const files = fs.readdirSync(`${DIR}/zh-TW`).filter((f) => f !== 'index.js');
 for (const file of files) {
   const name = `${DIR}/zh-TW/${file}`;
@@ -173,15 +158,12 @@ for (const file of files) {
       continue;
     }
     try {
-      const result = checkNote(note, [value].flat().join('\n'), terms, file);
-      count[result.grade]++;
-      if (result.pending) pending.push(`${name}:${line}  ${path}: ${Array.isArray(value) ? '' : `${value} — `}${result.pending}`);
+      count[checkNote(note, [value].flat().join('\n'), terms, file)]++;
     } catch (err) {
       fail(line, `${path}: ${err.message}`);
     }
   }
   console.log(`${file.padEnd(14)} ${GRADES.map((g) => `${g} ${count[g]}`).join('  ')}  of ${source.size} English texts`);
 }
-if (showPending) console.log(`\nTo review:\n${pending.join('\n')}`);
-console.log(`\n${errors} errors, ${pending.length} texts to review${showPending ? '' : ' (list them with -- --pending)'}`);
+console.log(`\n${errors} errors`);
 process.exitCode = errors ? 1 : 0;

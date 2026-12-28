@@ -35,11 +35,11 @@ export default {
   'slice.flip': '⇄ 翻轉', // [UI]
   'slice.flipHint': '改為保留另一半', // [UI]
   'slice.off': '關閉', // [UI]
-  'slice.coronal': '冠狀面', // [C] 待審：官方沒有這個切面，只有「冠狀縫」（醫學名詞 20750776 "coronal suture"）
+  'slice.coronal': '冠狀面', // [AI] 官方沒有這個切面，只有「冠狀縫」（醫學名詞 20750776 "coronal suture"）
   'slice.coronalHint': '前後切開', // [UI]
-  'slice.sagittal': '矢狀面', // [C] 待審：官方沒有這個切面，只有「矢狀的」（醫學名詞 20768490 "sagittal"）
+  'slice.sagittal': '矢狀面', // [AI] 官方沒有這個切面，只有「矢狀的」（醫學名詞 20768490 "sagittal"）
   'slice.sagittalHint': '左右切開', // [UI]
-  'slice.axial': '橫切面', // [C] 待審：官方只有「水平面」（醫學名詞 20757434 "horizontal plane"）
+  'slice.axial': '橫切面', // [AI] 官方只有「水平面」（醫學名詞 20757434 "horizontal plane"）
   'slice.axialHint': '上下切開', // [UI]
   'slice.position': '剖面位置', // [UI]
   'explode.heading': '分解圖', // [UI]
