@@ -464,7 +464,7 @@ export default {
   right_renal_artery: '右腎動脈', // [A] 醫學名詞 20768204 "right renal artery"
   right_subclavian_artery: '右鎖骨下動脈', // [A] 醫學名詞 20768206 "right subclavian artery"
   right_superior_pulmonary_vein: '右上肺靜脈', // [A] 醫學名詞 20768209 "right superior pulmonary vein"
-  right_testicular_artery: '右睪丸動脈', // [B] 醫學名詞 20768179 "right"（原文：右側的；右的） + 人體解剖學 3169304 "A. testicularis"
+  right_testicular_artery: '睪丸動脈', // [A] 人體解剖學 3169304 "A. testicularis"
   second_posterior_intercostal_artery: '第二肋間後動脈', // [B] 醫學名詞 20766246 "posterior intercostal artery"
   septal_branches_of_anterior_interventricular_artery: '前室間動脈中隔支', // [AI] 官方沒有這個分支；由「前室間動脈」（醫學名詞 20745453 "anterior interventricular artery"）加它供應的心室中隔
   septal_branches_of_posterior_ethmoidal_artery: '篩後動脈鼻中隔支', // [AI] 官方沒有這個分支；由「篩後動脈」（醫學名詞 20766239 "posterior ethmoidal artery"）加分布位置
@@ -1016,7 +1016,7 @@ export default {
   medial_basal_segmental_bronchus_of_left_lung_bvii: '左肺內側基底段支氣管（B7）', // [AI] 官方作「肺底內側小葉支氣管」（醫學名詞 20747921 "bronchus segmentalis basalis medius"）或「心葉支氣管」（醫學名詞 20747920 "bronchus segmentalis basalis medialis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
   medial_basal_segmental_bronchus_of_right_lung_bvii: '右肺內側基底段支氣管（B7）', // [AI] 官方作「肺底內側小葉支氣管」（醫學名詞 20747921 "bronchus segmentalis basalis medius"）或「心葉支氣管」（醫學名詞 20747920 "bronchus segmentalis basalis medialis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
   medial_segmental_bronchus_of_right_lung_bv: '右肺內側段支氣管（B5）', // [AI] 官方作「肺內側小葉支氣管」（醫學名詞 20747924 "bronchus segmentalis medialis"）；官方把肺段譯成「小葉」，但肺段和肺小葉不同；台灣臨床說「段」
-  middle_lobar_bronchus: '右肺中葉支氣管', // [A] 醫學名詞 20747908 "bronchus lobaris medius dexter"
+  middle_lobar_bronchus: '肺中葉支氣管', // [AI] 官方作「右肺中葉支氣管」（醫學名詞 20747908 "bronchus lobaris medius dexter"）；模型已標示右側，顯示時會自動加上「右」
   middle_lobe_of_right_lung: '右肺中葉', // [AI] 官方只有「中葉」（醫學名詞 20761298 "middle lobe"）；加上左右肺
   mucosa_of_nasal_cavity: '鼻黏膜', // [A] 醫學名詞 20762379 "nasal mucosa"
   mucosa_of_stomach: '胃黏膜', // [A] 醫學名詞 20755866 "gastric mucosa"
