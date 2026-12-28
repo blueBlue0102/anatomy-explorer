@@ -8,8 +8,9 @@ import { cite, loadTerms, parts, variants } from './lib-terms.mjs';
 
 const DIR = 'src/i18n';
 const UI_FILES = ['ui.js', 'labels.js']; // only these may hold interface wording ([UI])
-const GRADES = ['A', 'B', 'C', 'T', 'UI'];
-const GLUE = /[部與和及、／/（）]/g; // what a [B] term may add to the official terms it is built from
+const GRADES = ['A', 'B', 'C', 'T', 'AI', 'UI'];
+// What a [B] term may add to the official terms it is built from: joining words, ordinals and vertebra levels.
+const GLUE = /第[一二三四五六七八九十]+|[CTLS]\d+|[部與和及、／/（）– ]/g;
 
 const read = async (file) => (file.endsWith('.json')
   ? JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -93,6 +94,14 @@ function checkNote(note, text, terms, file) {
   if (!GRADES.includes(grade)) throw new Error(`unknown source grade in "${note}"`);
   if (grade === 'UI') {
     if (!UI_FILES.includes(file)) throw new Error('[UI] is only for interface text');
+    return { grade };
+  }
+  if (grade === 'AI') {
+    if (!body) throw new Error('[AI] needs the reason for this wording');
+    for (const [, name, id] of body.matchAll(/(\S*(?:名詞|解剖學|詞庫)) ([0-9a-f]{7,8})/g)) {
+      const glossary = Object.keys(terms).find((g) => name.endsWith(g) && terms[g].has(id));
+      if (!glossary) throw new Error(`no official entry ${name} ${id}`);
+    }
     return { grade };
   }
   if (!body) throw new Error(`[${grade}] needs details`);

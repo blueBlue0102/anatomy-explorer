@@ -23,10 +23,11 @@ export function loadTerms() {
 
 /**
  * The Chinese terms in an official entry: "髕骨；膝蓋骨" → 髕骨, 膝蓋骨. Notes in brackets and the asterisks of
- * the anatomy glossary are left out: "(正性)對比劑" → 對比劑.
+ * the anatomy glossary are left out: "(正性)對比劑" → 對比劑. Square brackets add a word that tells similar
+ * terms apart, so the word stays: "伸拇[趾]短肌" → 伸拇趾短肌.
  */
 export const variants = (zh) => zh
-  .replace(/（.*?）|\(.*?\)|｛.*?｝|\{.*?\}|\*/g, '')
+  .replace(/（.*?）|\(.*?\)|｛.*?｝|\{.*?\}|[*[\]]/g, '')
   .split(/[；;]/).map((s) => s.trim()).filter(Boolean);
 
 /** Variants as they appear inside a longer term: adjectives lose their 的 (循環的 → 循環系統). */

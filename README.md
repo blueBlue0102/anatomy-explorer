@@ -37,8 +37,8 @@ Forked from [ArianArsenal/anatomy-explorer](https://github.com/ArianArsenal/anat
 - **Shareable links.** The address bar always describes the current view (camera, layers, selection, slice,
   explode, exercise or workout), so copying the link reopens exactly what you see.
 - **Language menu.** 繁體中文 (Traditional Chinese, the default) or English, under the globe button at the top of
-  the sidebar. The interface and labels are in Chinese; most part names, descriptions and exercises still show
-  English.
+  the sidebar. The interface, labels and the names of muscles, bones and ligaments are in Chinese; most
+  other part names, descriptions and exercises still show English.
 - **Studio rendering.** Physically based tissue materials (wet muscle, glossy cartilage, matte bone), lighting
   from a photographic HDR environment, and soft contact shadows.
 
@@ -238,8 +238,9 @@ Every Chinese text has a comment that says where it comes from, on the same line
 `npm run terms` once, then `npm run check-i18n` after each change.
 
 ```js
-femur: '股骨', // [A] 醫學名詞 20754948 "femur"
-patella: '髕骨', // [A] 醫學名詞 20764572 "patella"（原文：髕骨；膝蓋骨）
+tibia: '脛骨', // [A] 醫學名詞 20771670 "tibia"
+trapezium_bone: '大多角骨', // [A] 醫學名詞 20771998 "trapezium bone"（原文：斜方骨；大多角骨）
+platysma: '頸闊肌', // [AI] 官方作「闊肌(頸)」（人體解剖學 3172606 "Platysma"）；常見說法是「頸闊肌」，一看就知道在脖子
 ```
 
 A citation is the glossary, the id of the entry and its English name. `（原文：…）` gives the official Chinese when
@@ -248,16 +249,20 @@ it differs from the text.
 | Grade | Meaning | Comment |
 | --- | --- | --- |
 | `[A]` | The official term | One citation |
-| `[B]` | Built from official terms only | Citations joined by ` + ` |
+| `[B]` | Built from official terms, plus ordinals or vertebra levels | Citations joined by ` + ` |
 | `[C]` | No official source | `待審：<reason>`, or `已審：<reason>` once a person has approved it |
 | `[T]` | Our own translation of a sentence | `術語：<citations or 無>`, then `；待審：<terms without a source>` if any |
+| `[AI]` | Wording chosen by AI: there is no official term, or it is wrong or uncommon | The reason, with the official term if there is one |
 | `[UI]` | Interface wording, only in `ui.js` and `labels.js` | Nothing |
 
-Do not add new `[C]` texts before they are approved: leave them out, and the app shows English.
+The app helps people who train to recognise their muscles; it is not a textbook. Use the official term when it is
+also the common one. Otherwise use the common name, mark it `[AI]` and explain the choice. Add an everyday name in
+brackets where it helps: 第二指遠側指骨（食指）. Do not add new `[C]` texts.
 
 The glossaries are published by the National Academy for Educational Research (國家教育研究院). In order of preference:
 醫學名詞, 人體解剖學, 兩岸醫學名詞 (the Taiwanese terms), 體育名詞 and 體育運動詞庫. They contain some mistakes
-(醫學名詞 20754535 calls the external oblique 腹內斜肌, the internal one), so compare entries before citing one.
+(醫學名詞 20754535 calls the external oblique 腹內斜肌, the internal one), so compare entries before
+citing one, and use `[AI]` with an explanation where the official entry is wrong.
 
 ### Language choice
 
