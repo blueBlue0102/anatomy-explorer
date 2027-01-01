@@ -511,8 +511,10 @@ export default {
   ulnar_artery: '尺動脈', // [A] 醫學名詞 20772494 "ulnar artery"
   ulnar_recurrent_artery: '尺返動脈', // [A] 人體解剖學 3168139 "*A. recurrens ulnaris"
   vertebral_artery: '椎動脈', // [A] 人體解剖學 3169320 "A. vertebralis"
+  x: '鼻中隔的動脈分支', // [AI] 英文名稱是「?x」，Z-Anatomy 原始檔就是如此，沒有正式名稱；這裡只描述位置：沿鼻中隔由後往前走。原始檔把它接在翼管動脈（Artery of pterygoid canal）之下，但走向不像翼管動脈的咽支，所以不指定是哪一條
 
   // ---------- veins ----------
+  '': '心小靜脈', // [AI] 英文名稱是亂碼「????????」，Z-Anatomy 原始檔就是如此；依原始檔和走向判定為「心小靜脈」（醫學名詞 20769446 "small cardiac vein"）：屬於冠狀竇，排在心中靜脈之後（和 TA2 順序相同），主幹和右冠狀動脈一起沿冠狀溝走。模型把右心室前壁的小靜脈也併在這裡
   accessory_hemi_azygos_vein: '副半奇靜脈', // [A] 醫學名詞 20743456 "accessory hemiazygos vein"
   angular_vein: '內眥靜脈', // [A] 人體解剖學 3174242 "V. angularis"
   anterior_basal_segmental_artery_of_left_lung: '左肺前基底段動脈', // [AI] 官方沒有肺段血管的譯名，支氣管則把 segmental 譯成「小葉」（醫學名詞 20747917 "bronchus segmentalis basalis anterior"），容易和更小的肺小葉混淆；用臨床常說的「段」；和支氣管的肺段用字一致
