@@ -5,6 +5,7 @@ import { initLayers, PRESETS } from './ui/layers.js';
 import { initPicking } from './ui/picking.js';
 import { initInfoPanel } from './ui/infoPanel.js';
 import { initSearch } from './ui/search.js';
+import { initMuscleGroup } from './ui/muscleGroup.js';
 import { initQuiz } from './ui/quiz.js';
 import { initExercises } from './ui/exercises.js';
 import { initViewTools } from './ui/viewTools.js';
@@ -19,6 +20,7 @@ const app = createApp(view);
 
 initLayers(app);
 initPicking(app);
+initMuscleGroup(app);
 initInfoPanel(app);
 initSearch(app);
 initQuiz(app);

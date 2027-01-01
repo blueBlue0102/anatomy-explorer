@@ -24,7 +24,11 @@ Forked from [ArianArsenal/anatomy-explorer](https://github.com/ArianArsenal/anat
 - **Info panel.** Shows each part's body system and a short description, with **Focus** (fly the camera to it)
   and **Isolate** (hide everything else). For about 80 main muscles it also lists the **action**, plus
   **origin, insertion and nerve** on demand, and links to the exercises that train that muscle.
-- **Search.** Instant search across all structures, with keyboard navigation.
+- **Search.** Instant search across all structures, with keyboard navigation. Group names and common aliases
+  (*hip flexors*, *quads*, *髖屈肌*) find every muscle in the group.
+- **Muscle groups.** 33 groups such as the hip flexors or the rotator cuff. Pick one in the search or in the info
+  panel to see its muscles on the skeleton, coloured by whether they are main movers, assist, or act with only
+  some of their fibres. Every member states its [sources](docs/muscle-tags.md).
 - **Exercise library.** 876 exercises with photos, equipment and step-by-step instructions. Search by tag
   ("dumbbell chest", "bar squat") or filter by body part and equipment. Selecting one highlights its primary
   and secondary muscles on the body. Star favourites, and see recently opened exercises.
@@ -35,7 +39,7 @@ Forked from [ArianArsenal/anatomy-explorer](https://github.com/ArianArsenal/anat
 - **Quiz mode.** "Find the ___" questions over all visible layers or a single layer, or "Which muscle does
   this exercise mainly work?", with hints, skips, score and streaks.
 - **Shareable links.** The address bar always describes the current view (camera, layers, selection, slice,
-  explode, exercise or workout), so copying the link reopens exactly what you see.
+  explode, exercise, workout or muscle group), so copying the link reopens exactly what you see.
 - **Language menu.** 繁體中文 (Traditional Chinese, the default) or English, under the globe button at the top of
   the sidebar. The interface, part names, descriptions and exercises are all in Chinese.
 - **Studio rendering.** Physically based tissue materials (wet muscle, glossy cartilage, matte bone), lighting
@@ -200,11 +204,11 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 │   │   ├── partId.js        Model part name → id and side
 │   │   ├── structures.js    Curated structures, their body systems and name aliases
 │   │   ├── muscleInfo.js    Which model parts are the ~80 main muscles
-│   │   ├── muscleTags.js    Muscle groups for search, such as the hip flexors, with the sources of each member
+│   │   ├── muscleTags.js    Muscle groups such as the hip flexors, with the sources of each member
 │   │   ├── partSearch.js    Finds parts by name, body system or muscle group
 │   │   ├── exercises.js     Loads the exercise library (shared by the panel, quiz and links)
 │   │   └── exerciseMuscles.js  Exercise muscle groups ↔ body regions and model parts
-│   └── ui/                  Layers, picking, search, info panel, quiz, exercise panel,
+│   └── ui/                  Layers, picking, search, info panel, muscle groups, quiz, exercise panel,
 │                            view tools (slice / explode), share links and language menu
 ├── tools/                   Model conversion pipeline (Blender + gltf-transform)
 └── docs/

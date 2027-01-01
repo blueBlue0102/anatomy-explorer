@@ -65,7 +65,7 @@ export const MUSCLE_TAGS = {
     long_head_of_biceps_femoris: MAIN, // G、T、K、O
     semitendinosus_muscle: MAIN, // G、T、K、O
     semimembranosus_muscle: MAIN, // G、T、K、O
-    adductor_magnus: PARTIAL, // G、K、O、U
+    adductor_magnus: PARTIAL, // G、T、K、O、U
   },
   hip_abductors: {
     gluteus_medius_muscle: MAIN, // G、T、K、U
@@ -124,24 +124,33 @@ export const MUSCLE_TAGS = {
     tibialis_anterior_muscle: MAIN, // G、T、K、O
     extensor_hallucis_longus: MAIN, // G、T、K、O
     extensor_digitorum_longus: MAIN, // G、T、K、O
-    fibularis_tertius_muscle: MAIN, // G、T、K
+    fibularis_tertius_muscle: ASSIST, // G、T、K
   },
   plantar_flexors: {
-    medial_head_of_gastrocnemius: MAIN, // G、T、K
-    lateral_head_of_gastrocnemius: MAIN, // G、T、K
-    soleus_muscle: MAIN, // G、T、K
-    plantaris_muscle: MAIN, // G、T、K、U
-    tibialis_posterior_muscle: MAIN, // G、T、K
-    flexor_digitorum_longus: MAIN, // G、K
-    flexor_hallucis_longus: MAIN, // G、K
-    fibularis_longus_muscle: MAIN, // G、K
-    fibularis_brevis_muscle: MAIN, // G、K
+    medial_head_of_gastrocnemius: MAIN, // G、T、K、U
+    lateral_head_of_gastrocnemius: MAIN, // G、T、K、U
+    soleus_muscle: MAIN, // G、T、K、U
+    plantaris_muscle: ASSIST, // G、T、K、U
+    tibialis_posterior_muscle: ASSIST, // G、T、K、U
+    flexor_digitorum_longus: ASSIST, // G、K、U
+    flexor_hallucis_longus: ASSIST, // G、K、U
+    fibularis_longus_muscle: ASSIST, // G、T、K、U
+    fibularis_brevis_muscle: ASSIST, // G、K、U
+  },
+  foot_invertors: {
+    tibialis_anterior_muscle: MAIN, // G、T、K、U
+    tibialis_posterior_muscle: MAIN, // G、T、K、U
+  },
+  foot_evertors: {
+    fibularis_longus_muscle: MAIN, // G、T、K、U
+    fibularis_brevis_muscle: MAIN, // G、T、K、U
+    fibularis_tertius_muscle: ASSIST, // G、T、K、U
   },
   // ---------- Shoulder, elbow and forearm ----------
   shoulder_external_rotators: {
     infraspinatus_muscle: MAIN, // G、T、K、O
     teres_minor_muscle: MAIN, // G、T、K、O
-    scapular_spinal_part_of_deltoid_muscle: ASSIST, // K、O
+    scapular_spinal_part_of_deltoid_muscle: ASSIST, // K、O、U
   },
   shoulder_internal_rotators: {
     subscapularis_muscle: MAIN, // G、T、K、O
@@ -151,6 +160,33 @@ export const MUSCLE_TAGS = {
     abdominal_part_of_pectoralis_major_muscle: MAIN, // G、T、K
     latissimus_dorsi_muscle: MAIN, // G、T、K
     clavicular_part_of_deltoid_muscle: MAIN, // G、T、K
+  },
+  shoulder_flexors: {
+    clavicular_part_of_deltoid_muscle: MAIN, // G、T、K、O、U
+    clavicular_head_of_pectoralis_major_muscle: MAIN, // G、T、K、U
+    coracobrachialis_muscle: ASSIST, // G、T、K、O、U
+    long_head_of_biceps_brachii: ASSIST, // G、T、K、O
+    short_head_of_biceps_brachii: ASSIST, // G、T、K、O
+  },
+  shoulder_extensors: {
+    latissimus_dorsi_muscle: MAIN, // G、T、K、U
+    teres_major_muscle: MAIN, // G、T、K、O
+    scapular_spinal_part_of_deltoid_muscle: MAIN, // G、T、K、O、U
+    long_head_of_triceps_brachii: ASSIST, // G、K
+    teres_minor_muscle: ASSIST, // G、O
+  },
+  shoulder_abductors: {
+    acromial_part_of_deltoid_muscle: MAIN, // G、T、K、O、U
+    supraspinatus_muscle: MAIN, // G、T、K、O、U
+  },
+  shoulder_adductors: {
+    clavicular_head_of_pectoralis_major_muscle: MAIN, // G、T、K、U
+    sternocostal_head_of_pectoralis_major_muscle: MAIN, // G、T、K、U
+    abdominal_part_of_pectoralis_major_muscle: MAIN, // G、T、K、U
+    latissimus_dorsi_muscle: MAIN, // G、T、K、U
+    teres_major_muscle: MAIN, // G、T、K、O、U
+    coracobrachialis_muscle: ASSIST, // G、T、K、O、U
+    subscapularis_muscle: ASSIST, // G、K、U
   },
   elbow_flexors: {
     long_head_of_biceps_brachii: MAIN, // T、K、O
@@ -164,7 +200,7 @@ export const MUSCLE_TAGS = {
     long_head_of_triceps_brachii: MAIN, // T、K、O
     lateral_head_of_triceps_brachii: MAIN, // T、K、O
     medial_head_of_triceps_brachii: MAIN, // T、K、O
-    anconeus_muscle: ASSIST, // G、T、O
+    anconeus_muscle: ASSIST, // G、T、K、O、U
   },
   forearm_flexors: {
     flexor_carpi_radialis: MAIN, // TA2、K、O
@@ -191,6 +227,19 @@ export const MUSCLE_TAGS = {
     extensor_pollicis_brevis: MAIN, // TA2、T、O
     abductor_pollicis_longus: MAIN, // TA2、T、O
     anconeus_muscle: MAIN, // TA2、T、K
+    supinator: MAIN, // TA2、T、K
+    brachioradialis_muscle: MAIN, // TA2 2496、T、K
+  },
+  forearm_pronators: {
+    superficial_head_of_pronator_teres: MAIN, // G、T、K、O、U
+    deep_head_of_pronator_teres: MAIN, // G、T、K、O、U
+    pronator_quadratus: MAIN, // G、T、K、O、U
+    flexor_carpi_radialis: ASSIST, // G、K
+  },
+  forearm_supinators: {
+    supinator: MAIN, // G、T、K、O、U
+    long_head_of_biceps_brachii: MAIN, // G、T、K、O、U
+    short_head_of_biceps_brachii: MAIN, // G、T、K、O、U
   },
   // ---------- Body regions ----------
   glutes: {
@@ -212,6 +261,13 @@ export const MUSCLE_TAGS = {
     pubo_analis_muscle: MAIN, // TA2 2406、K
   },
 };
+
+/** Groups that are best seen from behind. */
+export const BACK_TAGS = new Set([
+  'erector_spinae', 'triceps_surae', 'hamstrings', 'hip_extensors', 'hip_abductors', 'hip_external_rotators',
+  'hip_internal_rotators', 'knee_flexors', 'plantar_flexors', 'shoulder_external_rotators', 'shoulder_extensors',
+  'shoulder_abductors', 'elbow_extensors', 'forearm_extensors', 'glutes', 'rotator_cuff',
+]);
 
 const byPart = new Map();
 for (const [tag, members] of Object.entries(MUSCLE_TAGS)) {

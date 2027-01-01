@@ -146,6 +146,7 @@ export function initQuiz(app) {
       active: true, mode: scope.value === 'exercise' ? 'exercise' : 'structure',
       target: null, correct: 0, asked: 0, streak: 0, history: [],
     });
+    app.emit('quiz', true);
     app.select(null);
     app.isolate(null);
     bar.hidden = false;
@@ -169,6 +170,7 @@ export function initQuiz(app) {
   const end = () => {
     clearTimeout(nextTimer);
     quiz.active = false;
+    app.emit('quiz', false);
     quiz.target = null;
     bar.hidden = true;
     startBtn.textContent = t('quiz.start');

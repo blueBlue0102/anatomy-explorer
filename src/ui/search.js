@@ -1,4 +1,4 @@
-import { searchParts } from '../data/partSearch.js';
+import { searchParts, searchTags } from '../data/partSearch.js';
 import { t } from '../i18n/index.js';
 
 export function initSearch(app) {
@@ -7,7 +7,11 @@ export function initSearch(app) {
   let results = [];
   let cursor = -1;
 
-  const choose = (key) => {
+  const choose = ({ key, tag }) => {
+    if (tag) {
+      app.muscleGroup.show(tag);
+      return;
+    }
     app.reveal(key);
     app.select(key);
     app.focus(key);
@@ -19,7 +23,9 @@ export function initSearch(app) {
     results = [];
     cursor = -1;
     if (!q || !app.body) return;
-    results = searchParts(q, app.body.parts.values()).slice(0, 40);
+    // Whole muscle groups come first. The quiz hides them: it needs every muscle on screen.
+    const groups = app.quiz?.active ? [] : searchTags(q).map((g) => ({ ...g, note: t('search.group') }));
+    results = [...groups, ...searchParts(q, app.body.parts.values()).slice(0, 40)];
     if (!results.length) {
       list.innerHTML = '<li class="empty"></li>';
       list.firstChild.textContent = t('search.empty');
@@ -30,8 +36,9 @@ export function initSearch(app) {
       li.innerHTML = `<span></span><span class="sys"></span>`;
       li.children[0].textContent = r.name;
       li.children[1].textContent = r.note;
-      li.addEventListener('click', () => choose(r.key));
-      li.addEventListener('mouseenter', () => app.hover(r.key));
+      li.classList.toggle('group', !!r.tag);
+      li.addEventListener('click', () => choose(r));
+      li.addEventListener('mouseenter', () => app.hover(r.key ?? null));
       li.addEventListener('mouseleave', () => app.hover(null));
       list.append(li);
     }
@@ -48,8 +55,9 @@ export function initSearch(app) {
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); moveCursor(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); moveCursor(-1); }
-    else if (e.key === 'Enter' && results.length) choose(results[Math.max(0, cursor)].key);
+    else if (e.key === 'Enter' && results.length) choose(results[Math.max(0, cursor)]);
     else if (e.key === 'Escape') { input.value = ''; render(); }
   });
   app.on('body', render);
+  app.on('quiz', render);
 }

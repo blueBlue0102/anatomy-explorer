@@ -116,6 +116,15 @@
         <div id="ex-detail" class="ex-detail" hidden></div>
       </aside>
 
+      <div id="group-bar" hidden>
+        <strong id="group-name"></strong>
+        <div id="group-legend" class="group-legend"></div>
+        <div class="group-actions">
+          <button id="group-others"></button>
+          <button id="group-clear" data-i18n="group.clear" data-i18n-title="group.clearHint"></button>
+        </div>
+      </div>
+
       <div id="quizbar" hidden>
         <div class="quiz-prompt"><img id="quiz-img" class="quiz-img" alt="" hidden /><span id="quiz-pre"></span> <strong id="quiz-target"></strong><span id="quiz-post"></span></div>
         <div class="quiz-feedback" id="quiz-feedback"></div>
@@ -144,6 +153,7 @@
           </dl>
           <button id="info-more-btn" class="info-more-btn" aria-expanded="false" data-i18n="info.more"></button>
         </div>
+        <div id="info-tags" class="info-tags" role="group" data-i18n-label="group.label" hidden></div>
         <div id="info-exercises" class="info-exercises" hidden></div>
         <div class="info-actions">
           <button id="info-focus" data-i18n="info.focus"></button>
