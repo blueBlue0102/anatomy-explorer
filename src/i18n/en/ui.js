@@ -27,6 +27,8 @@ export default {
   'search.heading': 'Search',
   'search.placeholder': 'Find a structure… e.g. femur, aorta',
   'search.empty': 'No matches',
+  'search.tagAssist': '{tag} (assists)',
+  'search.tagPartial': '{tag} (some fibres)',
 
   // ---------- View tools ----------
   'view.heading': 'View',

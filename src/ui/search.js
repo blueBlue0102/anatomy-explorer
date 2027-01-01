@@ -1,9 +1,5 @@
-import { describe, describeText, displayName, englishName } from '../data/structures.js';
-import { compareNames, englishText, t, tEn, translation } from '../i18n/index.js';
-
-// Some model names start with a side themselves ("Left lobe of thymus"), so it is cut from the text.
-const SIDES = ['name.left', 'name.right'].map((key) => tEn(key, { name: '' }));
-const withoutSide = (name) => name.slice(SIDES.find((side) => name.startsWith(side))?.length ?? 0);
+import { searchParts } from '../data/partSearch.js';
+import { t } from '../i18n/index.js';
 
 export function initSearch(app) {
   const input = document.getElementById('search');
@@ -23,23 +19,7 @@ export function initSearch(app) {
     results = [];
     cursor = -1;
     if (!q || !app.body) return;
-    const tokens = q.split(/\s+/);
-    for (const part of app.body.parts.values()) {
-      const s = describe(part.id); // English and translated text both match
-      const local = describeText(part.id);
-      const name = displayName(part.id, part.side);
-      const english = englishName(part.id, part.side);
-      const names = [name, english].map((n) => n.toLowerCase());
-      const hay = [...names, s?.name, s && englishText('labels', 'system')[s.system], local?.name, local?.system].filter(Boolean).join(' ').toLowerCase();
-      if (tokens.every((w) => hay.includes(w))) {
-        // Rank names that start with the query first.
-        const bases = [withoutSide(english), translation('parts', part.id) ?? ''].map((n) => n.toLowerCase());
-        const score = bases.some((b) => b.startsWith(q)) ? 0 : names.some((n) => n.includes(q)) ? 1 : 2;
-        results.push({ key: part.key, name, system: local?.system ?? '', score });
-      }
-    }
-    results.sort((a, b) => a.score - b.score || compareNames(a.name, b.name));
-    results = results.slice(0, 40);
+    results = searchParts(q, app.body.parts.values()).slice(0, 40);
     if (!results.length) {
       list.innerHTML = '<li class="empty"></li>';
       list.firstChild.textContent = t('search.empty');
@@ -49,7 +29,7 @@ export function initSearch(app) {
       const li = document.createElement('li');
       li.innerHTML = `<span></span><span class="sys"></span>`;
       li.children[0].textContent = r.name;
-      li.children[1].textContent = r.system;
+      li.children[1].textContent = r.note;
       li.addEventListener('click', () => choose(r.key));
       li.addEventListener('mouseenter', () => app.hover(r.key));
       li.addEventListener('mouseleave', () => app.hover(null));

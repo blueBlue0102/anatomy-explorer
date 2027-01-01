@@ -23,6 +23,8 @@ export default {
   'search.heading': '搜尋', // [UI]
   'search.placeholder': '搜尋部位… 例如 股骨、femur', // [UI]
   'search.empty': '找不到符合的部位', // [UI]
+  'search.tagAssist': '{tag}（協助）', // [UI]
+  'search.tagPartial': '{tag}（部分纖維）', // [UI]
 
   // ---------- View tools ----------
   'view.heading': '檢視', // [UI]

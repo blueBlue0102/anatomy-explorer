@@ -175,6 +175,7 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 | `npm run part-names` | Rewrites the English part names in `src/i18n/en/` after the model files change |
 | `npm run terms` | Downloads the official glossaries that the Chinese translations cite into `.terms/` (git-ignored) |
 | `npm run check-i18n` | Checks the source comment of every Chinese text |
+| `npm run check-tags` | Checks that every muscle in the searchable muscle groups is a model part and states its sources |
 
 ## Project structure
 
@@ -199,12 +200,16 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 │   │   ├── partId.js        Model part name → id and side
 │   │   ├── structures.js    Curated structures, their body systems and name aliases
 │   │   ├── muscleInfo.js    Which model parts are the ~80 main muscles
+│   │   ├── muscleTags.js    Muscle groups for search, such as the hip flexors, with the sources of each member
+│   │   ├── partSearch.js    Finds parts by name, body system or muscle group
 │   │   ├── exercises.js     Loads the exercise library (shared by the panel, quiz and links)
 │   │   └── exerciseMuscles.js  Exercise muscle groups ↔ body regions and model parts
 │   └── ui/                  Layers, picking, search, info panel, quiz, exercise panel,
 │                            view tools (slice / explode), share links and language menu
 ├── tools/                   Model conversion pipeline (Blender + gltf-transform)
-└── docs/screenshots/        Images used in this README
+└── docs/
+    ├── muscle-tags.md       Rules and sources of the muscle groups
+    └── screenshots/         Images used in this README
 ```
 
 ## Translations
@@ -220,6 +225,7 @@ Anything without a translation is shown in English, so tables can be filled in b
 | Layers, presets, systems, muscle groups, equipment, … | `en/labels.js` | `zh-TW/labels.js` | Kind, then the value the code uses |
 | Curated names and descriptions | `en/structures.js` | `zh-TW/structures.js` | Id in `src/data/structures.js` |
 | Origin, insertion, action, nerve | `en/muscles.js` | `zh-TW/muscles.js` | Key in `src/data/muscleInfo.js` |
+| Names and aliases of muscle groups | `en/tags.js` | `zh-TW/tags.js` | Id in `src/data/muscleTags.js` |
 | Names of the 3D parts | `en/parts.js` (generated) | `zh-TW/parts.js` | Part id, such as `femur` |
 | Exercise names | `en/exercises.js` (generated) | `zh-TW/exercises.js` | Exercise id |
 | Exercise instructions | `en/steps.json` (generated) | `zh-TW/steps.js` | Exercise id → list of steps, one per English step |
