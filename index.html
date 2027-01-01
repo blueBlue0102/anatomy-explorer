@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anatomy Explorer</title>
+    <title data-i18n="app.title"></title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234b8dff'/%3E%3Cstop offset='1' stop-color='%23b5383c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white'%3E%E2%9A%95%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,97 +12,102 @@
     <div id="app">
       <canvas id="view"></canvas>
 
-      <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle panel" title="Toggle panel">☰</button>
+      <button id="sidebar-toggle" class="icon-btn" data-i18n-label="sidebar.toggle" data-i18n-title="sidebar.toggle">☰</button>
 
       <aside id="sidebar">
         <header class="brand">
           <div class="logo">⚕</div>
           <div>
-            <h1>Anatomy Explorer</h1>
-            <p>Interactive 3D human body</p>
+            <h1 data-i18n="app.title"></h1>
+            <p data-i18n="app.tagline"></p>
+          </div>
+          <div id="language" class="language">
+            <button id="language-btn" class="icon-btn" aria-expanded="false" aria-controls="language-menu" data-i18n-title="language.label" data-i18n-label="language.label">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>
+            </button>
+            <div id="language-menu" class="language-menu" hidden></div>
           </div>
         </header>
 
         <section>
-          <h2>Layers</h2>
+          <h2 data-i18n="layers.heading"></h2>
           <div class="presets" id="presets"></div>
           <ul class="layers" id="layer-list"></ul>
         </section>
 
         <section>
-          <h2>Search</h2>
+          <h2 data-i18n="search.heading"></h2>
           <div class="search">
-            <input id="search" type="search" placeholder="Find a structure… e.g. femur, aorta" autocomplete="off" />
+            <input id="search" type="search" data-i18n-placeholder="search.placeholder" autocomplete="off" />
           </div>
           <ul id="search-results" class="results"></ul>
         </section>
 
         <section>
-          <h2>Quiz</h2>
+          <h2 data-i18n="quiz.heading"></h2>
           <div class="quiz-setup">
-            <select id="quiz-scope" aria-label="Quiz scope"></select>
-            <button id="quiz-start" class="primary">Start quiz</button>
+            <select id="quiz-scope" data-i18n-label="quiz.scope"></select>
+            <button id="quiz-start" class="primary" data-i18n="quiz.start"></button>
           </div>
         </section>
 
         <section>
-          <h2>View</h2>
+          <h2 data-i18n="view.heading"></h2>
           <div class="views">
-            <button data-view="front">Front</button>
-            <button data-view="back">Back</button>
-            <button data-view="left">Left</button>
-            <button data-view="right">Right</button>
-            <button data-view="reset">Reset</button>
+            <button data-view="front" data-i18n="view.front"></button>
+            <button data-view="back" data-i18n="view.back"></button>
+            <button data-view="left" data-i18n="view.left"></button>
+            <button data-view="right" data-i18n="view.right"></button>
+            <button data-view="reset" data-i18n="view.reset"></button>
           </div>
           <div class="tool">
             <div class="tool-head">
-              <span>Cross-section</span>
-              <button id="slice-flip" class="tool-mini" title="Keep the other half" hidden>⇄ Flip</button>
+              <span data-i18n="slice.heading"></span>
+              <button id="slice-flip" class="tool-mini" data-i18n="slice.flip" data-i18n-title="slice.flipHint" hidden></button>
             </div>
             <div class="seg" id="slice-axis">
-              <button data-axis="" class="active">Off</button>
-              <button data-axis="coronal" title="Front / back cut">Coronal</button>
-              <button data-axis="sagittal" title="Left / right cut">Sagittal</button>
-              <button data-axis="axial" title="Top / bottom cut">Axial</button>
+              <button data-axis="" class="active" data-i18n="slice.off"></button>
+              <button data-axis="coronal" data-i18n="slice.coronal" data-i18n-title="slice.coronalHint"></button>
+              <button data-axis="sagittal" data-i18n="slice.sagittal" data-i18n-title="slice.sagittalHint"></button>
+              <button data-axis="axial" data-i18n="slice.axial" data-i18n-title="slice.axialHint"></button>
             </div>
-            <input id="slice-pos" type="range" min="0" max="1000" value="500" aria-label="Cut position" hidden />
+            <input id="slice-pos" type="range" min="0" max="1000" value="500" data-i18n-label="slice.position" hidden />
           </div>
           <div class="tool">
-            <div class="tool-head"><span>Exploded view</span><span id="explode-pct" class="pct">0%</span></div>
-            <input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode" />
+            <div class="tool-head"><span data-i18n="explode.heading"></span><span id="explode-pct" class="pct">0%</span></div>
+            <input id="explode" type="range" min="0" max="100" value="0" data-i18n-label="explode.label" />
           </div>
-          <button id="share-copy" class="share-btn" title="Copy a link that reopens exactly this view">🔗 Copy link to this view</button>
+          <button id="share-copy" class="share-btn" data-i18n="share.copy" data-i18n-title="share.copyHint"></button>
         </section>
 
-        <footer class="credits">
-          3D model: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>
-          (CC BY-SA 4.0), based on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>
-          © DBCLS (CC BY-SA 2.1 JP). Exercises: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a>
-          (public domain). Lighting: Poly Haven (CC0).
+        <footer class="credits" data-i18n-rich="app.credits">
+          <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" data-i18n-slot="zanatomy" target="_blank" rel="noopener">Z-Anatomy</a>
+          <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" data-i18n-slot="bodyparts3d" target="_blank" rel="noopener">BodyParts3D</a>
+          <a href="https://github.com/yuhonas/free-exercise-db" data-i18n-slot="exercisedb" target="_blank" rel="noopener">free-exercise-db</a>
         </footer>
       </aside>
 
-      <button id="exercise-toggle" class="pill-btn" title="Exercise library">🏋 Exercises</button>
-      <aside id="exercise-panel" aria-label="Exercise library">
+      <button id="exercise-toggle" class="pill-btn" data-i18n="ex.open" data-i18n-title="ex.library"></button>
+      <aside id="exercise-panel" data-i18n-label="ex.library">
         <header class="ex-head">
-          <h2>Exercises</h2>
+          <h2 data-i18n="ex.heading"></h2>
           <div class="ex-head-actions">
-            <button id="ex-settings-btn" class="icon-btn" title="Display settings" aria-label="Display settings" aria-expanded="false">⚙</button>
-            <button id="ex-close" class="icon-btn" title="Close" aria-label="Close exercise panel">×</button>
+            <button id="ex-settings-btn" class="icon-btn" data-i18n-title="ex.settings" data-i18n-label="ex.settings" aria-expanded="false">⚙</button>
+            <button id="ex-close" class="icon-btn" data-i18n-title="ex.close" data-i18n-label="ex.closeLabel">×</button>
           </div>
         </header>
         <div id="ex-settings" class="ex-settings" hidden></div>
-        <nav id="ex-tabs" class="ex-tabs" aria-label="Exercise views"></nav>
+        <nav id="ex-tabs" class="ex-tabs" data-i18n-label="ex.views"></nav>
         <div id="ex-active" class="ex-active" hidden></div>
         <div id="ex-browse" class="ex-browse">
           <div id="ex-recent" class="ex-recent" hidden></div>
           <div class="search">
-            <input id="ex-search" type="search" placeholder="Search: dumbbell, chest, squat…" autocomplete="off" />
+            <input id="ex-search" type="search" data-i18n-placeholder="ex.searchPlaceholder" autocomplete="off" />
           </div>
-          <button id="ex-muscle-filter" class="ex-muscle-filter" title="Remove the muscle filter" hidden></button>
+          <button id="ex-muscle-filter" class="ex-muscle-filter" data-i18n-title="ex.muscleFilterHint" hidden></button>
           <div class="ex-regions" id="ex-regions"></div>
           <div class="ex-filter-row">
-            <select id="ex-equipment" aria-label="Equipment"></select>
+            <select id="ex-equipment" data-i18n-label="ex.equipment"></select>
             <span id="ex-count" class="ex-count"></span>
           </div>
           <ul id="ex-list" class="ex-list"></ul>
@@ -112,44 +117,44 @@
       </aside>
 
       <div id="quizbar" hidden>
-        <div class="quiz-prompt"><img id="quiz-img" class="quiz-img" alt="" hidden /><span id="quiz-pre">Find the</span> <strong id="quiz-target"></strong><span id="quiz-post"></span></div>
+        <div class="quiz-prompt"><img id="quiz-img" class="quiz-img" alt="" hidden /><span id="quiz-pre"></span> <strong id="quiz-target"></strong><span id="quiz-post"></span></div>
         <div class="quiz-feedback" id="quiz-feedback"></div>
-        <div class="quiz-stats"><span id="quiz-score">0 / 0</span><span id="quiz-streak"></span></div>
+        <div class="quiz-stats"><span id="quiz-score"></span><span id="quiz-streak"></span></div>
         <div class="quiz-actions">
-          <button id="quiz-hint">Hint</button>
-          <button id="quiz-skip">Skip</button>
-          <button id="quiz-end" class="ghost">End</button>
+          <button id="quiz-hint" data-i18n="quiz.hint"></button>
+          <button id="quiz-skip" data-i18n="quiz.skip"></button>
+          <button id="quiz-end" class="ghost" data-i18n="quiz.end"></button>
         </div>
       </div>
 
       <div id="info" hidden>
-        <button class="close" id="info-close" aria-label="Close">×</button>
+        <button class="close" id="info-close" data-i18n-label="info.close">×</button>
         <div class="chip" id="info-system"></div>
         <h3 id="info-name"></h3>
         <div class="sub" id="info-sub"></div>
         <p id="info-desc"></p>
         <div id="info-muscle" class="info-muscle" hidden>
           <dl>
-            <dt>Action</dt><dd id="info-action"></dd>
+            <dt data-i18n="info.action"></dt><dd id="info-action"></dd>
           </dl>
           <dl id="info-more" hidden>
-            <dt>Origin</dt><dd id="info-origin"></dd>
-            <dt>Insertion</dt><dd id="info-insertion"></dd>
-            <dt>Nerve</dt><dd id="info-nerve"></dd>
+            <dt data-i18n="info.origin"></dt><dd id="info-origin"></dd>
+            <dt data-i18n="info.insertion"></dt><dd id="info-insertion"></dd>
+            <dt data-i18n="info.nerve"></dt><dd id="info-nerve"></dd>
           </dl>
-          <button id="info-more-btn" class="info-more-btn" aria-expanded="false">Origin, insertion &amp; nerve ▾</button>
+          <button id="info-more-btn" class="info-more-btn" aria-expanded="false" data-i18n="info.more"></button>
         </div>
         <div id="info-exercises" class="info-exercises" hidden></div>
         <div class="info-actions">
-          <button id="info-focus">Focus</button>
-          <button id="info-isolate">Isolate</button>
+          <button id="info-focus" data-i18n="info.focus"></button>
+          <button id="info-isolate" data-i18n="info.isolate"></button>
         </div>
       </div>
 
       <div id="toast" role="status" hidden></div>
       <div id="tooltip" hidden></div>
-      <div id="help">Drag to rotate · Scroll to zoom · Right-drag to pan · Click a part to identify it</div>
-      <div id="loading">Loading anatomy model…</div>
+      <div id="help" data-i18n="app.help"></div>
+      <div id="loading" data-i18n="loading.start"></div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

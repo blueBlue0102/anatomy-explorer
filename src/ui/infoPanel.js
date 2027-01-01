@@ -1,9 +1,10 @@
-import { describe, displayName } from '../data/structures.js';
+import { describeText, displayName } from '../data/structures.js';
 import { LAYERS } from '../body/loadBody.js';
 import { groupsForPart } from '../data/exerciseMuscles.js';
 import { muscleInfo } from '../data/muscleInfo.js';
+import { label, t } from '../i18n/index.js';
 
-const LAYER_NAMES = Object.fromEntries(LAYERS.map((l) => [l.id, l.name]));
+const LAYER_NAMES = Object.fromEntries(LAYERS.map((l) => [l.id, label('layer', l.id)]));
 
 export function initInfoPanel(app) {
   const el = document.getElementById('info');
@@ -21,7 +22,7 @@ export function initInfoPanel(app) {
 
   const renderMore = () => {
     moreEl.hidden = !showMore;
-    moreBtn.textContent = showMore ? 'Less ▴' : 'Origin, insertion & nerve ▾';
+    moreBtn.textContent = showMore ? t('info.less') : t('info.more');
     moreBtn.setAttribute('aria-expanded', String(showMore));
   };
   moreBtn.addEventListener('click', () => {
@@ -40,10 +41,10 @@ export function initInfoPanel(app) {
       el.hidden = true;
       return;
     }
-    const s = describe(part.id);
+    const s = describeText(part.id);
     name.textContent = displayName(part.id, part.side);
     sys.textContent = s?.system ?? LAYER_NAMES[part.layer];
-    sub.textContent = `${LAYER_NAMES[part.layer]} layer`;
+    sub.textContent = t('info.layer', { layer: LAYER_NAMES[part.layer] });
     desc.textContent = s?.description ?? '';
     desc.hidden = !s;
     const m = part.layer === 'muscles' ? muscleInfo(part.id) : null;
@@ -70,20 +71,22 @@ export function initInfoPanel(app) {
     const links = groups.map((g) => {
       const b = document.createElement('button');
       b.className = 'info-link';
-      b.textContent = `Exercises for ${g} →`;
+      b.textContent = t('info.exercises', { muscle: label('muscle', g) });
       b.addEventListener('click', () => app.exercises.showForMuscle(g));
       exLinks.append(b);
       return [g, b];
     });
     app.exercises.ready().then(() => {
       if (app.selectedKey !== part.key) return;
-      for (const [g, b] of links) b.textContent = `Exercises for ${g} (${app.exercises.countForMuscle(g)}) →`;
+      for (const [g, b] of links) {
+        b.textContent = t('info.exercisesCount', { muscle: label('muscle', g), n: app.exercises.countForMuscle(g) });
+      }
     }).catch(() => {});
   };
 
   const renderIso = () => {
     const on = app.isolateKey && app.isolateKey === app.selectedKey;
-    isoBtn.textContent = on ? 'Show all' : 'Isolate';
+    isoBtn.textContent = on ? t('info.showAll') : t('info.isolate');
     isoBtn.classList.toggle('active', !!on);
   };
   app.on('isolate', renderIso);

@@ -96,6 +96,20 @@ button.active { background: var(--accent-2); border-color: var(--accent); }
 }
 .brand h1 { font-size: 17px; margin: 0; letter-spacing: 0.2px; }
 .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.language { position: relative; flex: none; margin-left: auto; }
+#language-btn { display: grid; place-items: center; }
+.language-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 10; min-width: 128px; padding: 4px;
+  display: grid; gap: 2px;
+  background: var(--panel-solid); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.language-menu button {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 13px; text-align: left; white-space: nowrap; background: transparent; border-color: transparent;
+}
+.language-menu button:hover { background: rgba(255, 255, 255, 0.1); }
+.language-menu button[aria-current]::after { content: '✓'; color: var(--accent); }
 
 #sidebar section { padding: 12px 0; border-top: 1px solid var(--border); }
 #sidebar section:first-of-type { border-top: none; }

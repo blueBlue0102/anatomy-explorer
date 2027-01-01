@@ -2,20 +2,14 @@ import * as THREE from 'three';
 import { PRESETS } from './layers.js';
 import { MUSCLE_GROUPS, REGIONS, partsForMuscle, coverForMuscle } from '../data/exerciseMuscles.js';
 import { loadExercises, getExercise, loadPhoto } from '../data/exercises.js';
+import { compareNames, formatList, label, t } from '../i18n/index.js';
 
 const PAGE = 60;
 const RECENT_MAX = 12;
 const MAX_SETS = 20;
 
 /** Sections of the detail view the user can hide (saved per browser). */
-const SETTINGS = [
-  ['photos', 'Photos'],
-  ['animate', 'Animate photos'],
-  ['tags', 'Level & type tags'],
-  ['muscles', 'Muscle list'],
-  ['instructions', 'Instructions'],
-  ['thumbs', 'List thumbnails'],
-];
+const SETTINGS = ['photos', 'animate', 'tags', 'muscles', 'instructions', 'thumbs'];
 const STORE = {
   settings: 'anatomy.exerciseSettings',
   favourites: 'anatomy.favourites',
@@ -60,6 +54,7 @@ function groupLoads(items) {
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const muscleName = (g) => label('muscle', g);
 const fmt = (n) => (n % 1 ? n.toFixed(1) : String(n));
 
 function el(tag, cls, text) {
@@ -103,7 +98,7 @@ export function initExercises(app) {
   const state = {
     data: null,
     tab: 'library',
-    region: 'All',
+    region: 'all',
     muscle: null, // muscle group the library is filtered to
     results: [],
     shown: 0,
@@ -111,7 +106,7 @@ export function initExercises(app) {
     current: null, // exercise open in the detail view
     active: null, // what tints the body: { type: 'exercise', e } | { type: 'workout' }
   };
-  const settings = { ...Object.fromEntries(SETTINGS.map(([k]) => [k, true])), ...load(STORE.settings, {}) };
+  const settings = { ...Object.fromEntries(SETTINGS.map((k) => [k, true])), ...load(STORE.settings, {}) };
   const favourites = new Set(load(STORE.favourites, []));
   let recent = load(STORE.recent, []);
   const workouts = loadWorkouts();
@@ -123,15 +118,17 @@ export function initExercises(app) {
       .then((data) => {
         state.data = data;
         const equipment = [...new Set(data.map((e) => e.equipment).filter(Boolean))].sort();
-        equipmentEl.innerHTML = '<option value="">All equipment</option>' +
-          equipment.map((q) => `<option value="${q}">${cap(q)}</option>`).join('');
+        equipmentEl.replaceChildren(
+          new Option(t('ex.allEquipment'), ''),
+          ...equipment.map((q) => new Option(cap(label('equipment', q)), q)),
+        );
         renderTabs();
         refreshView();
         return data;
       })
       .catch((err) => {
         console.error(err);
-        countEl.textContent = 'Could not load exercises.';
+        countEl.textContent = t('ex.loadFailed');
         ready = null;
         throw err;
       });
@@ -149,10 +146,10 @@ export function initExercises(app) {
   if (window.innerWidth >= 1100) setOpen(true);
 
   // ---------- Tabs ----------
-  const TABS = [['library', 'Library'], ['favourites', 'Favourites'], ['workout', 'Workout']];
+  const TABS = ['library', 'favourites', 'workout'];
   const tabBtns = {};
-  for (const [id, label] of TABS) {
-    const b = el('button', '', label);
+  for (const id of TABS) {
+    const b = el('button');
     b.addEventListener('click', () => setTab(id));
     tabBtns[id] = b;
     tabsEl.append(b);
@@ -160,10 +157,10 @@ export function initExercises(app) {
 
   function renderTabs() {
     const counts = { favourites: favourites.size, workout: currentWorkout().items.length };
-    for (const [id, label] of TABS) {
+    for (const id of TABS) {
       const b = tabBtns[id];
       b.classList.toggle('active', id === state.tab);
-      b.textContent = label;
+      b.textContent = t(`ex.tab.${id}`);
       if (counts[id]) b.append(el('span', 'ex-badge', String(counts[id])));
     }
   }
@@ -193,10 +190,11 @@ export function initExercises(app) {
   // ---------- Filters ----------
   const setRegion = (r) => {
     state.region = r;
-    for (const x of regionsEl.children) x.classList.toggle('active', x.textContent === r);
+    for (const x of regionsEl.children) x.classList.toggle('active', x.dataset.region === r);
   };
-  for (const r of ['All', ...REGIONS]) {
-    const b = el('button', r === 'All' ? 'active' : '', r);
+  for (const r of ['all', ...REGIONS]) {
+    const b = el('button', r === 'all' ? 'active' : '', r === 'all' ? t('ex.allRegions') : label('region', r));
+    b.dataset.region = r;
     b.addEventListener('click', () => {
       setRegion(r);
       render();
@@ -219,7 +217,7 @@ export function initExercises(app) {
   };
 
   // ---------- List (library and favourites) ----------
-  const ROLE_LABEL = { primary: 'Main target', secondary: 'Also works it' };
+  const ROLE_LABEL = { primary: t('ex.role.primary'), secondary: t('ex.role.secondary') };
 
   function render() {
     if (!state.data || state.tab === 'workout') return;
@@ -231,17 +229,17 @@ export function initExercises(app) {
     const results = [];
     for (const e of state.data) {
       if (favs && !favourites.has(e.id)) continue;
-      if (state.region !== 'All' && e.region !== state.region) continue;
+      if (state.region !== 'all' && e.region !== state.region) continue;
       if (equipment && e.equipment !== equipment) continue;
-      if (!tokens.every((t) => e.hay.includes(t))) continue;
+      if (!tokens.every((w) => e.hay.includes(w))) continue;
       let role = null;
       if (g) {
         role = e.primaryMuscles.includes(g) ? 'primary' : e.secondaryMuscles.includes(g) ? 'secondary' : null;
         if (!role) continue;
       }
       // Rank: words in the name beat tags/primary muscles, which beat secondary-muscle-only matches.
-      let score = e.lname.startsWith(q) ? -1 : 0;
-      for (const t of tokens) score += e.lname.includes(t) ? 0 : e.main.includes(t) ? 1 : 3;
+      let score = e.lnames.some((n) => n.startsWith(q)) ? -1 : 0;
+      for (const w of tokens) score += e.lnames.some((n) => n.includes(w)) ? 0 : e.main.includes(w) ? 1 : 3;
       results.push({ e, score, role });
     }
     // A muscle filter lists main targets first; without a query, the library is grouped by body part.
@@ -251,31 +249,31 @@ export function initExercises(app) {
       (g ? (a.role === 'secondary') - (b.role === 'secondary') : 0) ||
       a.score - b.score ||
       (state.grouping === 'region' ? regionIdx(a.e.region) - regionIdx(b.e.region) : 0) ||
-      a.e.name.localeCompare(b.e.name));
+      compareNames(a.e.label, b.e.label));
     state.results = results;
     state.shown = 0;
     list.innerHTML = '';
     list.scrollTop = 0;
     const n = results.length;
-    countEl.textContent = `${n} ${favs ? 'starred' : 'exercise'}${n === 1 || favs ? '' : 's'}`;
+    countEl.textContent = t(favs ? 'ex.countStarred' : 'ex.count', { n });
     if (!n) {
       list.append(el('li', 'ex-empty', favs && !favourites.size
-        ? 'Star exercises with ☆ to keep them here.'
-        : 'No exercises match. Try fewer words or another filter.'));
+        ? t('ex.noFavourites')
+        : t('ex.noMatches')));
     }
     muscleChip.hidden = !g;
-    if (g) muscleChip.textContent = `Muscle: ${cap(g)} ×`;
+    if (g) muscleChip.textContent = t('ex.muscleFilter', { muscle: cap(muscleName(g)) });
     renderRecent(!favs && !q && !g);
     more();
   }
 
   function more() {
     const end = Math.min(state.results.length, state.shown + PAGE);
-    const label = (r) => (state.grouping === 'region' ? r.e.region : state.grouping === 'role' ? ROLE_LABEL[r.role] : null);
-    let prev = state.shown ? label(state.results[state.shown - 1]) : null;
+    const heading = (r) => (state.grouping === 'region' ? label('region', r.e.region) : state.grouping === 'role' ? ROLE_LABEL[r.role] : null);
+    let prev = state.shown ? heading(state.results[state.shown - 1]) : null;
     for (let i = state.shown; i < end; i++) {
       const r = state.results[i];
-      const l = label(r);
+      const l = heading(r);
       if (l && l !== prev) list.append(el('li', 'ex-group', l));
       prev = l;
       list.append(itemFor(r));
@@ -286,14 +284,14 @@ export function initExercises(app) {
     if (list.scrollTop + list.clientHeight > list.scrollHeight - 300 && state.shown < state.results.length) more();
   });
 
-  const tag = (text, word = text) => {
-    const t = el('button', 'ex-tag', text);
-    t.title = `Search “${word}”`;
-    t.addEventListener('click', (ev) => {
+  const tag = (word, text = word) => {
+    const b = el('button', 'ex-tag', text);
+    b.title = t('ex.searchTag', { word });
+    b.addEventListener('click', (ev) => {
       ev.stopPropagation();
       addToSearch(word);
     });
-    return t;
+    return b;
   };
 
   function itemFor({ e, role }) {
@@ -301,11 +299,11 @@ export function initExercises(app) {
     li.dataset.id = e.id;
     if (state.active?.e?.id === e.id) li.classList.add('current');
     const body = el('div', 'ex-item-body');
-    body.append(el('div', 'ex-name', e.name));
+    body.append(el('div', 'ex-name', e.label));
     const tags = el('div', 'ex-tags');
-    if (role === 'secondary') tags.append(el('span', 'ex-tag ex-role', 'secondary'));
-    if (e.equipment) tags.append(tag(e.equipment));
-    tags.append(tag(e.primaryMuscles[0]), tag(e.level));
+    if (role === 'secondary') tags.append(el('span', 'ex-tag ex-role', t('ex.roleTag')));
+    if (e.equipment) tags.append(tag(label('equipment', e.equipment)));
+    tags.append(tag(muscleName(e.primaryMuscles[0])), tag(label('level', e.level)));
     body.append(tags);
     const actions = el('div', 'ex-item-actions');
     actions.append(favButton(e), addButton(e));
@@ -320,12 +318,12 @@ export function initExercises(app) {
     recentEl.hidden = !show || !items.length;
     if (recentEl.hidden) return;
     recentEl.innerHTML = '';
-    recentEl.append(el('div', 'ex-recent-title', 'Recent'));
+    recentEl.append(el('div', 'ex-recent-title', t('ex.recent')));
     const row = el('div', 'ex-recent-row');
     for (const e of items) {
       const b = el('button', 'ex-recent-item');
-      b.title = e.name;
-      b.append(thumb(e, 'ex-recent-img'), el('span', '', e.name));
+      b.title = e.label;
+      b.append(thumb(e, 'ex-recent-img'), el('span', '', e.label));
       b.addEventListener('click', () => select(e));
       row.append(b);
     }
@@ -341,14 +339,14 @@ export function initExercises(app) {
   function paintFav(b, on) {
     b.classList.toggle('on', on);
     b.textContent = on ? '★' : '☆';
-    b.title = on ? 'Remove from favourites' : 'Add to favourites';
+    b.title = on ? t('ex.removeFavourite') : t('ex.addFavourite');
     b.setAttribute('aria-pressed', String(on));
   }
 
   function paintAdd(b, on) {
     b.classList.toggle('on', on);
-    b.textContent = b.dataset.big ? (on ? '✓ In workout' : '+ Add to workout') : (on ? '✓' : '+');
-    b.title = on ? 'In the current workout (click to remove)' : 'Add to the current workout';
+    b.textContent = b.dataset.big ? (on ? t('ex.inWorkout') : t('ex.addToWorkout')) : (on ? '✓' : '+');
+    b.title = on ? t('ex.inWorkoutHint') : t('ex.addToWorkoutHint');
   }
 
   function favButton(e) {
@@ -388,7 +386,7 @@ export function initExercises(app) {
   function loadWorkouts() {
     const w = load(STORE.workouts, null);
     if (w?.list?.length && w.list.every((x) => x.id && Array.isArray(x.items))) return w;
-    return { current: 'w1', list: [{ id: 'w1', name: 'My workout', items: [] }] };
+    return { current: 'w1', list: [{ id: 'w1', name: t('wo.defaultName'), items: [] }] };
   }
   const newWorkoutId = () => `w${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;
 
@@ -422,9 +420,9 @@ export function initExercises(app) {
     // Saved workouts: pick, create, duplicate, delete.
     const bar = el('div', 'wo-bar');
     const picker = el('select', 'wo-select');
-    picker.setAttribute('aria-label', 'Saved workouts');
+    picker.setAttribute('aria-label', t('wo.saved'));
     for (const x of workouts.list) {
-      const o = el('option', '', x.name || 'Untitled workout');
+      const o = el('option', '', x.name || t('wo.untitled'));
       o.value = x.id;
       o.selected = x.id === w.id;
       picker.append(o);
@@ -442,21 +440,21 @@ export function initExercises(app) {
     };
     bar.append(
       picker,
-      iconBtn('＋', 'New workout', () => {
+      iconBtn('＋', t('wo.new'), () => {
         const id = newWorkoutId();
-        workouts.list.push({ id, name: `Workout ${workouts.list.length + 1}`, items: [] });
+        workouts.list.push({ id, name: t('wo.numberedName', { n: workouts.list.length + 1 }), items: [] });
         workouts.current = id;
         workoutChanged();
       }),
-      iconBtn('⧉', 'Duplicate workout', () => {
+      iconBtn('⧉', t('wo.duplicate'), () => {
         const id = newWorkoutId();
-        workouts.list.push({ id, name: `${w.name} (copy)`, items: w.items.map((it) => ({ ...it })) });
+        workouts.list.push({ id, name: t('wo.copyName', { name: w.name }), items: w.items.map((it) => ({ ...it })) });
         workouts.current = id;
         workoutChanged();
       }),
-      iconBtn('🗑', 'Delete workout', () => {
+      iconBtn('🗑', t('wo.delete'), () => {
         workouts.list = workouts.list.filter((x) => x !== w);
-        if (!workouts.list.length) workouts.list.push({ id: newWorkoutId(), name: 'My workout', items: [] });
+        if (!workouts.list.length) workouts.list.push({ id: newWorkoutId(), name: t('wo.defaultName'), items: [] });
         workouts.current = workouts.list[0].id;
         workoutChanged();
       }),
@@ -465,12 +463,12 @@ export function initExercises(app) {
 
     const name = el('input', 'wo-name');
     name.value = w.name;
-    name.placeholder = 'Workout name';
+    name.placeholder = t('wo.name');
     name.maxLength = 60;
-    name.setAttribute('aria-label', 'Workout name');
+    name.setAttribute('aria-label', t('wo.name'));
     name.addEventListener('input', () => {
       w.name = name.value;
-      picker.selectedOptions[0].textContent = w.name || 'Untitled workout';
+      picker.selectedOptions[0].textContent = w.name || t('wo.untitled');
       save(STORE.workouts, workouts);
       renderActive();
     });
@@ -478,11 +476,14 @@ export function initExercises(app) {
 
     const items = w.items.filter((it) => getExercise(it.id));
     if (!items.length) {
-      workoutEl.append(el('p', 'ex-empty', 'Empty workout. Add exercises with the + button in the library.'));
+      workoutEl.append(el('p', 'ex-empty', t('wo.empty')));
       return;
     }
     const totalSets = items.reduce((s, it) => s + it.sets, 0);
-    workoutEl.append(el('div', 'ex-count wo-total', `${items.length} exercise${items.length === 1 ? '' : 's'} · ${totalSets} sets`));
+    workoutEl.append(el('div', 'ex-count wo-total', t('wo.total', {
+      exercises: t('ex.count', { n: items.length }),
+      sets: t('wo.sets', { n: totalSets }),
+    })));
 
     // Exercises: reorder by dragging, change sets, remove.
     const ul = el('ul', 'wo-list');
@@ -514,8 +515,8 @@ export function initExercises(app) {
       });
 
       const open = el('button', 'wo-open');
-      open.title = 'Show details';
-      open.append(thumb(e, 'wo-thumb'), el('span', 'wo-name-text', e.name));
+      open.title = t('ex.showDetails');
+      open.append(thumb(e, 'wo-thumb'), el('span', 'wo-name-text', e.label));
       open.addEventListener('click', () => select(e));
 
       const sets = el('div', 'wo-sets');
@@ -529,10 +530,10 @@ export function initExercises(app) {
         });
         return b;
       };
-      sets.append(step(-1, '−', 'Fewer sets'), el('span', '', `${it.sets} sets`), step(1, '+', 'More sets'));
+      sets.append(step(-1, '−', t('wo.fewerSets')), el('span', '', t('wo.sets', { n: it.sets })), step(1, '+', t('wo.moreSets')));
 
       const remove = el('button', 'wo-remove', '×');
-      remove.title = 'Remove from workout';
+      remove.title = t('wo.remove');
       remove.addEventListener('click', () => {
         w.items.splice(i, 1);
         workoutChanged();
@@ -543,7 +544,7 @@ export function initExercises(app) {
     workoutEl.append(ul);
 
     const heatOn = state.active?.type === 'workout';
-    const heatBtn = el('button', heatOn ? 'wo-heat active' : 'wo-heat primary', heatOn ? 'Hide heatmap' : '🔥 Show heatmap on the body');
+    const heatBtn = el('button', heatOn ? 'wo-heat active' : 'wo-heat primary', heatOn ? t('wo.hideHeatmap') : t('wo.showHeatmap'));
     heatBtn.addEventListener('click', () => (heatOn ? clearHighlight() : showHeatmap()));
     workoutEl.append(heatBtn);
 
@@ -551,35 +552,38 @@ export function initExercises(app) {
     const loads = groupLoads(w.items);
     const max = Math.max(...loads.values());
     const sum = el('div', 'wo-summary');
-    sum.append(el('h4', '', 'Muscles worked'));
+    sum.append(el('h4', '', t('wo.musclesWorked')));
     const legend = el('div', 'wo-legend');
-    legend.append(el('span', '', 'light'), el('i', 'wo-ramp'), el('span', '', 'heavy'), el('i', 'dot missed'), el('span', '', 'not trained'));
+    legend.append(
+      el('span', '', t('wo.legendLight')), el('i', 'wo-ramp'), el('span', '', t('wo.legendHeavy')),
+      el('i', 'dot missed'), el('span', '', t('wo.legendMissed')),
+    );
     sum.append(legend);
     for (const [g, v] of [...loads].sort((a, b) => b[1] - a[1])) {
       const row = el('button', 'wo-group');
-      row.title = 'Show on the body';
+      row.title = t('ex.showOnBody');
       const barEl = el('i', 'wo-bar-fill');
       barEl.style.width = `${(v / max) * 100}%`;
       barEl.style.background = `#${heatTint(v / max).color.getHexString()}`;
       const track = el('span', 'wo-bar-track');
       track.append(barEl);
-      row.append(el('span', 'wo-group-name', cap(g)), track, el('span', 'wo-group-sets', `${fmt(v)} sets`));
+      row.append(el('span', 'wo-group-name', cap(muscleName(g))), track, el('span', 'wo-group-sets', t('wo.sets', { n: fmt(v) })));
       row.addEventListener('click', () => focusGroups([g]));
       sum.append(row);
     }
     const missed = Object.keys(MUSCLE_GROUPS).filter((g) => !loads.has(g));
     if (missed.length) {
-      sum.append(el('h4', '', 'Not trained'));
+      sum.append(el('h4', '', t('wo.notTrained')));
       const chips = el('div', 'ex-chips');
       for (const g of missed) {
-        const c = el('button', 'ex-muscle missed', cap(g));
-        c.title = `Find exercises for the ${g}`;
+        const c = el('button', 'ex-muscle missed', cap(muscleName(g)));
+        c.title = t('wo.findExercises', { muscle: muscleName(g) });
         c.addEventListener('click', () => showForMuscle(g));
         chips.append(c);
       }
       sum.append(chips);
     }
-    sum.append(el('p', 'ex-note', 'Secondary muscles count as half a set.'));
+    sum.append(el('p', 'ex-note', t('wo.halfSets')));
     workoutEl.append(sum);
   }
 
@@ -599,16 +603,16 @@ export function initExercises(app) {
     clearInterval(photoTimer);
     detail.innerHTML = '';
     const head = el('div', 'ex-detail-head');
-    const back = el('button', 'ex-back', state.tab === 'workout' ? '← Workout' : '← All exercises');
+    const back = el('button', 'ex-back', state.tab === 'workout' ? t('ex.backToWorkout') : t('ex.backToList'));
     back.addEventListener('click', closeDetail);
     head.append(back, el('span', 'ex-spacer'), favButton(e), addButton(e, true));
-    detail.append(head, el('h3', 'ex-title', e.name));
+    detail.append(head, el('h3', 'ex-title', e.label));
 
     // Photos: start and end position, cross-fading like a two-frame animation.
     const photos = el('div', 'ex-photos ex-sec-photos');
     for (const [i, src] of e.images.slice(0, 2).entries()) {
       const img = el('img', i === 0 ? 'show' : '');
-      img.alt = `${e.name}: ${i === 0 ? 'start' : 'end'} position`;
+      img.alt = t(i === 0 ? 'ex.photoStart' : 'ex.photoEnd', { name: e.label });
       loadPhoto(img, src, () => img.classList.add('broken'));
       photos.append(img);
     }
@@ -620,7 +624,11 @@ export function initExercises(app) {
     }
 
     const tags = el('div', 'ex-tags ex-sec-tags');
-    for (const t of [e.level, e.force, e.mechanic, e.equipment, e.category]) if (t) tags.append(tag(cap(t), t));
+    for (const kind of ['level', 'force', 'mechanic', 'equipment', 'category']) {
+      if (!e[kind]) continue;
+      const word = label(kind, e[kind]);
+      tags.append(tag(word, cap(word)));
+    }
     detail.append(tags);
 
     const muscles = el('div', 'ex-muscles ex-sec-muscles');
@@ -629,30 +637,34 @@ export function initExercises(app) {
       muscles.append(el('h4', '', title));
       const row = el('div', 'ex-chips');
       for (const g of groups) {
-        const c = el('button', `ex-muscle ${role}`, cap(g));
-        c.title = 'Show on the body';
+        const c = el('button', `ex-muscle ${role}`, cap(muscleName(g)));
+        c.title = t('ex.showOnBody');
         c.addEventListener('click', () => focusGroups([g]));
         row.append(c);
       }
       muscles.append(row);
     };
-    group('Primary muscles', e.primaryMuscles, 'primary');
-    group('Secondary muscles', e.secondaryMuscles, 'secondary');
+    group(t('ex.primaryMuscles'), e.primaryMuscles, 'primary');
+    group(t('ex.secondaryMuscles'), e.secondaryMuscles, 'secondary');
     const legend = el('div', 'ex-legend');
-    legend.innerHTML = '<span><i class="dot primary"></i>Primary</span><span><i class="dot secondary"></i>Secondary</span>';
+    for (const role of ['primary', 'secondary']) {
+      const item = el('span');
+      item.append(el('i', `dot ${role}`), t(`ex.${role}`));
+      legend.append(item);
+    }
     muscles.append(legend);
     const covered = e.primaryMuscles.filter((g) => MUSCLE_GROUPS[g]?.cover);
     if (covered.length) {
       muscles.append(el('p', 'ex-note',
-        `The ${covered.join(' and ')} lie${covered.length > 1 ? '' : 's'} under other muscles, which are hidden so ${covered.length > 1 ? 'they' : 'it'} can be seen.`));
+        t('ex.covered', { muscles: formatList(covered.map(muscleName)), n: covered.length })));
     }
     detail.append(muscles);
 
-    if (e.instructions?.length) {
+    if (e.steps?.length) {
       const sec = el('div', 'ex-sec-instructions');
-      sec.append(el('h4', '', 'How to do it'));
+      sec.append(el('h4', '', t('ex.instructions')));
       const ol = el('ol', 'ex-steps');
-      for (const step of e.instructions) ol.append(el('li', '', step));
+      for (const step of e.steps) ol.append(el('li', '', step));
       sec.append(ol);
       detail.append(sec);
     }
@@ -674,7 +686,7 @@ export function initExercises(app) {
     // Deep targets (e.g. the erector spinae under the lats) would be invisible: hide what covers them.
     const hidden = e.primaryMuscles.flatMap((g) => coverForMuscle(g, app.body)).filter((k) => map.get(k) !== 'primary');
     app.isolate(null);
-    app.setAllLayers(PRESETS.Muscles);
+    app.setAllLayers(PRESETS.muscles);
     app.setMuscleTint(map, hidden);
     app.view.setView(MUSCLE_GROUPS[e.primaryMuscles[0]]?.back ? 'back' : 'front');
     state.active = { type: 'exercise', e };
@@ -701,7 +713,7 @@ export function initExercises(app) {
       .flatMap(([g]) => coverForMuscle(g, app.body))
       .filter((k) => !keyLoad.get(k));
     app.isolate(null);
-    if (state.active?.type !== 'workout') app.setAllLayers(PRESETS.Muscles);
+    if (state.active?.type !== 'workout') app.setAllLayers(PRESETS.muscles);
     app.setMuscleTint(tint, hidden);
     state.active = { type: 'workout' };
     renderActive();
@@ -721,21 +733,21 @@ export function initExercises(app) {
     activeEl.hidden = !state.active;
     if (!state.active) return;
     activeEl.innerHTML = '';
-    const label = el('button', 'ex-active-name');
+    const name = el('button', 'ex-active-name');
     if (state.active.type === 'workout') {
-      label.classList.add('heat');
-      label.append(el('i', 'wo-ramp small'), document.createTextNode(` ${currentWorkout().name || 'Workout'}`));
-      label.title = 'Show the workout';
-      label.addEventListener('click', () => setTab('workout'));
+      name.classList.add('heat');
+      name.append(el('i', 'wo-ramp small'), document.createTextNode(` ${currentWorkout().name || t('wo.fallbackName')}`));
+      name.title = t('wo.show');
+      name.addEventListener('click', () => setTab('workout'));
     } else {
-      label.append(el('span', 'dot primary'), document.createTextNode(` ${state.active.e.name}`));
-      label.title = 'Show details';
-      label.addEventListener('click', () => select(state.active.e));
+      name.append(el('span', 'dot primary'), document.createTextNode(` ${state.active.e.label}`));
+      name.title = t('ex.showDetails');
+      name.addEventListener('click', () => select(state.active.e));
     }
-    const clear = el('button', 'ex-clear', 'Clear');
-    clear.title = 'Remove the muscle highlight';
+    const clear = el('button', 'ex-clear', t('ex.clear'));
+    clear.title = t('ex.clearHint');
     clear.addEventListener('click', clearHighlight);
-    activeEl.append(label, clear);
+    activeEl.append(name, clear);
   }
 
   // The quiz would be trivial with the answer glowing.
@@ -743,11 +755,11 @@ export function initExercises(app) {
 
   // ---------- Settings ----------
   const applySettings = () => {
-    for (const [k] of SETTINGS) panel.classList.toggle(`hide-${k}`, !settings[k]);
+    for (const k of SETTINGS) panel.classList.toggle(`hide-${k}`, !settings[k]);
     if (state.current) renderDetail(state.current);
   };
-  settingsEl.append(el('div', 'ex-settings-title', 'Show in exercise details'));
-  for (const [k, label] of SETTINGS) {
+  settingsEl.append(el('div', 'ex-settings-title', t('ex.settingsTitle')));
+  for (const k of SETTINGS) {
     const row = el('label', 'ex-setting');
     const cb = el('input');
     cb.type = 'checkbox';
@@ -757,7 +769,7 @@ export function initExercises(app) {
       save(STORE.settings, settings);
       applySettings();
     });
-    row.append(cb, document.createTextNode(` ${label}`));
+    row.append(cb, document.createTextNode(` ${t(`ex.setting.${k}`)}`));
     settingsEl.append(row);
   }
   settingsBtn.addEventListener('click', () => {
@@ -775,7 +787,7 @@ export function initExercises(app) {
     state.muscle = group;
     search.value = '';
     equipmentEl.value = '';
-    setRegion('All');
+    setRegion('all');
     setTab('library');
   }
 
@@ -812,7 +824,7 @@ export function initExercises(app) {
         const same = (w) => w.items.length === items.length && w.items.every((it, i) => it.id === items[i].id && it.sets === items[i].sets);
         let w = workouts.list.find(same);
         if (!w) {
-          w = { id: newWorkoutId(), name: String(wo.name ?? 'Shared workout').slice(0, 60), items };
+          w = { id: newWorkoutId(), name: String(wo.name ?? t('wo.sharedName')).slice(0, 60), items };
           workouts.list.push(w);
         }
         workouts.current = w.id;

@@ -36,6 +36,8 @@ Forked from [ArianArsenal/anatomy-explorer](https://github.com/ArianArsenal/anat
   this exercise mainly work?", with hints, skips, score and streaks.
 - **Shareable links.** The address bar always describes the current view (camera, layers, selection, slice,
   explode, exercise or workout), so copying the link reopens exactly what you see.
+- **Language menu.** 繁體中文 (Traditional Chinese, the default) or English, under the globe button at the top of
+  the sidebar. The interface, part names, descriptions and exercises are all in Chinese.
 - **Studio rendering.** Physically based tissue materials (wet muscle, glossy cartilage, matte bone), lighting
   from a photographic HDR environment, and soft contact shadows.
 
@@ -169,7 +171,10 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 | `npm run preview` | Serves the production build locally |
 | `npm run models -- <rawDir>` | Re-optimizes the 3D model from a raw Blender export (see below) |
 | `npm run fix-model` | Removes body hair and fixes inside-out parts in the optimized model |
-| `npm run exercises` | Re-downloads the exercise list from free-exercise-db into `public/data/` |
+| `npm run exercises` | Re-downloads the exercise list from free-exercise-db into `public/data/` and `src/i18n/en/` |
+| `npm run part-names` | Rewrites the English part names in `src/i18n/en/` after the model files change |
+| `npm run terms` | Downloads the official glossaries that the Chinese translations cite into `.terms/` (git-ignored) |
+| `npm run check-i18n` | Checks the source comment of every Chinese text |
 
 ## Project structure
 
@@ -186,16 +191,83 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 │   ├── body/
 │   │   ├── loadBody.js      Loads the layer GLBs and packs ~2,500 parts into ~40 BatchedMeshes
 │   │   └── materials.js     Tissue materials (bone, muscle, skin, liver, …) and the slice plane
+│   ├── i18n/
+│   │   ├── index.js         Current language, text lookup and page translation
+│   │   ├── en/              English text (source)
+│   │   └── zh-TW/           Traditional Chinese text: the same files
 │   ├── data/
-│   │   ├── structures.js    Curated descriptions and name aliases
-│   │   ├── muscleInfo.js    Origin, insertion, action and nerve of ~80 main muscles
+│   │   ├── partId.js        Model part name → id and side
+│   │   ├── structures.js    Curated structures, their body systems and name aliases
+│   │   ├── muscleInfo.js    Which model parts are the ~80 main muscles
 │   │   ├── exercises.js     Loads the exercise library (shared by the panel, quiz and links)
 │   │   └── exerciseMuscles.js  Exercise muscle groups ↔ body regions and model parts
 │   └── ui/                  Layers, picking, search, info panel, quiz, exercise panel,
-│                            view tools (slice / explode) and share links
+│                            view tools (slice / explode), share links and language menu
 ├── tools/                   Model conversion pipeline (Blender + gltf-transform)
 └── docs/screenshots/        Images used in this README
 ```
+
+## Translations
+
+Each language has a folder in `src/i18n/`. English (`en/`) is the source, and the files in `zh-TW/` have the same
+names and keys (`steps` is `.js` there, because JSON cannot hold comments). A translation only changes what is displayed.
+Ids, filters, saved data and links are the same in every language, and search matches both languages.
+Anything without a translation is shown in English, so tables can be filled in bit by bit.
+
+| Text | English | Chinese | Key |
+| --- | --- | --- | --- |
+| Interface | `en/ui.js` | `zh-TW/ui.js` | Text key, such as `quiz.start` |
+| Layers, presets, systems, muscle groups, equipment, … | `en/labels.js` | `zh-TW/labels.js` | Kind, then the value the code uses |
+| Curated names and descriptions | `en/structures.js` | `zh-TW/structures.js` | Id in `src/data/structures.js` |
+| Origin, insertion, action, nerve | `en/muscles.js` | `zh-TW/muscles.js` | Key in `src/data/muscleInfo.js` |
+| Names of the 3D parts | `en/parts.js` (generated) | `zh-TW/parts.js` | Part id, such as `femur` |
+| Exercise names | `en/exercises.js` (generated) | `zh-TW/exercises.js` | Exercise id |
+| Exercise instructions | `en/steps.json` (generated) | `zh-TW/steps.js` | Exercise id → list of steps, one per English step |
+
+- In code, use `t('key', { name })` for interface text and `label(kind, value)` for fixed values. Write whole
+  sentences with `{placeholders}` rather than joining pieces, so a language can change the word order.
+- In `index.html`, leave the element empty and put the key in `data-i18n` (or `data-i18n-title`, `-label`,
+  `-placeholder`, `-rich`). The text goes in `en/ui.js` and is filled in at startup.
+- To add a language, add it to `LANGUAGES`, `LOADERS` and `STEP_LOADERS` in `src/i18n/index.js` and copy the
+  `zh-TW` folder.
+
+### Sources of the Chinese text
+
+Every Chinese text has a comment that says where it comes from, on the same line or on the line above it. Run
+`npm run terms` once, then `npm run check-i18n` after each change.
+
+```js
+tibia: '脛骨', // [A] 醫學名詞 20771670 "tibia"
+trapezium_bone: '大多角骨', // [A] 醫學名詞 20771998 "trapezium bone"（原文：斜方骨；大多角骨）
+platysma: '頸闊肌', // [AI] 官方作「闊肌(頸)」（人體解剖學 3172606 "Platysma"）；常見說法是「頸闊肌」，一看就知道在脖子
+```
+
+A citation is the glossary, the id of the entry and its English name. `（原文：…）` gives the official Chinese when
+it differs from the text.
+
+| Grade | Meaning | Comment |
+| --- | --- | --- |
+| `[A]` | The official term | One citation |
+| `[B]` | Built from official terms, plus ordinals or vertebra levels | Citations joined by ` + ` |
+| `[T]` | Our own translation of a sentence, with the terms used in `parts.js` | Nothing, or `說明：<why>` |
+| `[AI]` | Wording chosen by AI: there is no official term, or it is wrong or uncommon | The reason, with the official term if there is one |
+| `[UI]` | Interface wording, only in `ui.js` and `labels.js` | Nothing |
+
+The app helps people who train to recognise their muscles; it is not a textbook. Use the official term when it is
+also the common one. Otherwise use the common name, mark it `[AI]` and explain the choice. Add an everyday name in
+brackets where it helps: 第二指遠側指骨（食指）.
+
+The glossaries are published by the National Academy for Educational Research (國家教育研究院). In order of preference:
+醫學名詞, 人體解剖學, 兩岸醫學名詞 (the Taiwanese terms), 體育名詞 and 體育運動詞庫. They contain some mistakes
+(醫學名詞 20754535 calls the external oblique 腹內斜肌, the internal one), so compare entries before
+citing one, and use `[AI]` with an explanation where the official entry is wrong.
+
+Descriptions and exercise instructions follow the English text, even where it looks wrong or contradicts itself.
+
+### Language choice
+
+The choice is saved in the browser. Switching reloads the page and keeps the current view, but a running quiz
+and the search text are lost.
 
 ## How the 3D model is built
 

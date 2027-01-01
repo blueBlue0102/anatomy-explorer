@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { LAYERS } from '../body/loadBody.js';
-import { describe, displayName } from '../data/structures.js';
+import { describe, displayName, inlineName } from '../data/structures.js';
 import { partsForMuscle, groupsForPart } from '../data/exerciseMuscles.js';
 import { loadExercises, loadPhoto } from '../data/exercises.js';
+import { formatList, label, t, tParts } from '../i18n/index.js';
 import { PRESETS } from './layers.js';
 
 const GOOD = 0x34c77b;
@@ -10,7 +11,7 @@ const BAD = 0xff5a5f;
 const HINT = 0xf5c542;
 const MAX_TRIES = 3;
 
-const list = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0]);
+const muscleList = (groups) => formatList(groups.map((g) => label('muscle', g)));
 
 /**
  * Two quizzes sharing one bar: "Find the ___" (click the named structure among the visible layers)
@@ -28,9 +29,11 @@ export function initQuiz(app) {
   const scope = document.getElementById('quiz-scope');
   const startBtn = document.getElementById('quiz-start');
 
-  scope.innerHTML = '<option value="visible">All visible layers</option>' +
-    LAYERS.map((l) => `<option value="${l.id}">${l.name}</option>`).join('') +
-    '<option value="exercise">Exercises: target muscle</option>';
+  scope.append(
+    new Option(t('quiz.scopeVisible'), 'visible'),
+    ...LAYERS.map((l) => new Option(label('layer', l.id), l.id)),
+    new Option(t('quiz.scopeExercise'), 'exercise'),
+  );
 
   // target: a part key ("Find the") or an exercise ("Which muscle").
   const quiz = { active: false, mode: 'structure', target: null, correct: 0, asked: 0, streak: 0, tries: 0, history: [] };
@@ -43,12 +46,14 @@ export function initQuiz(app) {
     feedback.className = `quiz-feedback ${cls}`;
   };
   const renderStats = () => {
-    scoreEl.textContent = `Score ${quiz.correct} / ${quiz.asked}`;
+    scoreEl.textContent = t('quiz.score', { correct: quiz.correct, asked: quiz.asked });
     streakEl.textContent = quiz.streak >= 2 ? `🔥 ${quiz.streak}` : '';
   };
-  const ask = (pre, target, post = '', img = null) => {
+  /** Show a question; its {name} goes in the highlighted element. */
+  const ask = (key, name = '', img = null) => {
+    const [pre, , post = ''] = tParts(key);
     preEl.textContent = pre;
-    targetEl.textContent = target;
+    targetEl.textContent = name;
     postEl.textContent = post;
     imgEl.hidden = !img;
     if (img) loadPhoto(imgEl, img, () => { imgEl.hidden = true; });
@@ -72,15 +77,15 @@ export function initQuiz(app) {
     const pool = candidates().filter((p) => !quiz.history.includes(p.key));
     const all = pool.length ? pool : candidates();
     if (!all.length) {
-      say('Turn on a layer to quiz yourself.', 'bad');
-      ask('Find the', '…');
+      say(t('quiz.noLayer'), 'bad');
+      ask('quiz.askPart', '…');
       quiz.target = null;
       return;
     }
     const p = all[Math.floor(Math.random() * all.length)];
     quiz.target = p.key;
     quiz.history = [...quiz.history.slice(-12), p.key];
-    ask('Find the', displayName(p.id, p.side));
+    ask('quiz.askPart', displayName(p.id, p.side));
   };
 
   // ---------- "Which muscle does ___ mainly work?" ----------
@@ -102,7 +107,7 @@ export function initQuiz(app) {
     const e = pool[Math.floor(Math.random() * pool.length)];
     quiz.target = e;
     quiz.history = [...quiz.history.slice(-30), e.id];
-    ask('Which muscle does', e.name, ' mainly work?', e.images[0]);
+    ask('quiz.askExercise', e.label, e.images[0]);
   };
 
   const targetKeys = (e) => e.primaryMuscles.flatMap((g) => partsForMuscle(g, app.body));
@@ -144,18 +149,18 @@ export function initQuiz(app) {
     app.select(null);
     app.isolate(null);
     bar.hidden = false;
-    startBtn.textContent = 'Restart quiz';
+    startBtn.textContent = t('quiz.restart');
     renderStats();
     say('');
     if (quiz.mode === 'exercise') {
-      ask('Loading exercises…', '');
+      ask('quiz.loading');
       try {
         exercises = await loadExercises();
       } catch {
-        say('Could not load exercises.', 'bad');
+        say(t('ex.loadFailed'), 'bad');
         return;
       }
-      app.setAllLayers(PRESETS.Muscles);
+      app.setAllLayers(PRESETS.muscles);
       app.view.setView('front');
     }
     next();
@@ -166,25 +171,24 @@ export function initQuiz(app) {
     quiz.active = false;
     quiz.target = null;
     bar.hidden = true;
-    startBtn.textContent = 'Start quiz';
+    startBtn.textContent = t('quiz.start');
   };
 
   /** Name of what was clicked: its exercise muscle group in exercise mode, else the part. */
   const nameOf = (key) => {
     if (quiz.mode === 'exercise') {
       const groups = groupsForPart(key, app.body);
-      if (groups.length) return list(groups);
+      if (groups.length) return muscleList(groups);
     }
     const part = app.part(key);
-    const name = displayName(part.id, part.side);
-    return name.charAt(0).toLowerCase() + name.slice(1);
+    return inlineName(part.id, part.side);
   };
 
   const isCorrect = (key) => (quiz.mode === 'exercise'
     ? groupsForPart(key, app.body).some((g) => quiz.target.primaryMuscles.includes(g))
     : key === quiz.target);
 
-  const answer = () => `It mainly works the ${list(quiz.target.primaryMuscles)}.`;
+  const answer = () => t('quiz.exerciseAnswer', { muscles: muscleList(quiz.target.primaryMuscles) });
 
   app.on('pick', (hit) => {
     if (!quiz.active || !quiz.target || !hit) return;
@@ -192,10 +196,10 @@ export function initQuiz(app) {
       quiz.asked++;
       quiz.correct++;
       quiz.streak++;
-      const praise = quiz.tries ? 'Got it!' : 'Correct!';
+      const praise = quiz.tries ? t('quiz.gotIt') : t('quiz.correct');
       if (quiz.mode === 'exercise') {
         flashTarget(GOOD, 1100);
-        say(`${praise} ${answer()}`, 'good');
+        say(t('quiz.correctExercise', { praise, answer: answer() }), 'good');
       } else {
         app.flash(hit.key, GOOD, 900);
         say(praise, 'good');
@@ -207,7 +211,7 @@ export function initQuiz(app) {
     }
     if (quiz.mode === 'exercise' && !groupsForPart(hit.key, app.body).length) {
       // Thin sheets and ligaments (platysma, inguinal ligament…) sit over the muscles; don't count them.
-      say(`That's the ${nameOf(hit.key)}, not one of the exercise muscles. Try again.`);
+      say(t('quiz.notExerciseMuscle', { name: nameOf(hit.key) }));
       return;
     }
     quiz.tries++;
@@ -215,13 +219,14 @@ export function initQuiz(app) {
     app.flash(hit.key, BAD, 700);
     if (quiz.tries >= MAX_TRIES) {
       quiz.asked++;
-      say(`That was the ${nameOf(hit.key)}. ${quiz.mode === 'exercise' ? answer() : 'Here’s the answer.'}`, 'bad');
+      const name = nameOf(hit.key);
+      say(quiz.mode === 'exercise' ? t('quiz.outOfTriesExercise', { name, answer: answer() }) : t('quiz.outOfTries', { name }), 'bad');
       reveal();
       quiz.target = null;
       renderStats();
       nextTimer = setTimeout(next, 2400);
     } else {
-      say(`No, that's the ${nameOf(hit.key)} (${MAX_TRIES - quiz.tries} left)`, 'bad');
+      say(t('quiz.wrong', { name: nameOf(hit.key), n: MAX_TRIES - quiz.tries }), 'bad');
       renderStats();
     }
   });
@@ -233,7 +238,7 @@ export function initQuiz(app) {
     if (!quiz.target) return;
     flashTarget(HINT, 1500);
     quiz.tries = Math.max(quiz.tries, MAX_TRIES - 1);
-    say(`Look for the glowing ${quiz.mode === 'exercise' ? 'muscle' : 'part'}. This is your last try.`);
+    say(quiz.mode === 'exercise' ? t('quiz.hintExercise') : t('quiz.hintPart'));
   });
   document.getElementById('quiz-skip').addEventListener('click', () => {
     if (!quiz.target) return;

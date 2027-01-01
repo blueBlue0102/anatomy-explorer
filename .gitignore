@@ -7,3 +7,6 @@ Thumbs.db
 
 # Exercise photos: local copy only, copyright unclear (see CREDITS.md)
 public/exercises/
+
+# Official glossaries downloaded by `npm run terms`
+.terms/

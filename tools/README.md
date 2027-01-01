@@ -28,5 +28,10 @@ They are generated from the Z-Anatomy Blender file. Run these steps only to chan
    both sides hides that, but the cross-section slicer would draw their outer surface as cut tissue. Running
    it again changes nothing.
 
+6. Update the English part names in `src/i18n/en/parts.js`:
+   ```
+   npm run part-names
+   ```
+
 `tools/inspect_blend.py` dumps the .blend's collections, objects and materials. It is useful when changing the
 classification in `export_zanatomy.py`.
