@@ -23,6 +23,20 @@ export default {
   'search.heading': '搜尋', // [UI]
   'search.placeholder': '搜尋部位… 例如 股骨、femur', // [UI]
   'search.empty': '找不到符合的部位', // [UI]
+  'search.group': '標亮整組', // [UI]
+
+  // Muscle groups (src/ui/muscleGroup.js)
+  'group.label': '所屬肌群', // [UI]
+  'group.show': '在人體上標亮整組', // [UI]
+  'group.main': '主要', // [UI]
+  'group.assist': '協助', // [UI]
+  'group.partial': '部分纖維', // [UI]
+  'group.with.assist': '{tag}（協助）', // [UI]
+  'group.with.partial': '{tag}（部分纖維）', // [UI]
+  'group.showOthers': '顯示其他肌肉', // [UI]
+  'group.hideOthers': '隱藏其他肌肉', // [UI]
+  'group.clear': '清除', // [UI]
+  'group.clearHint': '取消標亮整組', // [UI]
 
   // ---------- View tools ----------
   'view.heading': '檢視', // [UI]

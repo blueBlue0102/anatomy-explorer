@@ -27,6 +27,20 @@ export default {
   'search.heading': 'Search',
   'search.placeholder': 'Find a structure… e.g. femur, aorta',
   'search.empty': 'No matches',
+  'search.group': 'Show whole group',
+
+  // Muscle groups (src/ui/muscleGroup.js)
+  'group.label': 'Muscle groups',
+  'group.show': 'Show the whole group on the body',
+  'group.main': 'Main',
+  'group.assist': 'Assists',
+  'group.partial': 'Some fibres',
+  'group.with.assist': '{tag} (assists)',
+  'group.with.partial': '{tag} (some fibres)',
+  'group.showOthers': 'Show other muscles',
+  'group.hideOthers': 'Hide other muscles',
+  'group.clear': 'Clear',
+  'group.clearHint': 'Stop showing the group',
 
   // ---------- View tools ----------
   'view.heading': 'View',

@@ -8,10 +8,10 @@ const clamp01 = (n) => Math.min(1, Math.max(0, n));
 
 /**
  * Keeps the address bar in sync with what is on screen, so any view can be shared as a link:
- * camera, layers, selection, isolation, exercise or workout, slice and explode.
+ * camera, layers, selection, isolation, exercise, workout or muscle group, slice and explode.
  *
  * Hash format (fields use only characters that URLs leave unescaped):
- *   #v=1&c=px_py_pz_tx_ty_tz&l=22.40h.100…&sel=key&iso=key&s=coronal_0.5_f&x=60&ex=id&wo=id*3.id*4&won=name
+ *   #v=1&c=px_py_pz_tx_ty_tz&l=22.40h.100…&sel=key&iso=key&s=coronal_0.5_f&x=60&ex=id&wo=id*3.id*4&won=name&g=group
  * Layer opacities are percentages in LAYERS order; a trailing "h" marks a hidden layer.
  */
 export function initShare(app) {
@@ -40,8 +40,12 @@ export function initShare(app) {
       q.set('wo', shared.wo.items.map((it) => `${it.id}*${it.sets}`).join('.'));
       if (shared.wo.name) q.set('won', shared.wo.name);
     }
+    const group = app.muscleGroup.shareState();
+    if (group) q.set('g', group);
     return `#${q}`;
   }
+
+  let latest = 0; // number of the newest link opened
 
   function write() {
     clearTimeout(timer);
@@ -53,28 +57,35 @@ export function initShare(app) {
     clearTimeout(timer);
     timer = setTimeout(write, 500);
   };
-  for (const evt of ['select', 'layers', 'isolate', 'muscle-tint', 'slice', 'explode']) app.on(evt, schedule);
+  for (const evt of ['select', 'layers', 'isolate', 'muscle-tint', 'muscle-group', 'slice', 'explode']) app.on(evt, schedule);
   app.view.onCameraIdle(schedule);
 
+  /** Show what a link describes. Returns false if a newer link was opened meanwhile. */
   async function apply(hash) {
+    const mine = ++latest;
+    const isCurrent = () => mine === latest;
     const q = new URLSearchParams(hash.replace(/^#/, ''));
-    if (q.get('v') !== '1') return;
+    if (q.get('v') !== '1') return true;
 
-    // The exercise or workout goes first: it switches layers and camera, which the link then overrides.
+    // The exercise, workout or muscle group goes first: it switches layers and camera, which the link then overrides.
     const ex = q.get('ex');
     const wo = q.get('wo');
+    let shown = false;
     if ((ex || wo) && app.exercises) {
       const items = wo?.split('.').map((s) => {
         const [id, sets] = s.split('*');
         return { id, sets: Number(sets) };
       });
       try {
-        await app.exercises.applyShareState({ ex, wo: items && { name: q.get('won'), items } });
+        shown = await app.exercises.applyShareState({ ex, wo: items && { name: q.get('won'), items } }, isCurrent);
       } catch {
         // Exercise data unavailable (offline): keep the rest of the view.
       }
-    } else {
+      if (!isCurrent()) return false;
+    }
+    if (!shown) {
       app.exercises?.clear();
+      app.muscleGroup.applyShareState(q.get('g'));
     }
 
     const l = q.get('l')?.split('.');
@@ -99,12 +110,13 @@ export function initShare(app) {
     if (c?.length === 6 && c.every(Number.isFinite)) {
       app.view.setCamera(new THREE.Vector3(c[0], c[1], c[2]), new THREE.Vector3(c[3], c[4], c[5]));
     }
+    return true;
   }
 
   // Someone pastes another link into this tab (replaceState never fires this).
   window.addEventListener('hashchange', async () => {
     ready = false;
-    await apply(location.hash);
+    if (!await apply(location.hash)) return;
     ready = true;
     write();
   });
@@ -143,7 +155,7 @@ export function initShare(app) {
   return {
     /** Apply the link the page was opened with (once the body has loaded), then start tracking. */
     async start() {
-      if (location.hash) await apply(location.hash);
+      if (location.hash && !await apply(location.hash)) return;
       ready = true;
       write();
     },

@@ -10,6 +10,7 @@ const HIGHLIGHT = {
   // (Workout heatmaps pass their own { color, amount } per muscle.)
   primary: { color: new THREE.Color(0xff3a12), amount: 0.85 },
   secondary: { color: new THREE.Color(0xffc53d), amount: 0.8 },
+  partial: { color: new THREE.Color(0xa56bff), amount: 0.8 }, // only some fibres belong to a muscle group
   neutral: { color: new THREE.Color(0xc4b8b4), amount: 0.82 },
 };
 
@@ -40,10 +41,10 @@ export function createApp(view) {
     hoverKey: null,
     isolateKey: null,
     flashes: new Map(), // key -> { color, until }
-    muscleTint: new Map(), // key -> 'primary' | 'secondary' | 'neutral' | { color, amount }
+    muscleTint: new Map(), // key -> 'primary' | 'secondary' | 'partial' | 'neutral' | { color, amount }
     _tinted: new Map(), // key -> highlight currently applied to its instances
-    muscleHidden: new Set(), // keys hidden so a deep exercise target can be seen
-    _hidden: [], // [batch, instanceId] pairs currently hidden by isolation or an exercise
+    muscleHidden: new Set(), // keys hidden so a deep exercise target or muscle group can be seen
+    _hidden: [], // [batch, instanceId] pairs currently hidden by isolation, an exercise or a muscle group
     slice: { axis: null, pos: 0.5, flip: false }, // axis: null | 'coronal' | 'sagittal' | 'axial'
     explode: 0, // 0 = assembled, 1 = fully exploded
     _shadowTimer: 0,
@@ -112,6 +113,7 @@ export function createApp(view) {
         for (const key of app.muscleHidden) for (const { batch, instanceId } of app.part(key)?.items ?? []) hide(batch, instanceId);
       }
 
+      const partlyHidden = new Set(app._hidden.map(([b]) => b));
       for (const b of app.body.batches) {
         const { layer, alpha, prepass } = b.userData;
         const o = (iso ? (isoBatches.has(b) ? 1 : 0) : app.layerOpacity(layer)) * alpha;
@@ -123,8 +125,8 @@ export function createApp(view) {
           mat.needsUpdate = true;
         }
         mat.opacity = o;
-        // The prepass draws the batch geometry unmoved, so it would mask exploded parts.
-        prepass.visible = b.visible && transparent && !app.explode;
+        // The prepass draws the whole batch geometry unmoved: hidden or exploded parts would mask others.
+        prepass.visible = b.visible && transparent && !app.explode && !partlyHidden.has(b);
       }
       app.scheduleShadow();
       view.invalidate();
@@ -215,6 +217,7 @@ export function createApp(view) {
 
     select(key) {
       app.selectedKey = key;
+      if (app.muscleHidden.delete(key)) app.applyVisibility(); // e.g. found by search while a group is shown
       app.refreshHighlights();
       app.emit('select', app.part(key));
     },

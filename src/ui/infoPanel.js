@@ -2,7 +2,8 @@ import { describeText, displayName } from '../data/structures.js';
 import { LAYERS } from '../body/loadBody.js';
 import { groupsForPart } from '../data/exerciseMuscles.js';
 import { muscleInfo } from '../data/muscleInfo.js';
-import { label, t } from '../i18n/index.js';
+import { tagsForPart } from '../data/muscleTags.js';
+import { entryText, label, t } from '../i18n/index.js';
 
 const LAYER_NAMES = Object.fromEntries(LAYERS.map((l) => [l.id, label('layer', l.id)]));
 
@@ -13,6 +14,7 @@ export function initInfoPanel(app) {
   const sub = document.getElementById('info-sub');
   const desc = document.getElementById('info-desc');
   const isoBtn = document.getElementById('info-isolate');
+  const tagsEl = document.getElementById('info-tags');
   const exLinks = document.getElementById('info-exercises');
   const $ = (id) => document.getElementById(id);
   const muscleEl = $('info-muscle');
@@ -59,8 +61,32 @@ export function initInfoPanel(app) {
     el.hidden = false;
     el.scrollTop = 0;
     renderIso();
+    renderTags(part);
     renderExerciseLinks(part);
   });
+
+  /** Muscle groups of a part; pressing one shows the whole group, pressing it again clears it. */
+  const renderTags = (part) => {
+    const tags = part?.layer === 'muscles' && !app.quiz?.active ? tagsForPart(part.id) : [];
+    tagsEl.hidden = !tags.length;
+    tagsEl.replaceChildren(...tags.map(({ tag, role }) => {
+      const b = document.createElement('button');
+      const { name } = entryText('tags', tag);
+      const on = app.muscleGroup.active === tag;
+      b.className = 'info-tag';
+      b.dataset.tag = tag;
+      b.textContent = role === 'main' ? name : t(`group.with.${role}`, { tag: name });
+      b.title = t(on ? 'group.clearHint' : 'group.show');
+      b.setAttribute('aria-pressed', String(on));
+      b.addEventListener('click', () => {
+        if (app.muscleGroup.active === tag) app.muscleGroup.clear();
+        else app.muscleGroup.show(tag);
+        tagsEl.querySelector(`[data-tag="${tag}"]`)?.focus(); // the buttons were drawn again
+      });
+      return b;
+    }));
+  };
+  for (const evt of ['muscle-group', 'quiz']) app.on(evt, () => renderTags(app.part(app.selectedKey)));
 
   /** "Exercises for biceps (63) →" for muscles that belong to an exercise muscle group. */
   const renderExerciseLinks = (part) => {

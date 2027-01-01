@@ -673,6 +673,7 @@ export function initExercises(app) {
   // ---------- Highlight on the body ----------
   function focusGroups(groups) {
     if (!app.body) return;
+    app.muscleGroup.clear(); // it may hide the muscles to look at
     const box = new THREE.Box3();
     for (const g of groups) for (const k of partsForMuscle(g, app.body)) box.union(app.partBox(k));
     if (!box.isEmpty()) app.view.focusBox(box);
@@ -810,17 +811,23 @@ export function initExercises(app) {
       return {};
     },
 
-    /** Restore a shared exercise or workout (a workout is saved as a new one unless it already exists). */
-    async applyShareState({ ex, wo }) {
+    /**
+     * Restore a shared exercise or workout (a workout is saved as a new one unless it already exists).
+     * Returns whether there was one to show. `isCurrent` tells whether the link still counts once the data is loaded.
+     */
+    async applyShareState({ ex, wo }, isCurrent = () => true) {
       await ensureData();
+      if (!isCurrent()) return false;
       if (ex && getExercise(ex)) {
         setOpen(true);
         select(getExercise(ex));
-      } else if (wo?.items?.length) {
+        return true;
+      }
+      if (wo?.items?.length) {
         const items = wo.items
           .filter((it) => getExercise(it.id))
           .map((it) => ({ id: it.id, sets: Math.min(MAX_SETS, Math.max(1, Math.round(+it.sets) || 3)) }));
-        if (!items.length) return;
+        if (!items.length) return false;
         const same = (w) => w.items.length === items.length && w.items.every((it, i) => it.id === items[i].id && it.sets === items[i].sets);
         let w = workouts.list.find(same);
         if (!w) {
@@ -833,7 +840,9 @@ export function initExercises(app) {
         setOpen(true);
         setTab('workout');
         showHeatmap();
+        return true;
       }
+      return false;
     },
   };
   app.exercises = api;

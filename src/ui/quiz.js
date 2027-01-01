@@ -39,6 +39,7 @@ export function initQuiz(app) {
   const quiz = { active: false, mode: 'structure', target: null, correct: 0, asked: 0, streak: 0, tries: 0, history: [] };
   app.quiz = quiz;
   let nextTimer = null;
+  let round = 0; // changes when a quiz starts or ends, so one that is still loading knows it is over
   let exercises = [];
 
   const say = (text, cls = '') => {
@@ -142,10 +143,12 @@ export function initQuiz(app) {
 
   const start = async () => {
     clearTimeout(nextTimer);
+    const mine = ++round;
     Object.assign(quiz, {
       active: true, mode: scope.value === 'exercise' ? 'exercise' : 'structure',
       target: null, correct: 0, asked: 0, streak: 0, history: [],
     });
+    app.emit('quiz', true);
     app.select(null);
     app.isolate(null);
     bar.hidden = false;
@@ -157,18 +160,21 @@ export function initQuiz(app) {
       try {
         exercises = await loadExercises();
       } catch {
-        say(t('ex.loadFailed'), 'bad');
+        if (mine === round) say(t('ex.loadFailed'), 'bad');
         return;
       }
+      if (mine !== round) return;
       app.setAllLayers(PRESETS.muscles);
       app.view.setView('front');
     }
     next();
   };
 
-  const end = () => {
+  const end = quiz.end = () => {
     clearTimeout(nextTimer);
+    round++;
     quiz.active = false;
+    app.emit('quiz', false);
     quiz.target = null;
     bar.hidden = true;
     startBtn.textContent = t('quiz.start');
