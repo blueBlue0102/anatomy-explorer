@@ -90,6 +90,7 @@ export function initMuscleGroup(app) {
   });
 
   othersBtn.addEventListener('click', () => {
+    app.isolate(null); // isolation would keep the group out of sight
     setState(state.tag, !state.others);
     paint();
   });
@@ -109,8 +110,12 @@ export function initMuscleGroup(app) {
     shareState: () => state.tag && `${state.tag}${state.others ? '.all' : ''}`,
     applyShareState(text) {
       const [tag, others] = text?.split('.') ?? [];
-      if (tag && Object.hasOwn(MUSCLE_TAGS, tag)) show(tag, { others: others === 'all' });
-      else clear();
+      if (!tag || !Object.hasOwn(MUSCLE_TAGS, tag)) {
+        clear();
+        return;
+      }
+      if (app.quiz?.active) app.quiz.end(); // no group is shown during a quiz
+      show(tag, { others: others === 'all' });
     },
   };
 }

@@ -65,8 +65,8 @@ function matchTag(id, query, hay) {
 }
 
 /**
- * Parts that match a query in English or the current language, best first: [{ key, name, note }].
- * `note` says why a part is listed: the muscle group that matched, else the body system.
+ * Parts that match a query in English or the current language, best first: [{ key, name, note, exact }].
+ * `exact`: the query is the part's whole name. `note` says why a part is listed: the muscle group that matched, else the body system.
  */
 export function searchParts(query, parts) {
   const q = normalize(query);
@@ -84,15 +84,16 @@ export function searchParts(query, parts) {
     const tag = matchTag(part.id, q, hay);
     if (!tag && !tokens.every((w) => hay.includes(w))) continue;
 
-    // Names that start with the query come first, then members of a group called exactly that, then names
-    // that contain it, then members of groups that start with it, then the other matches.
+    // A part called exactly that comes first, then names that start with the query, then members of a group
+    // called exactly that, then names that contain it, then members of groups that start with it, then the other matches.
     const bases = [withoutSide(english), translation('parts', part.id) ?? ''].map((n) => n.toLowerCase());
     const starts = bases.some((b) => b.startsWith(q));
-    const rank = starts ? 0 : tag?.fit === 0 ? 1 : names.some((n) => n.includes(q)) ? 2 : tag?.fit === 1 ? 3 : 4;
+    const exact = bases.includes(q);
+    const rank = exact ? -1 : starts ? 0 : tag?.fit === 0 ? 1 : names.some((n) => n.includes(q)) ? 2 : tag?.fit === 1 ? 3 : 4;
     const showTag = tag && !starts && (tag.fit === 0 || !inName);
     const note = !showTag ? local?.system ?? ''
       : tag.role === 'main' ? tag.name : t(`group.with.${tag.role}`, { tag: tag.name });
-    results.push({ key: part.key, name, note, rank, role: showTag ? ROLES.indexOf(tag.role) : 0 });
+    results.push({ key: part.key, name, note, exact, rank, role: showTag ? ROLES.indexOf(tag.role) : 0 });
   }
   return results.sort((a, b) => a.rank - b.rank || a.role - b.role || compareNames(a.name, b.name));
 }

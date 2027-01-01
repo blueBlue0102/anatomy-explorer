@@ -23,9 +23,10 @@ export function initSearch(app) {
     results = [];
     cursor = -1;
     if (!q || !app.body) return;
-    // Whole muscle groups come first. The quiz hides them: it needs every muscle on screen.
+    // Whole muscle groups come first, unless a part is called exactly that ("supinator"). The quiz hides them: it needs every muscle on screen.
     const groups = app.quiz?.active ? [] : searchTags(q).map((g) => ({ ...g, note: t('search.group') }));
-    results = [...groups, ...searchParts(q, app.body.parts.values()).slice(0, 40)];
+    const parts = searchParts(q, app.body.parts.values()).slice(0, 40);
+    results = [...parts.filter((p) => p.exact), ...groups, ...parts.filter((p) => !p.exact)];
     if (!results.length) {
       list.innerHTML = '<li class="empty"></li>';
       list.firstChild.textContent = t('search.empty');

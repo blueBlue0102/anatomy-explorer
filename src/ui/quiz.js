@@ -167,7 +167,7 @@ export function initQuiz(app) {
     next();
   };
 
-  const end = () => {
+  const end = quiz.end = () => {
     clearTimeout(nextTimer);
     quiz.active = false;
     app.emit('quiz', false);

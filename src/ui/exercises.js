@@ -673,6 +673,7 @@ export function initExercises(app) {
   // ---------- Highlight on the body ----------
   function focusGroups(groups) {
     if (!app.body) return;
+    app.muscleGroup.clear(); // it may hide the muscles to look at
     const box = new THREE.Box3();
     for (const g of groups) for (const k of partsForMuscle(g, app.body)) box.union(app.partBox(k));
     if (!box.isEmpty()) app.view.focusBox(box);
