@@ -1,4 +1,5 @@
 import { englishText, label, loadSteps, translation } from '../i18n/index.js';
+import { aliasesOf } from './exerciseAliases.js';
 import { regionOf } from './exerciseMuscles.js';
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/exercises.json`;
@@ -28,7 +29,7 @@ let byId = new Map();
 /**
  * The free-exercise-db library, fetched once and shared by the panel, quiz and links.
  * Each exercise gets `region`, `label` and `steps` (name and instructions in the current language), plus
- * lower-case search text in English and the current language: `lnames` (name), `main` (tags and primary
+ * lower-case search text in English and the current language: `lnames` (name and aliases), `main` (tags and primary
  * muscles) and `hay` (everything, including secondary muscles).
  */
 export function loadExercises() {
@@ -38,7 +39,7 @@ export function loadExercises() {
         const region = regionOf(e);
         const english = englishText('exercises', e.id) ?? e.id;
         const name = translation('exercises', e.id) ?? english;
-        const lnames = [...new Set([english, name])].map((s) => s.toLowerCase());
+        const lnames = [...new Set([english, name, ...aliasesOf(e.id)])].map((s) => s.toLowerCase());
         const words = (tags) => tags.filter(([, v]) => v)
           .flatMap(([kind, v]) => [...new Set([v, label(kind, v)])]).join(' ').toLowerCase();
         const muscles = (groups) => groups.map((g) => ['muscle', g]);

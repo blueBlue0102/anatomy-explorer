@@ -13,7 +13,8 @@
     "exercises": "node tools/fetch-exercises.mjs",
     "terms": "node tools/fetch-terms.mjs",
     "check-i18n": "node tools/check-i18n.mjs",
-    "check-tags": "node tools/check-tags.mjs"
+    "check-tags": "node tools/check-tags.mjs",
+    "check-aliases": "node tools/check-aliases.mjs"
   },
   "dependencies": {
     "three": "^0.187.0",

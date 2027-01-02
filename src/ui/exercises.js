@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { PRESETS } from './layers.js';
 import { MUSCLE_GROUPS, REGIONS, partsForMuscle, coverForMuscle } from '../data/exerciseMuscles.js';
 import { loadExercises, getExercise, loadPhoto } from '../data/exercises.js';
+import { wordTests } from '../data/wordMatch.js';
 import { compareNames, formatList, label, t } from '../i18n/index.js';
 
 const PAGE = 60;
@@ -224,6 +225,7 @@ export function initExercises(app) {
     const favs = state.tab === 'favourites';
     const tokens = search.value.toLowerCase().split(/\s+/).filter(Boolean);
     const q = tokens.join(' ');
+    const tests = wordTests(tokens);
     const equipment = equipmentEl.value;
     const g = state.muscle;
     const results = [];
@@ -231,7 +233,7 @@ export function initExercises(app) {
       if (favs && !favourites.has(e.id)) continue;
       if (state.region !== 'all' && e.region !== state.region) continue;
       if (equipment && e.equipment !== equipment) continue;
-      if (!tokens.every((w) => e.hay.includes(w))) continue;
+      if (!tests.every((has) => has(e.hay))) continue;
       let role = null;
       if (g) {
         role = e.primaryMuscles.includes(g) ? 'primary' : e.secondaryMuscles.includes(g) ? 'secondary' : null;
@@ -239,7 +241,7 @@ export function initExercises(app) {
       }
       // Rank: words in the name beat tags/primary muscles, which beat secondary-muscle-only matches.
       let score = e.lnames.some((n) => n.startsWith(q)) ? -1 : 0;
-      for (const w of tokens) score += e.lnames.some((n) => n.includes(w)) ? 0 : e.main.includes(w) ? 1 : 3;
+      for (const has of tests) score += e.lnames.some(has) ? 0 : has(e.main) ? 1 : 3;
       results.push({ e, score, role });
     }
     // A muscle filter lists main targets first; without a query, the library is grouped by body part.

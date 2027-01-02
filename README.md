@@ -93,7 +93,10 @@ Open the **🏋 Exercises** panel on the right (it starts open on wide screens).
 
 - **Search with any mix of tags:** exercise name, equipment (`dumbbell`, `barbell`, `bar`, `cable`,
   `kettlebell`…), muscle (`chest`, `hamstrings`…), level (`beginner`) or movement (`push`, `pull`).
-  All words must match, and exercises with those words in their name come first.
+  All words must match, and exercises with those words in their name come first. English words match from their
+  start, so `rdl` does not find *hurdle*.
+- **Gym abbreviations** such as `RDL` work too. To add one, add a line to `src/data/exerciseAliases.js`
+  and run `npm run check-aliases`.
 - **Filter** by body part (Chest, Back, Shoulders, Arms, Core, Legs, Neck) and by equipment.
 - **Select an exercise** to see:
   - its start and end photos, which alternate like a short animation;
@@ -180,6 +183,7 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 | `npm run terms` | Downloads the official glossaries that the Chinese translations cite into `.terms/` (git-ignored) |
 | `npm run check-i18n` | Checks the source comment of every Chinese text |
 | `npm run check-tags` | Checks that every muscle in the searchable muscle groups is a model part and states its sources |
+| `npm run check-aliases` | Checks that every exercise with a search alias exists |
 
 ## Project structure
 
@@ -207,6 +211,8 @@ Then open the URL that Vite prints (usually http://localhost:5173).
 │   │   ├── muscleTags.js    Muscle groups such as the hip flexors, with the sources of each member
 │   │   ├── partSearch.js    Finds parts by name, body system or muscle group
 │   │   ├── exercises.js     Loads the exercise library (shared by the panel, quiz and links)
+│   │   ├── exerciseAliases.js  Gym abbreviations and other names that the exercise search finds
+│   │   ├── wordMatch.js     How the words of an exercise search match
 │   │   └── exerciseMuscles.js  Exercise muscle groups ↔ body regions and model parts
 │   └── ui/                  Layers, picking, search, info panel, muscle groups, quiz, exercise panel,
 │                            view tools (slice / explode), share links and language menu
